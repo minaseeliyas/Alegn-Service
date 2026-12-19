@@ -9,7 +9,7 @@ export default async function handler(req,res){
   if(!["job_seeker","employer"].includes(role))return send(res,400,{error:"Choose job seeker or company."});
   const temporaryPassword=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2))+"Aa9!";
   const{data,error}=await supabase.auth.signUp({email,password:temporaryPassword,options:{data:{pending_role:role},emailRedirectTo:"https://alegn-service.vercel.app/jobs.html"}});
-  if(error)return send(res,400,{error:error.message});
+  if(error){if(/already registered|already exists/i.test(error.message)){const retry=await supabase.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://alegn-service.vercel.app/jobs.html"}});if(!retry.error)return send(res,200,{message:"A fresh confirmation link has been sent. Open the newest email to continue your ALEGN registration."});}return send(res,400,{error:error.message});}
   return send(res,201,{user:data.user,session:data.session,message:data.session?"Email verified automatically. Continue with your information.":"A confirmation link has been sent. Open it to continue your ALEGN registration."});
  }
  if(action==="resend_email_otp"){
