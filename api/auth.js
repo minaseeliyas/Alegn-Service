@@ -8,15 +8,15 @@ export default async function handler(req,res){
   if(!email)return send(res,400,{error:"Enter a valid email address."});
   if(!["job_seeker","employer"].includes(role))return send(res,400,{error:"Choose job seeker or company."});
   const temporaryPassword=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2))+"Aa9!";
-  const{data,error}=await supabase.auth.signUp({email,password:temporaryPassword,options:{data:{pending_role:role}}});
+  const{data,error}=await supabase.auth.signUp({email,password:temporaryPassword,options:{data:{pending_role:role},emailRedirectTo:"https://alegn-service.vercel.app/jobs.html"}});
   if(error)return send(res,400,{error:error.message});
-  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email verified automatically. Continue with your information.":"A 6-digit verification code has been sent to your email."});
+  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email verified automatically. Continue with your information.":"A confirmation link has been sent. Open it to continue your ALEGN registration."});
  }
  if(action==="resend_email_otp"){
   if(!email)return send(res,400,{error:"Email address is required."});
-  const{error}=await supabase.auth.resend({type:"signup",email});
+  const{error}=await supabase.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://alegn-service.vercel.app/jobs.html"}});
   if(error)return send(res,400,{error:error.message});
-  return send(res,200,{message:"A new verification code has been sent."});
+  return send(res,200,{message:"A new confirmation link has been sent to your email."});
  }
  if(action==="set_password"){
   const token=String(b.access_token||""),nextPassword=String(b.password||"");
@@ -34,7 +34,7 @@ export default async function handler(req,res){
   if(password.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
   const{data,error}=await supabase.auth.signUp({email,password,options:{data:{pending_role:role}}});
   if(error)return send(res,400,{error:error.message});
-  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email confirmed automatically. Continue to your profile.":"A verification code has been sent to your email."});
+  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email confirmed automatically. Continue to your profile.":"A confirmation link has been sent. Open it to continue your ALEGN registration."});
  }
  if(action==="verify_otp"){
   const token=String(b.token||"").trim();
