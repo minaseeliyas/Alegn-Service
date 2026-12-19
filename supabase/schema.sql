@@ -1,0 +1,13 @@
+create extension if not exists pgcrypto;
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,role text not null check(role in('job_seeker','employer','admin')) default 'job_seeker',full_name text,phone text,location text,headline text,skills text,experience text,cv_url text,portfolio_url text,company_name text,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.jobs(id uuid primary key default gen_random_uuid(),employer_id uuid not null references public.profiles(id) on delete cascade,title text not null,company_name text not null,location text not null,employment_type text not null default 'full_time',workplace_type text not null default 'onsite',description text not null,requirements text default '',salary_min numeric,salary_max numeric,currency text not null default 'ETB',status text not null check(status in('pending','published','rejected','closed')) default 'pending',created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.applications(id uuid primary key default gen_random_uuid(),job_id uuid not null references public.jobs(id) on delete cascade,applicant_id uuid not null references public.profiles(id) on delete cascade,cover_letter text default '',cv_url text,portfolio_url text,status text not null check(status in('submitted','reviewing','shortlisted','rejected','hired')) default 'submitted',created_at timestamptz not null default now(),unique(job_id,applicant_id));
+create index if not exists jobs_status_created_idx on public.jobs(status,created_at desc);
+create index if not exists jobs_employer_idx on public.jobs(employer_id);
+create index if not exists applications_applicant_idx on public.applications(applicant_id,created_at desc);
+create index if not exists applications_job_idx on public.applications(job_id,created_at desc);
+alter table public.profiles enable row level security;
+alter table public.jobs enable row level security;
+alter table public.applications enable row level security;
+drop policy if exists "Public can read published jobs" on public.jobs;
+create policy "Public can read published jobs" on public.jobs for select using(status='published');
