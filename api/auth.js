@@ -43,7 +43,7 @@ export default async function handler(req,res){
   if(error)return send(res,400,{error:"The verification code is invalid or expired. Request a new code and try again."});
   return send(res,200,{user:data.user,session:data.session,message:"Email verified. Complete your profile."});
  }
- if(action==="login"){
+ if(action==="forgot_password"){\n  if(!email)return send(res,400,{error:"Enter your administrator email address."});\n  const{error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:"https://alegn-service.vercel.app/reset-password.html"});\n  if(error)return send(res,400,{error:error.message});\n  return send(res,200,{message:"If the account exists, a password reset link has been sent. Check your inbox and spam folder."});\n }\n if(action==="login"){
   if(!email||!password)return send(res,400,{error:"Email and password are required."});
   const{data,error}=await supabase.auth.signInWithPassword({email,password});
   if(error)return send(res,401,{error:"Email or password is incorrect, or the email is not verified."});
