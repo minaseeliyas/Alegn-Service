@@ -1,7 +1,26 @@
 import {supabase,send} from "./_lib/supabase.js";
+import {createClient} from "@supabase/supabase-js";
 export default async function handler(req,res){
  if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
  const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(action==="send_email_otp"){
+  const role=b.role;
+  if(!email)return send(res,400,{error:"Enter a valid email address."});
+  if(!["job_seeker","employer"].includes(role))return send(res,400,{error:"Choose job seeker or company."});
+  const temporaryPassword=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2))+"Aa9!";
+  const{data,error}=await supabase.auth.signUp({email,password:temporaryPassword,options:{data:{pending_role:role}}});
+  if(error)return send(res,400,{error:error.message});
+  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email verified automatically. Continue with your information.":"A 6-digit verification code has been sent to your email."});
+ }
+ if(action==="set_password"){
+  const token=String(b.access_token||""),nextPassword=String(b.password||"");
+  if(!token)return send(res,401,{error:"Your verification session has expired. Please verify your email again."});
+  if(nextPassword.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
+  const userClient=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
+  const{data,error}=await userClient.auth.updateUser({password:nextPassword});
+  if(error)return send(res,400,{error:error.message});
+  return send(res,200,{user:data.user,message:"Password created successfully."});
+ }
  if(action==="signup"){
   const role=b.role;
   if(!email||!password)return send(res,400,{error:"Email and password are required."});
@@ -13,7 +32,7 @@ export default async function handler(req,res){
  }
  if(action==="verify_otp"){
   const token=String(b.token||"").trim();
-  if(!email||!/^\\d{6}$/.test(token))return send(res,400,{error:"Enter the 6-digit code sent to your email."});
+  if(!email||!/^\d{6}$/.test(token))return send(res,400,{error:"Enter the 6-digit code sent to your email."});
   const{data,error}=await supabase.auth.verifyOtp({email,token,type:"signup"});
   if(error)return send(res,400,{error:"The verification code is invalid or expired. Request a new code and try again."});
   return send(res,200,{user:data.user,session:data.session,message:"Email verified. Complete your profile."});
