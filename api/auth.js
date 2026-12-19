@@ -12,6 +12,12 @@ export default async function handler(req,res){
   if(error)return send(res,400,{error:error.message});
   return send(res,201,{user:data.user,session:data.session,message:data.session?"Email verified automatically. Continue with your information.":"A 6-digit verification code has been sent to your email."});
  }
+ if(action==="resend_email_otp"){
+  if(!email)return send(res,400,{error:"Email address is required."});
+  const{error}=await supabase.auth.resend({type:"signup",email});
+  if(error)return send(res,400,{error:error.message});
+  return send(res,200,{message:"A new verification code has been sent."});
+ }
  if(action==="set_password"){
   const token=String(b.access_token||""),nextPassword=String(b.password||"");
   if(!token)return send(res,401,{error:"Your verification session has expired. Please verify your email again."});
