@@ -114,6 +114,7 @@ footer{background:#171717;color:#fff;padding:48px 0 20px}.footgrid{display:grid;
 <script>
 function scrollPremium(direction){const track=document.getElementById('premiumTrack');const slide=track.querySelector('.premiumSlide');if(track&&slide)track.scrollBy({left:direction*(slide.getBoundingClientRect().width+16),behavior:'smooth'})}
 function openModal(which){closeModals();document.getElementById(which+'Modal').classList.add('open')}
+if(new URLSearchParams(location.search).get('action')==='post-ad'){openModal('post');history.replaceState({},'',location.pathname)}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
