@@ -11,3 +11,18 @@ alter table public.jobs enable row level security;
 alter table public.applications enable row level security;
 drop policy if exists "Public can read published jobs" on public.jobs;
 create policy "Public can read published jobs" on public.jobs for select using(status='published');
+
+-- ALEGN multi-step registration and CV profile fields.
+alter table public.profiles
+ add column if not exists photo_url text,
+ add column if not exists date_of_birth date,
+ add column if not exists gender text,
+ add column if not exists country text,
+ add column if not exists city text,
+ add column if not exists occupation_title text,
+ add column if not exists sector text,
+ add column if not exists sub_sectors jsonb not null default '[]'::jsonb,
+ add column if not exists about_me text,
+ add column if not exists education text,
+ add column if not exists certifications text,
+ add column if not exists languages text;
