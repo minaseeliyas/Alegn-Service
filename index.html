@@ -248,10 +248,42 @@ footer a,footer p{color:#eee}
 @keyframes heroAccountIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.heroAccountActions{gap:8px;margin-top:13px;padding:9px;border-radius:15px}.heroAccountBtn{flex-basis:100%;padding:10px 12px}.heroAccountIcon{width:32px;height:32px;flex-basis:32px}}
 @media(prefers-reduced-motion:reduce){.heroAccountActions{animation:none}.heroAccountBtn,.heroAccountBtn:before,.heroAccountArrow{transition:none}}
+
+/* ALEGN value-proposition marquee: runs right, opposite to the premium banners */
+.trust{overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.trustMarquee{width:100%;overflow:hidden;padding:17px 0}
+.trustRow{display:flex;align-items:stretch;justify-content:flex-start;gap:14px;width:max-content;padding:0 7px;animation:trustMarqueeRight 42s linear infinite}
+.trustItem{flex:0 0 275px;min-height:66px;justify-content:flex-start;background:#fff;border:1px solid #ececec;border-radius:14px;padding:12px 16px;gap:12px;box-shadow:0 5px 18px #17171708}
+.trustItem>i{width:25px;height:25px;flex:none;color:#9b7600}
+.trustItem b{font-size:12px;white-space:nowrap}
+.trustItem small{font-size:10px;line-height:1.4}
+@keyframes trustMarqueeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.trustMarquee:hover .trustRow{animation-play-state:paused}
+@media(max-width:650px){.trustMarquee{padding:13px 0}.trustRow{gap:10px;animation-duration:36s}.trustItem{flex-basis:250px;min-height:62px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){.trustRow{animation:none}}
 </style>
 <div class="cityCarouselControls" aria-label="Addis Ababa photo carousel controls"><div class="cityCarouselPlace"><i data-lucide="map-pin"></i><span id="cityCurrent">Ethiopian Friendship Park</span></div><span class="cityCarouselCount" id="cityCount">01 / 04</span><div class="cityCarouselArrows"><button type="button" id="cityPrev" aria-label="Previous city photo"><i data-lucide="chevron-left"></i></button><button type="button" id="cityNext" aria-label="Next city photo"><i data-lucide="chevron-right"></i></button></div><div class="cityCarouselDots" role="group" aria-label="Choose city photo"><button class="cityDot" type="button" data-slide="0" aria-label="Show Ethiopian Friendship Park" aria-current="true"></button><button class="cityDot" type="button" data-slide="1" aria-label="Show Arada Park" aria-current="false"></button><button class="cityDot" type="button" data-slide="2" aria-label="Show Addis Ababa at night" aria-current="false"></button><button class="cityDot" type="button" data-slide="3" aria-label="Show Addis Ababa city view" aria-current="false"></button></div></div>
 </section>
-<section class="trust"><div class="wrap trustRow"><div class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Explore products</b><small>Find everyday essentials</small></span></div><div class="trustItem"><i data-lucide="store"></i><span><b>Support local shops</b><small>Connect with sellers</small></span></div><div class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Discover opportunities</b><small>Jobs and careers</small></span></div></div></section>
+<section class="trust" aria-label="What makes ALEGN different">
+  <div class="trustMarquee" id="trustMarquee">
+    <div class="trustRow">
+      <article class="trustItem"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
+      <article class="trustItem"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
+      <article class="trustItem"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
+      <article class="trustItem"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
+      <article class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
+      <article class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
+    </div>
+    <div class="trustRow" aria-hidden="true">
+      <article class="trustItem"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
+      <article class="trustItem"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
+      <article class="trustItem"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
+      <article class="trustItem"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
+      <article class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
+      <article class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
+    </div>
+  </div>
+</section>
 
 
 <section class="premiumSection" id="premium"><div class="wrap">
