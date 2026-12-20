@@ -24,7 +24,7 @@ footer{background:var(--ink);color:white;border-top:5px solid var(--yellow);padd
 </head>
 <body>
 <div class="top">DISCOVER YOUR STYLE <b>• ALEGN FASHION</b></div>
-<header><div class="wrap bar"><a class="logo" href="/">ALEGN <span>አለኝ</span></a><a class="back" href="/">← Back to home</a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./index.html" aria-label="ALEGN home">ALEGN <span>አለኝ</span></a><a class="back" href="./index.html">← Back to home</a></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">ALEGN STYLE EDIT · MADE FOR EVERYDAY</div><h1>Find your <span>style.</span></h1><p>Explore clothing, shoes, bags and accessories from local sellers across Addis Ababa.</p></section>
 <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search fashion, shoes, bags or brands…"><select class="sort" id="sort" aria-label="Sort listings"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
@@ -60,7 +60,7 @@ function render(){
  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.id===selected));
  if(window.lucide)lucide.createIcons();
 }
-document.getElementById("chips").innerHTML=categories.map(c=>'<button class="chip" type="button" data-id="'+c[0]+'">'+c[1]+'</button>').join("");
+document.getElementById("chips").innerHTML=categories.map(c=>'<button class="chip" type="button" data-id="'+c[0]+'">'+c[1]+"</button>").join("");
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{selected=c.dataset.id;render()}));
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
