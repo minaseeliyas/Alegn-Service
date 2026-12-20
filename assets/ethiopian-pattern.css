@@ -1,18 +1,19 @@
-/* ALEGN original clean yellow visual identity — no textile or cultural pattern */
-html {
-  background: #FFC400 !important;
-}
-body {
+/* ALEGN original clean yellow background — explicitly remove all decorative patterns */
+html, body {
   background-color: #FFC400 !important;
   background-image: none !important;
-  isolation: isolate;
+  background-size: auto !important;
+  background-position: initial !important;
+  background-repeat: no-repeat !important;
 }
-body::before {
+body::before, body::after {
   content: none !important;
   display: none !important;
+  background: none !important;
+  background-image: none !important;
 }
 
-/* Keep the white pixels in the logo visually consistent with ALEGN yellow */
+/* Yellow logo backing */
 .logo,.brand,.brandWord,.site-logo,.navbar-brand,.header-logo,.logo-wrap{
   background-color:#FFC400!important;
   border-radius:10px!important;
