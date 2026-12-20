@@ -95,7 +95,7 @@ footer a,footer p{color:#eee}
 
 /* ALEGN immersive Ethiopian marketplace refresh */
 .heroPhoto{min-height:min(790px,calc(100svh - 130px));display:flex;align-items:center;padding:76px 0 86px;background:#171717;color:#fff}
-.heroPhotoBg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.88) 0%,rgba(12,12,12,.68) 48%,rgba(12,12,12,.23) 100%),linear-gradient(0deg,rgba(12,12,12,.35),transparent 55%),url('https://cdn.getyourguide.com/image/format%3Dauto%2Cfit%3Dcontain%2Cgravity%3Dcenter%2Cquality%3D60%2Cwidth%3D1440%2Cheight%3D650%2Cdpr%3D1/tour_img/8e16b9cffbd3cbe6a7a0c8eeadf60b9481f7d2841b9ac9b00f56c01344f6486e.png') center 46%/cover no-repeat;transform:scale(1.015)}
+.heroPhotoBg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,12,22,.88) 0%,rgba(5,12,22,.66) 48%,rgba(5,12,22,.24) 100%),linear-gradient(0deg,rgba(5,12,22,.48),rgba(5,12,22,.05) 62%),url('https://ebtriaxis.com/hero_skyline.jpg') center 48%/cover no-repeat;transform:scale(1.015)}
 .heroPhoto:before{content:"";position:absolute;inset:14px;border:1px solid #ffc40055;border-radius:24px;z-index:1;pointer-events:none}
 .heroPhoto:after{display:none}.heroPhoto .heroGrid{width:min(1180px,calc(100% - 80px));grid-template-columns:1.2fr .8fr;gap:35px;z-index:2}
 .heroPhoto .eyebrow{color:var(--yellow);background:#171717b8;border:1px solid #ffc40055;border-radius:30px;padding:10px 14px}
@@ -145,6 +145,22 @@ footer a,footer p{color:#eee}
 .heroMinimal .search button{width:58px;height:52px;display:grid;place-items:center;flex:none;background:var(--yellow);color:#171717;border:0;border-radius:10px;cursor:pointer}
 .heroMinimal .search button svg{width:23px;height:23px;stroke-width:2.5}
 @media(max-width:650px){.heroMinimal{min-height:calc(100svh - 66px);padding:50px 0}.heroMinimal .heroGrid{width:calc(100% - 38px)}.heroMinimal h1{font-size:clamp(42px,11vw,58px);letter-spacing:-2px;margin-bottom:23px}.heroMinimal .search{padding:5px}.heroMinimal .search input{padding:12px 9px}.heroMinimal .search button{width:48px;height:46px}}
+
+
+/* Digital Ethiopia visual direction */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
+.heroPhoto{font-family:'Manrope',sans-serif;background:#07111d}
+.heroPhotoBg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 38%,rgba(0,190,255,.16),transparent 27%),linear-gradient(135deg,transparent 40%,rgba(255,196,0,.10) 100%);pointer-events:none}
+.heroMinimal .heroCopy{position:relative;z-index:2;padding:clamp(22px,4vw,42px);border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(135deg,rgba(8,15,25,.62),rgba(8,15,25,.16));backdrop-filter:blur(5px);box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.heroMinimal h1{font-family:'Outfit','Manrope',sans-serif;font-weight:800;font-size:clamp(52px,7.3vw,92px);line-height:.99;letter-spacing:-.055em;text-wrap:balance;text-shadow:0 5px 28px rgba(0,0,0,.34);margin:0 0 32px}
+.heroMinimal h1 span{margin-top:9px;padding:5px 17px 12px;border-radius:10px;box-shadow:0 9px 28px rgba(255,196,0,.18);letter-spacing:-.06em}
+.heroMinimal .search{border:1px solid rgba(255,255,255,.82);border-radius:16px;padding:7px;box-shadow:0 18px 48px rgba(0,0,0,.32);transition:transform .2s,box-shadow .2s}
+.heroMinimal .search:focus-within{transform:translateY(-2px);box-shadow:0 22px 55px rgba(0,0,0,.4)}
+.heroMinimal .search input{font-family:'Manrope',sans-serif;font-weight:600;color:#171717}
+.heroMinimal .search button{border-radius:12px;background:linear-gradient(135deg,#ffd633,#ffc000);box-shadow:0 5px 16px rgba(255,196,0,.28);transition:transform .2s}
+.heroMinimal .search button:hover{transform:scale(1.04)}
+.heroMinimal .search button svg{width:25px;height:25px;stroke-width:2.7}
+@media(max-width:650px){.heroMinimal .heroCopy{padding:23px 17px;border-radius:18px}.heroMinimal h1{font-size:clamp(43px,11vw,61px);line-height:1.02;letter-spacing:-.055em;margin-bottom:24px}.heroMinimal h1 span{padding:5px 10px 9px}.heroMinimal .search{border-radius:13px}.heroMinimal .search button{border-radius:10px}}
 
 </style>
 </head>
