@@ -11,6 +11,39 @@
 
 /* Official ALEGN logo background: brand yellow on every page */
 .logo img,.brand img{background-color:#FFC400!important;padding:4px!important;border-radius:10px!important;box-sizing:content-box}
+
+/* Food page: switch dark theme to ALEGN yellow */
+:root{--bg:#FFC400;--panel:#FFF9E8;--line:#D5A300;--muted:#655000}
+html,body{background:#FFC400!important;color:#171717!important}
+body{background-image:none!important}
+.top{background:#171717;color:#fff}
+header{background:#FFC400;border-bottom:2px solid #171717}
+.logo,.back,.hello,.sectionhead h2,.banner h1,.rinfo h3,.offer h3,.dish h3{color:#171717}
+.location,.banner p,.muted,.rinfo p,.dish p,.note{color:#554300}
+.search{background:#FFF9E8;border:1px solid #171717}
+.search input{color:#171717}
+.search input::placeholder{color:#75621e}
+.cats b{background:#171717;color:#FFC400}
+.banner{background:#FFE27A;border:2px solid #171717}
+.banner p{color:#554300}
+.offer,.restaurant,.dish{background:#FFF9E8;border:1px solid #D5A300;color:#171717}
+.old{color:#76652c}
+.foodAction{background:#FFF9E8;border:1px solid #171717;color:#171717}
+.foodAction small{color:#655000}
+.foodAction.primary{background:#171717;color:#FFC400;border-color:#171717}
+.foodAction.primary small{color:#FFE27A}
+.foodAction .ico{background:#FFC400;color:#171717}
+.dish button{color:#171717;border-color:#171717}
+.cart button{background:#171717;color:#FFC400}
+.note{color:#5c4b12}
+.foot{background:#171717;color:#fff;border-top:0}
+.sheet,.foodListDialog{background:#FFF9E8;color:#171717;border-color:#D5A300}
+.sheet .muted,.foodListDialog p{color:#655000}
+.close{background:#171717;color:#FFC400}
+.foodListDialog input,.foodListDialog select,.foodListDialog textarea{background:#fff;color:#171717;border-color:#c6a33c}
+.foodListDialog .note{background:#fff0b3;color:#5c4700}
+@media(max-width:650px){.banner{background:#FFE27A}}
+
 </style>  <link rel="stylesheet" href="assets/ethiopian-pattern.css">
 </head><body><div class="top">ALEGN <b>FOOD & RESTAURANTS</b> · DEMO ORDERING</div><header><div class="wrap bar"><a class="logo" href="/"><img src="https://profound-amphisbaena-taco.wpcomstaging.com/wp-content/uploads/2026/12/alegn-official-logo.jpg" alt="ALEGN official logo"></a><a class="back" href="/">← Back to ALEGN</a></div></header>
 <section class="foodFlow"><div class="wrap"><button class="foodAction primary" onclick="openFoodListing()"><span class="ico">＋</span><span><b>List Your Food</b><small>Publish your restaurant, meal or catering offer.</small></span><span class="arr">→</span></button><a class="foodAction" href="#offers"><span class="ico">⌕</span><span><b>Explore Food</b><small>Browse restaurants, meals and special offers.</small></span><span class="arr">→</span></a></div></section><main class="wrap"><div class="head"><div class="hello"><span>Hi, Guest · All food⌄</span><span>🛒 <span id="count">0</span></span></div><p class="location">📍 Choose delivery location · Addis Ababa</p><label class="search"><i data-lucide="search"></i><input id="search" placeholder="Search restaurants, foods..."></label></div>
