@@ -1,0 +1,25 @@
+/* ALEGN Ethiopian textile identity background */
+html { background: #FFC400 !important; }
+body {
+  background-color: #FFC400 !important;
+  background-image: none !important;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("./ethiopian-cloth-pattern.svg");
+  background-repeat: repeat;
+  background-size: 560px 280px;
+  background-position: center top;
+  opacity: .22;
+}
+@media (max-width: 650px) {
+  body::before { background-size: 360px 180px; opacity: .18; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { background-attachment: scroll; }
+}
