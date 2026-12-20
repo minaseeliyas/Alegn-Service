@@ -16,8 +16,13 @@
 .listingHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.listingHead h2{font:900 22px Manrope;margin:0}.listingClose{border:0;border-radius:50%;width:36px;height:36px;background:#f0f0f0;font-size:22px;cursor:pointer}
 .listingIntro{font-size:12px;color:#666;line-height:1.5;margin:0 0 16px}.listingFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.listingField{display:block;margin:9px 0;font-size:11px;font-weight:850}.listingField.full{grid-column:1/-1}.listingField input,.listingField select,.listingField textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d8d8d8;border-radius:10px;font:400 12px "DM Sans",sans-serif;background:#fff}.listingField textarea{min-height:76px;resize:vertical}.listingSubmit{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:#171717;color:#ffc400;font-weight:900;cursor:pointer}.listingNotice{margin-top:12px;padding:11px;border-radius:10px;background:#fff4c4;color:#594500;font-size:11px;line-height:1.5}
 @media(max-width:620px){.categoryFlow .wrap{grid-template-columns:1fr;gap:11px}.categoryAction{padding:16px}.listingFormGrid{grid-template-columns:1fr}.listingField.full{grid-column:auto}.listingDialog{padding:18px}}
+
+/* Consistent ALEGN official shopping-bag logo across page headers */
+.logo,.brandWord,.brand{display:inline-flex;align-items:center;gap:8px}
+.logo img,.brandWord img,.brand img{display:block;height:42px;width:auto;max-width:150px;object-fit:contain;background:#FFC400;padding:3px;border-radius:9px}
+@media(max-width:600px){.logo img,.brandWord img,.brand img{height:34px;max-width:112px}}
 </style></head><body>
-<header><div class="wrap bar"><a class="logo" href="./index.html">ALEGN <small>አለኝ</small></a><a class="btn" href="./index.html"><i data-lucide="arrow-left"></i> Back to Home</a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./index.html"><img src="https://profound-amphisbaena-taco.wpcomstaging.com/wp-content/uploads/2026/12/alegn-official-logo.jpg" alt="ALEGN official logo"></a><a class="btn" href="./index.html"><i data-lucide="arrow-left"></i> Back to Home</a></div></header>
 <main><section class="hero"><div class="wrap"><div class="eyebrow">ALEGN groceries · Fresh essentials</div><h1>Fresh food for<br>everyday living.</h1><p>Browse sample grocery listings from fruit and vegetables to pantry essentials. Discover local market-style products and compare sample prices.</p><label class="search"><input id="search" placeholder="Search groceries..."><button type="button">Search</button></label></div></section>
 
 <section class="categoryFlow" aria-label="Groceries marketplace options"><div class="wrap">
