@@ -49,6 +49,14 @@ export default async function handler(req,res){
   if(error)return send(res,400,{error:error.message});
   return send(res,200,{message:"If the account exists, a password reset link has been sent. Check your inbox and spam folder."});
  }
+ if(action==="logout"){
+  const token=String(b.access_token||"");
+  if(!token)return send(res,400,{error:"No active ALEGN session was supplied."});
+  const userClient=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
+  const{error}=await userClient.auth.signOut();
+  if(error)return send(res,400,{error:error.message});
+  return send(res,200,{message:"You have been logged out of ALEGN."});
+ }
  if(action==="login"){
   if(!email||!password)return send(res,400,{error:"Email and password are required."});
   const{data,error}=await supabase.auth.signInWithPassword({email,password});
