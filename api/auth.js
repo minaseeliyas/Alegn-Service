@@ -21,7 +21,7 @@ export default async function handler(req,res){
  if(action==="set_password"){
   const token=String(b.access_token||""),nextPassword=String(b.password||"");
   if(!token)return send(res,401,{error:"Your verification session has expired. Please verify your email again."});
-  if(nextPassword.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
+  if(nextPassword.length<6)return send(res,400,{error:"Use a password with at least 6 characters."});
   const userClient=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
   const{data,error}=await userClient.auth.updateUser({password:nextPassword});
   if(error)return send(res,400,{error:error.message});
@@ -31,7 +31,7 @@ export default async function handler(req,res){
   const role=b.role;
   if(!email||!password)return send(res,400,{error:"Email and password are required."});
   if(!["job_seeker","employer","marketplace_user"].includes(role))return send(res,400,{error:"Choose a valid ALEGN account type."});
-  if(password.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
+  if(password.length<6)return send(res,400,{error:"Use a password with at least 6 characters."});
   const{data,error}=await supabase.auth.signUp({email,password,options:{data:{pending_role:role,full_name:String(b.full_name||"").trim(),phone:String(b.phone||"").trim()}}});
   if(error)return send(res,400,{error:error.message});
   return send(res,201,{user:data.user,session:data.session,message:data.session?"Email confirmed automatically. Continue to your profile.":"A confirmation link has been sent. Open it to continue your ALEGN registration."});
