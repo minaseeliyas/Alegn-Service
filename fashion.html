@@ -20,6 +20,20 @@ footer{background:var(--ink);color:white;border-top:5px solid var(--yellow);padd
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.media img{height:195px}}
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}.bar{height:62px}.logo{font-size:22px}.hero{padding:31px 0 20px}.hero h1{font-size:38px;letter-spacing:-1.8px}.hero p{font-size:12px}.toolbar{gap:4px;padding:6px}.search{padding:10px 8px;font-size:11px}.sort{padding:0 7px;font-size:9px;max-width:112px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media img{height:155px}.info{padding:10px}.info h2{font-size:12px;min-height:30px}.price{font-size:12px}.place{font-size:9px}.foot{margin-top:9px;padding-top:9px}.view{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ALEGN category listing flow */
+.categoryFlow{padding:26px 0 30px}.categoryFlow .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.categoryAction{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #171717;border-radius:20px;padding:20px;box-shadow:0 7px 0 #17171712;transition:transform .2s,box-shadow .2s}
+.categoryAction:hover{transform:translateY(-4px);box-shadow:0 11px 0 #17171716}
+.categoryAction .actionIcon{width:48px;height:48px;border-radius:15px;background:#ffc400;display:grid;place-items:center;flex:none}
+.categoryAction .actionIcon i{width:23px;height:23px}.categoryAction b{display:block;font:850 16px Manrope, sans-serif}.categoryAction small{display:block;color:#666;font-size:11px;margin-top:4px;line-height:1.45}
+.categoryAction .actionArrow{margin-left:auto;font-size:20px;font-weight:900}
+.categoryAction.primary{background:#171717;color:#fff}.categoryAction.primary small{color:#d0d0d0}.categoryAction.primary .actionIcon{background:#ffc400;color:#171717}
+.listingModal{display:none;position:fixed;inset:0;z-index:100;background:#0009;padding:16px;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.listingModal.open{display:flex}.listingDialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border:2px solid #171717;border-radius:22px;padding:22px;box-shadow:0 22px 70px #0005}
+.listingHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.listingHead h2{font:900 22px Manrope;margin:0}.listingClose{border:0;border-radius:50%;width:36px;height:36px;background:#f0f0f0;font-size:22px;cursor:pointer}
+.listingIntro{font-size:12px;color:#666;line-height:1.5;margin:0 0 16px}.listingFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.listingField{display:block;margin:9px 0;font-size:11px;font-weight:850}.listingField.full{grid-column:1/-1}.listingField input,.listingField select,.listingField textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d8d8d8;border-radius:10px;font:400 12px "DM Sans",sans-serif;background:#fff}.listingField textarea{min-height:76px;resize:vertical}.listingSubmit{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:#171717;color:#ffc400;font-weight:900;cursor:pointer}.listingNotice{margin-top:12px;padding:11px;border-radius:10px;background:#fff4c4;color:#594500;font-size:11px;line-height:1.5}
+@media(max-width:620px){.categoryFlow .wrap{grid-template-columns:1fr;gap:11px}.categoryAction{padding:16px}.listingFormGrid{grid-template-columns:1fr}.listingField.full{grid-column:auto}.listingDialog{padding:18px}}
 </style>
 </head>
 <body>
@@ -27,6 +41,11 @@ footer{background:var(--ink);color:white;border-top:5px solid var(--yellow);padd
 <header><div class="wrap bar"><a class="logo" href="./index.html" aria-label="ALEGN home">ALEGN <span>አለኝ</span></a><a class="back" href="./index.html">← Back to home</a></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">ALEGN STYLE EDIT · MADE FOR EVERYDAY</div><h1>Find your <span>style.</span></h1><p>Explore clothing, shoes, bags and accessories from local sellers across Addis Ababa.</p></section>
+
+<section class="categoryFlow" aria-label="Fashion marketplace options"><div class="wrap">
+<button type="button" class="categoryAction primary" onclick="openAlegnListing('fashion')"><span class="actionIcon"><i data-lucide="plus-circle"></i></span><span><b>List Your Fashion</b><small>Publish your fashion listing on ALEGN.</small></span><span class="actionArrow">→</span></button>
+<a class="categoryAction" href="#items"><span class="actionIcon"><i data-lucide="search"></i></span><span><b>Explore Fashion</b><small>Browse available fashion listings and discover offers.</small></span><span class="actionArrow">→</span></a>
+</div></section>
 <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search fashion, shoes, bags or brands…"><select class="sort" id="sort" aria-label="Sort listings"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
 <div class="chips" id="chips"></div><div class="meta" id="meta" aria-live="polite"></div>
 <section class="grid" id="grid" aria-label="Fashion demo listings"></section><div class="empty" id="empty">No fashion listings match your search. Try another keyword or category.</div>
@@ -65,5 +84,29 @@ document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{se
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
 render();
+</script>
+
+<div class="listingModal" id="alegnListingModal" role="dialog" aria-modal="true" aria-labelledby="alegnListingTitle">
+<div class="listingDialog"><div class="listingHead"><h2 id="alegnListingTitle">List Your Fashion</h2><button class="listingClose" type="button" onclick="closeAlegnListing()" aria-label="Close">×</button></div>
+<p class="listingIntro">Complete the details below to prepare your fashion listing.</p>
+<form id="alegnListingForm"><input type="hidden" name="listing_type" value="fashion">
+<div class="listingFormGrid">
+<label class="listingField full">Listing title *<input name="title" required placeholder="e.g. Men's casual jacket"></label>
+<label class="listingField">Category *<select name="category" required><option value="">Choose category</option><option>Women</option><option>Men</option><option>Shoes</option><option>Bags</option><option>Accessories</option><option>Beauty</option></select></label>
+<label class="listingField">Price (ETB) *<input name="price" type="number" min="0" required placeholder="Enter price"></label>
+<label class="listingField">Price period / unit<select name="period"><option>Per item</option><option>Per set</option></select></label>
+<label class="listingField">City *<input name="city" required placeholder="e.g. Addis Ababa"></label>
+<label class="listingField">Area / Subcity<input name="area" placeholder="e.g. Bole"></label>
+<label class="listingField">Phone number *<input name="phone" type="tel" required placeholder="+251..."></label>
+<label class="listingField">Brand / seller<input name="extra" placeholder="Optional details"></label>
+<label class="listingField full">Description *<textarea name="description" required placeholder="Describe your listing, features, condition, availability or delivery details..."></textarea></label>
+<label class="listingField full">Photos<input name="photos" type="file" accept="image/*" multiple></label>
+</div><div class="listingNotice">Demo form: this prepares the listing preview only. Publishing, image uploads and seller accounts will be connected after backend integration. All listings should remain pending until ALEGN admin approval.</div>
+<button class="listingSubmit" type="submit">Preview my listing</button><p id="alegnListingResult" aria-live="polite" style="font-size:12px;font-weight:800"></p>
+</form></div></div>
+<script>
+function openAlegnListing(type){const m=document.getElementById('alegnListingModal');if(m){m.classList.add('open');document.body.style.overflow='hidden';}}
+function closeAlegnListing(){const m=document.getElementById('alegnListingModal');if(m){m.classList.remove('open');document.body.style.overflow='';}}
+document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('alegnListingModal');if(m)m.addEventListener('click',e=>{if(e.target===m)closeAlegnListing()});const f=document.getElementById('alegnListingForm');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const title=d.get('title');document.getElementById('alegnListingResult').textContent='Preview prepared for “'+title+'”. It has not been published or sent. Admin approval will be required before a listing goes live.';});if(window.lucide)lucide.createIcons();});
 </script>
 </body></html>
