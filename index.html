@@ -204,12 +204,17 @@ footer a,footer p{color:#eee}
 .cityPhotoCredits a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:650px){.cityPhotoCredits{left:20px;right:20px;bottom:67px;max-width:none;font-size:8px}}
 
-.heroLogoutBtn{font:inherit;text-align:left;cursor:pointer;background:rgba(255,196,0,.22)}.heroLogoutBtn[hidden]{display:none!important}</style>
+.heroLogoutBtn{font:inherit;text-align:left;cursor:pointer;background:rgba(255,196,0,.22)}.heroLogoutBtn[hidden]{display:none!important}
+/* Consistent ALEGN official shopping-bag logo across page headers */
+.logo,.brandWord,.brand{display:inline-flex;align-items:center;gap:8px}
+.logo img,.brandWord img,.brand img{display:block;height:42px;width:auto;max-width:150px;object-fit:contain;background:#FFC400;padding:3px;border-radius:9px}
+@media(max-width:600px){.logo img,.brandWord img,.brand img{height:34px;max-width:112px}}
+</style>
 </head>
 <body>
 <div class="top">Discover more. Shop local. Find opportunities. <strong>Welcome to ALEGN</strong></div>
 <header><div class="wrap bar">
-<a class="logo" href="#home" aria-label="ALEGN home"><span class="brandWord">ALEGN <small>አለኝ</small></span></a>
+<a class="logo" href="#home" aria-label="ALEGN home"><img src="https://profound-amphisbaena-taco.wpcomstaging.com/wp-content/uploads/2026/12/alegn-official-logo.jpg" alt="ALEGN official logo"></a>
 <div class="actions"><button class="btn dark nav-action" type="button" onclick="openModal('post')"><i data-lucide="plus-circle"></i> Post Ad</button><button class="btn dark nav-action" type="button" onclick="location.href='/jobs.html'"><i data-lucide="briefcase-business"></i> Post Job</button><button class="btn dark nav-action" type="button" onclick="location.href='/food.html'"><i data-lucide="utensils"></i> Food</button><button class="btn dark nav-action" type="button" onclick="location.href='/hotels.html'"><i data-lucide="hotel"></i> Hotels</button><button class="btn dark nav-action" type="button" onclick="location.href='/fashion.html'"><i data-lucide="shirt"></i> Fashion</button><button class="btn dark nav-action" type="button" onclick="location.href='./groceries.html'"><i data-lucide="shopping-basket"></i> Groceries</button><button class="btn dark nav-action" type="button" onclick="location.href='./rent.html'"><i data-lucide="key-round"></i> Rent</button></div>
 </div></header>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2>Log in to ALEGN</h2><button class="close" onclick="closeModals()">×</button></div><form onsubmit="previewAccount(event,'login')"><label class="field">Email or phone<input required placeholder="Enter email or phone"></label><label class="field">Password<input required type="password" placeholder="Enter password"></label><div class="modalnote">Preview only: secure account authentication is not connected yet.</div><button class="btn">Continue</button></form></div></div>
