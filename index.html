@@ -249,45 +249,44 @@ footer a,footer p{color:#eee}
 @media(max-width:560px){.heroAccountActions{gap:8px;margin-top:13px;padding:9px;border-radius:15px}.heroAccountBtn{flex-basis:100%;padding:10px 12px}.heroAccountIcon{width:32px;height:32px;flex-basis:32px}}
 @media(prefers-reduced-motion:reduce){.heroAccountActions{animation:none}.heroAccountBtn,.heroAccountBtn:before,.heroAccountArrow{transition:none}}
 
-/* ALEGN premium black value cards */
-.trust{position:relative;overflow:hidden;background:#f7f7f7;border-bottom:1px solid #e8e8e8}
-.trustMarquee{width:100%;overflow:hidden;padding:22px 0}
-.trustRow{display:flex;align-items:stretch;justify-content:flex-start;gap:16px;width:max-content;padding:0 10px;animation:trustMarqueeRight 42s linear infinite;will-change:transform}
-.trustItem{position:relative;isolation:isolate;flex:0 0 285px;min-height:88px;display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:16px 19px;overflow:visible;background:linear-gradient(145deg,#171717 0%,#050505 100%);border:1px solid #383838;border-radius:17px;box-shadow:0 8px 22px #00000018;cursor:pointer;outline:none;transform:translateZ(0);transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease,background .32s ease}
-.trustItem:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(115deg,#ffc40022,transparent 48%,#ffc40012);opacity:.65;transition:opacity .3s ease}
-.trustItem>i{width:29px;height:29px;flex:none;color:#ffc400;stroke-width:1.9;transition:transform .32s ease,filter .32s ease}
+/* ALEGN feature strip: deep black cards + persistent tap-to-zoom */
+.trust{position:relative!important;overflow:hidden!important;background:#080808!important;border-top:1px solid #252525!important;border-bottom:1px solid #252525!important}
+.trustMarquee{width:100%;overflow:hidden;padding:24px 0;background:#080808!important}
+.trustRow{display:flex!important;align-items:stretch;justify-content:flex-start!important;gap:17px!important;width:max-content!important;padding:0 12px!important;animation:trustMarqueeRight 42s linear infinite;will-change:transform}
+.trustItem{position:relative!important;isolation:isolate;flex:0 0 285px!important;min-height:92px!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:14px!important;padding:17px 20px!important;overflow:visible!important;background:#050505!important;background-image:linear-gradient(135deg,#202020 0%,#050505 72%)!important;border:1px solid #393939!important;border-radius:18px!important;box-shadow:0 9px 24px #0009!important;cursor:pointer;outline:none;transform:scale(1);transform-origin:center;transition:transform .38s cubic-bezier(.2,.85,.25,1),box-shadow .38s ease,border-color .3s ease!important}
+.trustItem:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(115deg,#ffc40028,transparent 52%,#ffc4000d);opacity:.9;pointer-events:none}
+.trustItem>i{width:30px!important;height:30px!important;flex:none;color:#ffc400!important;stroke-width:1.9;transition:transform .38s ease,filter .38s ease}
 .trustItem span{display:flex;flex-direction:column;gap:5px;min-width:0}
-.trustItem b{color:#fff;font-size:13px;font-weight:750;letter-spacing:.1px;white-space:nowrap;transition:font-size .32s ease,color .32s ease}
-.trustItem small{color:#c7c7c7;font-size:10.5px;line-height:1.45;transition:font-size .32s ease,color .32s ease}
-.trustItem:hover,.trustItem:focus,.trustItem:focus-within,.trustItem:active{z-index:5;transform:scale(1.09) translateY(-4px);border-color:#ffc400;box-shadow:0 15px 34px #00000035,0 0 0 2px #ffc40025;background:linear-gradient(145deg,#242424 0%,#080808 100%)}
-.trustItem:hover:before,.trustItem:focus:before,.trustItem:active:before{opacity:1}
-.trustItem:hover>i,.trustItem:focus>i,.trustItem:active>i{transform:scale(1.17) rotate(-5deg);filter:drop-shadow(0 0 7px #ffc40070)}
-.trustItem:hover b,.trustItem:focus b,.trustItem:active b{font-size:14px;color:#ffc400}
-.trustItem:hover small,.trustItem:focus small,.trustItem:active small{font-size:11px;color:#fff}
+.trustItem b{display:block!important;color:#fff!important;font-size:13px!important;font-weight:800!important;letter-spacing:.15px;white-space:nowrap;transition:font-size .35s ease,color .35s ease}
+.trustItem small{display:block!important;color:#c9c9c9!important;font-size:10.5px!important;line-height:1.45;transition:font-size .35s ease,color .35s ease}
+.trustItem:hover,.trustItem:focus-visible,.trustItem.is-active{z-index:10!important;transform:scale(1.12) translateY(-5px)!important;border-color:#ffc400!important;box-shadow:0 17px 40px #000c,0 0 0 2px #ffc40035,0 0 24px #ffc40025!important}
+.trustItem:hover>i,.trustItem:focus-visible>i,.trustItem.is-active>i{transform:scale(1.2) rotate(-7deg);filter:drop-shadow(0 0 8px #ffc40088)}
+.trustItem:hover b,.trustItem:focus-visible b,.trustItem.is-active b{font-size:14.5px!important;color:#ffc400!important}
+.trustItem:hover small,.trustItem:focus-visible small,.trustItem.is-active small{font-size:11px!important;color:#fff!important}
+.trustMarquee:has(.trustItem.is-active) .trustRow,.trustMarquee:hover .trustRow,.trustMarquee:focus-within .trustRow{animation-play-state:paused!important}
 @keyframes trustMarqueeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.trustMarquee:hover .trustRow,.trustMarquee:focus-within .trustRow{animation-play-state:paused}
-@media(max-width:650px){.trustMarquee{padding:17px 0}.trustRow{gap:12px;animation-duration:36s}.trustItem{flex-basis:260px;min-height:82px;padding:14px 16px}.trustItem:hover,.trustItem:focus,.trustItem:active{transform:scale(1.045) translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.trustRow{animation:none}.trustItem,.trustItem:before,.trustItem>i,.trustItem b,.trustItem small{transition:none}}
+@media(max-width:650px){.trustMarquee{padding:19px 0}.trustRow{gap:13px!important;animation-duration:36s}.trustItem{flex-basis:260px!important;min-height:86px!important;padding:15px 17px!important}.trustItem:hover,.trustItem:focus-visible,.trustItem.is-active{transform:scale(1.075) translateY(-3px)!important}}
+@media(prefers-reduced-motion:reduce){.trustRow{animation:none}.trustItem,.trustItem:before,.trustItem>i,.trustItem b,.trustItem small{transition:none!important}}
 </style>
 <div class="cityCarouselControls" aria-label="Addis Ababa photo carousel controls"><div class="cityCarouselPlace"><i data-lucide="map-pin"></i><span id="cityCurrent">Ethiopian Friendship Park</span></div><span class="cityCarouselCount" id="cityCount">01 / 04</span><div class="cityCarouselArrows"><button type="button" id="cityPrev" aria-label="Previous city photo"><i data-lucide="chevron-left"></i></button><button type="button" id="cityNext" aria-label="Next city photo"><i data-lucide="chevron-right"></i></button></div><div class="cityCarouselDots" role="group" aria-label="Choose city photo"><button class="cityDot" type="button" data-slide="0" aria-label="Show Ethiopian Friendship Park" aria-current="true"></button><button class="cityDot" type="button" data-slide="1" aria-label="Show Arada Park" aria-current="false"></button><button class="cityDot" type="button" data-slide="2" aria-label="Show Addis Ababa at night" aria-current="false"></button><button class="cityDot" type="button" data-slide="3" aria-label="Show Addis Ababa city view" aria-current="false"></button></div></div>
 </section>
 <section class="trust" aria-label="What makes ALEGN different">
   <div class="trustMarquee" id="trustMarquee">
     <div class="trustRow">
-      <article class="trustItem"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
-      <article class="trustItem"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
-      <article class="trustItem"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
-      <article class="trustItem"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
-      <article class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
-      <article class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
     </div>
     <div class="trustRow" aria-hidden="true">
-      <article class="trustItem"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
-      <article class="trustItem"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
-      <article class="trustItem"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
-      <article class="trustItem"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
-      <article class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
-      <article class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="layers"></i><span><b>All in one place</b><small>Products, shops, jobs and services together</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="globe"></i><span><b>Digital Ethiopia</b><small>Building a more connected digital marketplace</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="store"></i><span><b>Open your shop here</b><small>Showcase your business to more customers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="trending-up"></i><span><b>Grow local business</b><small>Help Ethiopian sellers reach new buyers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="briefcase-business"></i><span><b>Jobs & opportunities</b><small>Discover work and connect with employers</small></span></article>
+      <article class="trustItem" tabindex="0" role="button" aria-pressed="false"><i data-lucide="shopping-basket"></i><span><b>Simple discovery</b><small>Find what you need with less searching</small></span></article>
     </div>
   </div>
 </section>
@@ -347,5 +346,26 @@ document.getElementById('q').addEventListener('input',e=>{let v=e.target.value.t
 if(window.lucide){lucide.createIcons()}
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+</script>
+
+<script>
+(()=>{
+ const strip=document.getElementById('trustMarquee');
+ if(!strip||strip.dataset.tapZoomReady==='1') return;
+ strip.dataset.tapZoomReady='1';
+ strip.addEventListener('click',event=>{
+  const card=event.target.closest('.trustItem');
+  if(!card||!strip.contains(card)) return;
+  const wasActive=card.classList.contains('is-active');
+  strip.querySelectorAll('.trustItem.is-active').forEach(item=>{item.classList.remove('is-active');item.setAttribute('aria-pressed','false');});
+  if(!wasActive){card.classList.add('is-active');card.setAttribute('aria-pressed','true');}
+ });
+ strip.addEventListener('keydown',event=>{
+  if((event.key==='Enter'||event.key===' ')&&event.target.classList.contains('trustItem')){event.preventDefault();event.target.click();}
+ });
+ document.addEventListener('click',event=>{
+  if(!strip.contains(event.target)) strip.querySelectorAll('.trustItem.is-active').forEach(item=>{item.classList.remove('is-active');item.setAttribute('aria-pressed','false');});
+ });
+})();
 </script>
 </body></html>
