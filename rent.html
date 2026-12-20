@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc400">
+<title>Rent on ALEGN — Homes, Cars & Equipment</title>
+<meta name="description" content="Explore homes, cars, cameras, microphones, speakers and equipment for rent on ALEGN.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--yellow:#ffc400;--ink:#171717;--muted:#737373;--line:#ececec;--paper:#fff;--soft:#fff9e7}
+*{box-sizing:border-box}body{margin:0;background:#fbfaf7;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font:900 25px Manrope;letter-spacing:-1.5px}.logo small{font:800 12px "DM Sans";letter-spacing:0;background:var(--yellow);padding:4px 6px;border-radius:6px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yellow);border:0;border-radius:11px;padding:12px 17px;font-weight:900;font-size:12px;cursor:pointer}.btn.dark{background:var(--ink);color:#fff}.btn i{width:16px;height:16px}
+.hero{background:var(--yellow);padding:58px 0 52px}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:10px;font-weight:900}.hero h1{font:900 clamp(38px,6vw,64px)/1.04 Manrope;letter-spacing:-2.8px;max-width:700px;margin:16px 0}.hero p{max-width:590px;line-height:1.7;color:#493900;font-size:15px;margin:0 0 23px}.actions{display:flex;gap:10px;flex-wrap:wrap}.hero .btn.dark{background:#171717}
+.section{padding:50px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}.kicker{color:#987200;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.head h2{font:850 27px Manrope;letter-spacing:-.8px;margin:7px 0}.head p{font-size:12px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;min-height:155px;transition:.2s}.tile:hover{transform:translateY(-4px);border-color:#e6bd35;box-shadow:0 12px 30px #1717170b}.ico{width:47px;height:47px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px}.ico i{width:22px;height:22px}.tile b{font:800 14px Manrope;display:block}.tile small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:6px}
+.how{background:#f0efeb}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.num{width:29px;height:29px;border-radius:9px;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:12px}.step h3{font:800 15px Manrope;margin:14px 0 6px}.step p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.note{margin-top:22px;padding:14px 16px;background:#fff7d9;border:1px solid #f0dc98;border-radius:12px;font-size:11px;line-height:1.6;color:#5c4900}
+footer{background:var(--ink);color:#fff;padding:24px 0;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--yellow)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.hero{padding:43px 0}.head{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.grid{gap:9px}.tile{padding:15px;min-height:145px}.tile b{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="/">ALEGN <small>አለኝ</small></a><a class="btn dark" href="/"> <i data-lucide="arrow-left"></i> Back to marketplace</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">ALEGN Rent · Space, vehicles & equipment</div><h1>Find it. Rent it.<br>Make more possible.</h1><p>Explore rental opportunities in one place — from homes and cars to cameras, microphones, speakers, event equipment and more. Have something to rent out? List it on ALEGN.</p><div class="actions"><a class="btn dark" href="/?action=post-ad"><i data-lucide="plus-circle"></i> List your rental</a><a class="btn" href="#categories"><i data-lucide="search"></i> Explore rental categories</a></div></div></section>
+<section class="section" id="categories"><div class="wrap"><div class="head"><div><div class="kicker">Explore rentals</div><h2>What are you looking to rent?</h2><p>Choose a category to get started. More rental categories can be added.</p></div></div><div class="grid">
+<a class="tile" href="/browse.html?category=property-rentals"><span class="ico"><i data-lucide="house"></i></span><b>Homes & Rooms</b><small>Houses, apartments, rooms and office spaces.</small></a>
+<a class="tile" href="/browse.html?category=vehicles-rentals"><span class="ico"><i data-lucide="car-front"></i></span><b>Cars & Vehicles</b><small>Cars, motorcycles, vans and other vehicles.</small></a>
+<a class="tile" href="/browse.html?category=camera-rentals"><span class="ico"><i data-lucide="camera"></i></span><b>Cameras & Lenses</b><small>Cameras, lenses, tripods and photography gear.</small></a>
+<a class="tile" href="/browse.html?category=audio-rentals"><span class="ico"><i data-lucide="mic"></i></span><b>Microphones & Audio</b><small>Microphones, mixers and recording equipment.</small></a>
+<a class="tile" href="/browse.html?category=speaker-rentals"><span class="ico"><i data-lucide="speaker"></i></span><b>Speakers & Sound</b><small>Speakers, PA systems and sound equipment.</small></a>
+<a class="tile" href="/browse.html?category=event-equipment-rentals"><span class="ico"><i data-lucide="party-popper"></i></span><b>Event Equipment</b><small>Chairs, tents, lights and event supplies.</small></a>
+<a class="tile" href="/browse.html?category=tools-equipment-rentals"><span class="ico"><i data-lucide="wrench"></i></span><b>Tools & Equipment</b><small>Power tools, machines and work equipment.</small></a>
+<a class="tile" href="/browse.html?category=other-rentals"><span class="ico"><i data-lucide="package"></i></span><b>Other Rentals</b><small>List or discover other useful rental items.</small></a>
+</div><div class="note"><b>How listings work:</b> Rental listings submitted through ALEGN are intended to be reviewed before they appear publicly. Always confirm rental price, duration, deposit, condition and owner details directly before making an agreement.</div></div></section>
+<section class="section how"><div class="wrap"><div class="head"><div><div class="kicker">Simple rental journey</div><h2>Rent or earn from what you own</h2><p>A straightforward experience for renters and owners.</p></div></div><div class="steps"><article class="step"><span class="num">1</span><h3>Browse or list</h3><p>Find a home, vehicle or equipment, or prepare details and photos of the item you want to rent out.</p></article><article class="step"><span class="num">2</span><h3>Contact and confirm</h3><p>Discuss availability, rental duration, price, deposit, pickup or delivery and usage conditions.</p></article><article class="step"><span class="num">3</span><h3>Agree safely</h3><p>Inspect the item or property, verify the owner and agree on the rental terms before payment.</p></article></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 ALEGN. All rights reserved.</span><a href="mailto:alegnservice@gmail.com">Contact ALEGN Support</a></div></footer>
+<script>if(window.lucide){lucide.createIcons()}</script>
+</body></html>
