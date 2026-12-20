@@ -5,7 +5,7 @@
 <meta name="description" content="ALEGN — discover products, local shops and opportunities.">
 <title>ALEGN — Your marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root{--yellow:#ffc400;--ink:#171717;--muted:#737373;--line:#ececec;--paper:#fff;--soft:#fff9e7;--radius:22px;--shadow:0 18px 50px #1717170d}
@@ -173,6 +173,12 @@ footer a,footer p{color:#eee}
 .heroMinimal .search button svg{width:30px;height:30px;stroke-width:2.8}
 @media(max-width:650px){.heroMinimal .search{min-height:64px;padding:5px;border-radius:18px;gap:5px}.heroMinimal .search input{height:52px;padding:0 12px;font-size:14px}.heroMinimal .search button{min-width:112px;height:52px;gap:10px;padding:0 14px;border-radius:13px;font-size:16px}.heroMinimal .search button svg{width:23px;height:23px}}
 @media(max-width:380px){.heroMinimal .search input{font-size:12px;padding:0 8px}.heroMinimal .search button{min-width:96px;gap:7px;padding:0 10px;font-size:14px}}
+/* Responsive Amharic companion slogan */
+.heroMinimal h1{margin-bottom:16px}
+.heroAmharicTagline{font-family:"Noto Sans Ethiopic","Abyssinica SIL",sans-serif;font-size:clamp(16px,1.8vw,21px);font-weight:700;line-height:1.65;color:#fff;margin:0 0 26px;text-shadow:0 2px 16px rgba(0,0,0,.55);max-width:680px}
+.heroAmharicTagline:before{content:"";display:block;width:44px;height:3px;background:#ffc400;border-radius:3px;margin:0 0 12px}
+.heroPhotoBg{background:linear-gradient(90deg,rgba(3,10,22,.80) 0%,rgba(3,10,22,.60) 42%,rgba(3,10,22,.12) 100%),linear-gradient(0deg,rgba(3,10,22,.26),rgba(3,10,22,.02) 58%),url("/assets/alegn-digital-ethiopia-bg.webp") 58% center/cover no-repeat}
+@media(max-width:650px){.heroAmharicTagline{font-size:15px;line-height:1.7;margin-bottom:22px}.heroAmharicTagline:before{margin-bottom:9px}.heroPhotoBg{background-position:64% center}}
 
 </style>
 </head>
@@ -186,7 +192,7 @@ footer a,footer p{color:#eee}
 <div class="modal" id="registerModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2>Create an ALEGN account</h2><button class="close" onclick="closeModals()">×</button></div><form onsubmit="previewAccount(event,'register')"><label class="field">Full name<input required placeholder="Your full name"></label><label class="field">Phone number<input required type="tel" placeholder="+251..."></label><label class="field">Email<input type="email" placeholder="you@example.com"></label><label class="field">Password<input required type="password" minlength="6" placeholder="At least 6 characters"></label><div class="modalnote">Preview only: registration and secure account storage are not connected yet.</div><button class="btn">Create account</button></form></div></div>
 <div class="modal" id="postModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2>Post an advertisement</h2><button class="close" onclick="closeModals()">×</button></div><form onsubmit="sendAd(event)"><label class="field">Product or service<input id="adName" required placeholder="What are you selling?"></label><label class="field">Price (ETB)<input id="adPrice" required placeholder="e.g. 2500"></label><label class="field">Your phone<input id="adPhone" required type="tel" placeholder="+251..."></label><label class="field">Location<input id="adLocation" required placeholder="City, subcity"></label><label class="field">Description<textarea id="adDescription"></textarea></label><div class="modalnote">Your ad details will be sent to ALEGN Support on WhatsApp. This does not publish automatically.</div><button class="btn">Send ad on WhatsApp ↗</button></form></div></div>
 <main id="home">
-<section class="hero heroPhoto heroMinimal"><div class="heroPhotoBg" role="img" aria-label="Traditional market scene in Addis Ababa"></div><div class="wrap heroGrid"><div class="heroCopy reveal visible"><h1>Find what you need.<br><span>All in one place.</span></h1><form class="search" role="search" onsubmit="event.preventDefault();document.querySelector('#products').scrollIntoView({behavior:'smooth'})"><input id="q" type="search" placeholder="What are you looking for today?" aria-label="What are you looking for today?"><button type="submit" aria-label="Search ALEGN"><span>Search</span><i data-lucide="arrow-up-right"></i></button></form></div></div></section>
+<section class="hero heroPhoto heroMinimal"><div class="heroPhotoBg" role="img" aria-label="Digital Ethiopia cityscape with a young man using a smartphone"></div><div class="wrap heroGrid"><div class="heroCopy reveal visible"><h1>Find what you need.<br><span>All in one place.</span></h1><p class="heroAmharicTagline" lang="am">የሚፈልጉትን ሁሉ፣ በአንድ ቦታ።</p><form class="search" role="search" onsubmit="event.preventDefault();document.querySelector('#products').scrollIntoView({behavior:'smooth'})"><input id="q" type="search" placeholder="What are you looking for today?" aria-label="What are you looking for today?"><button type="submit" aria-label="Search ALEGN"><span>Search</span><i data-lucide="arrow-up-right"></i></button></form></div></div></section>
 <section class="trust"><div class="wrap trustRow"><div class="trustItem"><i data-lucide="shopping-basket"></i><span><b>Explore products</b><small>Find everyday essentials</small></span></div><div class="trustItem"><i data-lucide="store"></i><span><b>Support local shops</b><small>Connect with sellers</small></span></div><div class="trustItem"><i data-lucide="briefcase-business"></i><span><b>Discover opportunities</b><small>Jobs and careers</small></span></div></div></section>
 
 
