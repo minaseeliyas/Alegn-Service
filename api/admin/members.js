@@ -10,7 +10,11 @@ export default async function handler(req,res){
   const {data:users,error:userError}=await admin.auth.admin.listUsers({page:1,perPage:1000});
   if(userError)return send(res,500,{error:"Could not load administrator emails."});
   const emails=new Map((users.users||[]).map(u=>[u.id,u.email||""]));
-  return send(res,200,{administrators:(data||[]).map(x=>({...x,email:emails.get(x.user_id)||"",label:ADMIN_LABELS[x.role]}))});
+  const memberIds=new Set((data||[]).map(x=>x.user_id));
+  const {data:profiles,error:profileError}=await admin.from("profiles").select("id,full_name").limit(1000);
+  if(profileError)return send(res,500,{error:"Could not load eligible ALEGN accounts."});
+  const availableUsers=(profiles||[]).filter(p=>!memberIds.has(p.id)&&emails.has(p.id)).map(p=>({user_id:p.id,email:emails.get(p.id),full_name:p.full_name||""}));
+  return send(res,200,{administrators:(data||[]).map(x=>({...x,email:emails.get(x.user_id)||"",label:ADMIN_LABELS[x.role]})),available_users:availableUsers});
  }
  if(req.method==="POST"){
   const {user_id,role}=req.body||{};
