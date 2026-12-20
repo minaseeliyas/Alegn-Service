@@ -23,3 +23,16 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   body::before { background-attachment: scroll; }
 }
+
+/* Make the white pixels in the JPG logo appear ALEGN yellow on every page */
+.logo,.brand,.brandWord,.site-logo,.navbar-brand,.header-logo,.logo-wrap{
+  background-color:#FFC400!important;
+  border-radius:10px!important;
+  padding:3px!important;
+}
+.logo img,.brand img,.brandWord img,.site-logo img,.navbar-brand img,.header-logo img,.logo-wrap img,
+img[alt*="ALEGN" i]{
+  background-color:#FFC400!important;
+  mix-blend-mode:multiply!important;
+  border-radius:8px!important;
+}
