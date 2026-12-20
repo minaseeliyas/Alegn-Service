@@ -43,3 +43,7 @@ alter table public.moderation_items enable row level security;
 revoke all on public.admin_members from anon, authenticated;
 revoke all on public.admin_audit_logs from anon, authenticated;
 revoke all on public.moderation_items from anon, authenticated;
+
+-- Exactly one Super Administrator account may exist.
+create unique index if not exists admin_members_single_super_admin_idx
+  on public.admin_members(role) where role='super_admin';
