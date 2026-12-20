@@ -82,13 +82,23 @@ footer{background:#171717!important;color:#fff!important;border-top:5px solid #F
 footer a,footer p{color:#eee}
 @media(max-width:650px){.section,.premiumSection{border-radius:20px}}
 
+
+/* Header action buttons: unified black style with lively, accessible motion */
+.nav-action{background:#171717!important;color:#fff!important;border:1px solid #171717!important;box-shadow:0 4px 0 #0002;transform:translateY(0);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s!important;animation:navActionEnter .48s both}
+.nav-action:nth-child(2){animation-delay:.05s}.nav-action:nth-child(3){animation-delay:.1s}.nav-action:nth-child(4){animation-delay:.15s}.nav-action:nth-child(5){animation-delay:.2s}.nav-action:nth-child(6){animation-delay:.25s}
+.nav-action:hover{background:#292929!important;color:#FFC400!important;transform:translateY(-4px) scale(1.035)!important;box-shadow:0 9px 18px #17171735,0 0 0 3px #FFC40070!important}
+.nav-action:active{transform:translateY(1px) scale(.97)!important;box-shadow:0 1px 0 #0002!important}
+.nav-action i{transition:transform .25s}.nav-action:hover i{transform:rotate(-10deg) scale(1.12)}
+@keyframes navActionEnter{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.nav-action{animation:none!important;transition:none!important}.nav-action:hover,.nav-action:active{transform:none!important}}
+
 </style>
 </head>
 <body>
 <div class="top">Discover more. Shop local. Find opportunities. <strong>Welcome to ALEGN</strong></div>
 <header><div class="wrap bar">
 <a class="logo" href="#home" aria-label="ALEGN home"><span class="brandWord">ALEGN <small>አለኝ</small></span></a>
-<div class="actions"><button class="btn" type="button" onclick="openModal('post')"><i data-lucide="plus-circle"></i> Post Ad</button><button class="btn dark" type="button" onclick="location.href='/jobs.html'"><i data-lucide="briefcase-business"></i> Post Job</button><button class="btn" type="button" onclick="location.href='/hotels.html'"><i data-lucide="hotel"></i> Hotels</button><button class="btn" type="button" onclick="location.href='/fashion.html'"><i data-lucide="shirt"></i> Fashion</button><button class="btn" type="button" onclick="location.href='/groceries.html'"><i data-lucide="shopping-basket"></i> Groceries</button><button class="btn" type="button" onclick="location.href='/rent.html'"><i data-lucide="key-round"></i> Rent</button></div>
+<div class="actions"><button class="btn dark nav-action" type="button" onclick="openModal('post')"><i data-lucide="plus-circle"></i> Post Ad</button><button class="btn dark nav-action" type="button" onclick="location.href='/jobs.html'"><i data-lucide="briefcase-business"></i> Post Job</button><button class="btn dark nav-action" type="button" onclick="location.href='/hotels.html'"><i data-lucide="hotel"></i> Hotels</button><button class="btn dark nav-action" type="button" onclick="location.href='/fashion.html'"><i data-lucide="shirt"></i> Fashion</button><button class="btn dark nav-action" type="button" onclick="location.href='/groceries.html'"><i data-lucide="shopping-basket"></i> Groceries</button><button class="btn dark nav-action" type="button" onclick="location.href='/rent.html'"><i data-lucide="key-round"></i> Rent</button></div>
 </div></header>
 <div class="modal" id="loginModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2>Log in to ALEGN</h2><button class="close" onclick="closeModals()">×</button></div><form onsubmit="previewAccount(event,'login')"><label class="field">Email or phone<input required placeholder="Enter email or phone"></label><label class="field">Password<input required type="password" placeholder="Enter password"></label><div class="modalnote">Preview only: secure account authentication is not connected yet.</div><button class="btn">Continue</button></form></div></div>
 <div class="modal" id="registerModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2>Create an ALEGN account</h2><button class="close" onclick="closeModals()">×</button></div><form onsubmit="previewAccount(event,'register')"><label class="field">Full name<input required placeholder="Your full name"></label><label class="field">Phone number<input required type="tel" placeholder="+251..."></label><label class="field">Email<input type="email" placeholder="you@example.com"></label><label class="field">Password<input required type="password" minlength="6" placeholder="At least 6 characters"></label><div class="modalnote">Preview only: registration and secure account storage are not connected yet.</div><button class="btn">Create account</button></form></div></div>
