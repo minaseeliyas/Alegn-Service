@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc400">
+<title>Fashion & Beauty | ALEGN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--yellow:#ffc400;--ink:#171717;--muted:#737373;--line:#e9e5da;--paper:#fff;--soft:#fff7d8}
+*{box-sizing:border-box}html{background:var(--yellow)}body{margin:0;color:var(--ink);font-family:"DM Sans",Arial,sans-serif;background-color:var(--yellow);background-image:linear-gradient(30deg,#17171709 12%,transparent 12.5%,transparent 87%,#17171709 87.5%,#17171709),linear-gradient(150deg,#17171709 12%,transparent 12.5%,transparent 87%,#17171709 87.5%,#17171709);background-size:76px 132px}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.top{background:var(--ink);color:white;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:.25px}.top b{color:var(--yellow)}
+header{position:sticky;top:0;z-index:10;background:var(--yellow);border-bottom:2px solid var(--ink)}.bar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font:900 25px Manrope;letter-spacing:-1.4px}.logo span{font-family:"Noto Sans Ethiopic",sans-serif;font-size:14px;background:var(--ink);color:var(--yellow);padding:5px 7px;border-radius:7px;margin-left:5px}.back{font-size:12px;font-weight:900;background:var(--ink);color:white;padding:11px 15px;border-radius:11px;transition:.2s}.back:hover{transform:translateY(-2px);box-shadow:0 5px 0 #0002}
+.hero{padding:42px 0 28px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#705500}.hero h1{font:900 clamp(34px,5vw,54px)/1.05 Manrope;letter-spacing:-2.3px;margin:10px 0}.hero h1 span{background:var(--ink);color:var(--yellow);padding:1px 10px 5px;border-radius:9px}.hero p{font-size:14px;color:#4e3d00;margin:12px 0 0;max-width:620px;line-height:1.65}
+.toolbar{background:#fff;border:1px solid #17171718;border-radius:17px;padding:9px;display:flex;gap:9px;box-shadow:0 9px 0 #1717170b;margin:7px 0 16px}.search{flex:1;min-width:0;border:0;outline:0;padding:11px 13px;font-size:13px}.sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font-size:11px;font-weight:800}
+.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid #17171730;background:#fff;border-radius:30px;padding:9px 14px;font-size:10px;font-weight:900;cursor:pointer;transition:.2s}.chip:hover,.chip.active{background:var(--ink);border-color:var(--ink);color:var(--yellow)}
+.meta{font-size:11px;color:#554300;margin:3px 0 13px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 0 48px}.item{background:#fff;border:1px solid #17171720;border-radius:19px;overflow:hidden;box-shadow:0 7px 0 #1717170b;transition:transform .25s,box-shadow .25s}.item:hover{transform:translateY(-5px);box-shadow:0 13px 22px #17171718}.media{position:relative;background:#f5f2e9;overflow:hidden}.media img{display:block;width:100%;height:220px;object-fit:cover;transition:transform .45s}.item:hover .media img{transform:scale(1.05)}.flag{position:absolute;top:11px;left:11px;background:var(--yellow);color:var(--ink);border-radius:7px;padding:6px 8px;font-size:8px;font-weight:900;letter-spacing:.5px}.info{padding:14px}.type{font-size:9px;color:#947000;font-weight:900;letter-spacing:1px;text-transform:uppercase}.info h2{font:800 14px Manrope;margin:7px 0 6px;min-height:34px}.price{font-size:13px;font-weight:900;color:#8b6800}.place{font-size:10px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px}.place i{width:12px;height:12px}.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:11px;margin-top:12px}.demo{font-size:8px;font-weight:900;letter-spacing:.6px;color:#745700;background:#fff4c4;padding:5px 7px;border-radius:5px}.view{font-size:9px;font-weight:900;color:#171717;border-bottom:2px solid var(--yellow);padding-bottom:2px}
+.empty{display:none;background:white;border-radius:16px;text-align:center;padding:35px 15px;color:var(--muted);font-size:13px;margin-bottom:40px}.notice{background:#fff9e6;border:1px solid #e8ce6a;border-radius:12px;padding:13px 15px;font-size:10px;color:#5d4900;line-height:1.55;margin:0 0 35px}
+footer{background:var(--ink);color:white;border-top:5px solid var(--yellow);padding:22px 0;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer span{color:#ccc}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.media img{height:195px}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}.bar{height:62px}.logo{font-size:22px}.hero{padding:31px 0 20px}.hero h1{font-size:38px;letter-spacing:-1.8px}.hero p{font-size:12px}.toolbar{gap:4px;padding:6px}.search{padding:10px 8px;font-size:11px}.sort{padding:0 7px;font-size:9px;max-width:112px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media img{height:155px}.info{padding:10px}.info h2{font-size:12px;min-height:30px}.price{font-size:12px}.place{font-size:9px}.foot{margin-top:9px;padding-top:9px}.view{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">DISCOVER YOUR STYLE <b>• ALEGN FASHION</b></div>
+<header><div class="wrap bar"><a class="logo" href="/">ALEGN <span>አለኝ</span></a><a class="back" href="/">← Back to home</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">ALEGN STYLE EDIT · MADE FOR EVERYDAY</div><h1>Find your <span>style.</span></h1><p>Explore clothing, shoes, bags and accessories from local sellers across Addis Ababa.</p></section>
+<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search fashion, shoes, bags or brands…"><select class="sort" id="sort" aria-label="Sort listings"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="chips" id="chips"></div><div class="meta" id="meta" aria-live="polite"></div>
+<section class="grid" id="grid" aria-label="Fashion demo listings"></section><div class="empty" id="empty">No fashion listings match your search. Try another keyword or category.</div>
+<p class="notice"><b>Demo catalogue:</b> These 10 fashion listings, seller details and prices are fictional examples for testing the ALEGN website. They are not real offers and cannot be purchased.</p>
+</main>
+<footer><div class="wrap"><b>© 2026 ALEGN · አለኝ</b><span>Discover more. Shop local. Find your style.</span></div></footer>
+<script>
+const categories=[["all","All fashion"],["women","Women"],["men","Men"],["shoes","Shoes"],["bags","Bags"],["accessories","Accessories"]];
+const products=[
+{name:"Women's everyday outfit",price:2200,location:"CMC, Addis Ababa",category:"women",type:"Clothing",image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85"},
+{name:"Classic men's casual shirt",price:1450,location:"Piazza, Addis Ababa",category:"men",type:"Men's clothing",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"},
+{name:"Urban white sneakers",price:3400,location:"Bole, Addis Ababa",category:"shoes",type:"Footwear",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"},
+{name:"Elegant women's handbag",price:2800,location:"Bole, Addis Ababa",category:"bags",type:"Bags",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85"},
+{name:"Denim jacket",price:3200,location:"Megenagna, Addis Ababa",category:"men",type:"Outerwear",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85"},
+{name:"Women's modern streetwear",price:2600,location:"Sar Bet, Addis Ababa",category:"women",type:"Clothing",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85"},
+{name:"Leather shoulder bag",price:3900,location:"Kazanchis, Addis Ababa",category:"bags",type:"Bags",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85"},
+{name:"Premium casual jacket",price:4200,location:"Mexico, Addis Ababa",category:"men",type:"Outerwear",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85"},
+{name:"Minimal wristwatch",price:1850,location:"Arat Kilo, Addis Ababa",category:"accessories",type:"Accessories",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=85"},
+{name:"Women's fashion collection",price:2950,location:"Lideta, Addis Ababa",category:"women",type:"Clothing",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85"}
+];
+let selected="all";
+const money=n=>"ETB "+n.toLocaleString("en-US");
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ let list=products.filter(p=>(selected==="all"||p.category===selected)&&[p.name,p.location,p.type,p.category].join(" ").toLowerCase().includes(q));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("meta").textContent=list.length+" demo fashion listing"+(list.length===1?"":"s")+" · "+(categories.find(c=>c[0]===selected)||categories[0])[1];
+ document.getElementById("grid").innerHTML=list.map(p=>'<article class="item"><div class="media"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'"><span class="flag">DEMO LISTING</span></div><div class="info"><div class="type">'+p.type+'</div><h2>'+p.name+'</h2><div class="price">'+money(p.price)+'</div><div class="place"><i data-lucide="map-pin"></i>'+p.location+'</div><div class="foot"><span class="demo">SAMPLE POST</span><span class="view">PREVIEW</span></div></div></article>').join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.id===selected));
+ if(window.lucide)lucide.createIcons();
+}
+document.getElementById("chips").innerHTML=categories.map(c=>'<button class="chip" type="button" data-id="'+c[0]+'">'+c[1]+'</button>').join("");
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{selected=c.dataset.id;render()}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+render();
+</script>
+</body></html>
