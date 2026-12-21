@@ -214,6 +214,12 @@ footer a,footer p{color:#eee}
 
 /* Official ALEGN logo background: brand yellow on every page */
 .logo img,.brand img{background-color:#FFC400!important;padding:4px!important;border-radius:10px!important;box-sizing:content-box}
+
+.addCartBtn,.add-cart{width:100%;min-height:43px;margin-top:13px;border:0;border-radius:999px;background:#FFC400;color:#171717;display:flex;align-items:center;justify-content:center;gap:8px;font:800 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:inset 0 -2px 0 #dba900;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s}
+.addCartBtn:hover,.add-cart:hover{background:#ffd02b;transform:translateY(-2px);box-shadow:0 7px 16px #d9a60035,inset 0 -2px 0 #dba900}
+.addCartBtn:active,.add-cart:active{transform:scale(.96)}
+.addCartBtn.added,.add-cart.added{background:#171717;color:#FFC400;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.addCartBtn,.add-cart{transition:none}}
 </style>
   <link rel="stylesheet" href="assets/ethiopian-pattern.css?v=3">
 </head>
@@ -362,4 +368,13 @@ document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(
  document.addEventListener('click',event=>{if(!strip.contains(event.target))close();});
 })();
 </script>
-</body></html>
+<script>
+document.querySelectorAll('a.product .details').forEach(details=>{
+ if(details.querySelector('.addCartBtn')) return;
+ const button=document.createElement('button');
+ button.type='button'; button.className='addCartBtn'; button.textContent='🛒 Add to Cart';
+ button.setAttribute('aria-label','Add product to cart');
+ button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();button.classList.add('added');button.textContent='✓ Added to Cart';});
+ details.appendChild(button);
+});
+</script></body></html>
