@@ -7,7 +7,7 @@ export default async function handler(req,res){
   return send(res,200,{profile:data});
  }
  if(req.method==="PATCH"){
-  const b=req.body||{},allowed=["full_name","phone","location","headline","skills","experience","cv_url","portfolio_url","company_name","photo_url","date_of_birth","gender","country","city","occupation_title","sector","sub_sectors","about_me","education","certifications","languages"],update=Object.fromEntries(Object.entries(b).filter(([k])=>allowed.includes(k)));
+  const b=req.body||{},allowed=["full_name","phone","location","headline","skills","experience","cv_url","portfolio_url","company_name","photo_url","date_of_birth","gender","country","city","occupation_title","sector","sub_sectors","about_me","education","certifications","languages","cover_letter","certificate_urls","telegram_username"],update=Object.fromEntries(Object.entries(b).filter(([k])=>allowed.includes(k)));
   if(b.role!==undefined){if(!["job_seeker","employer"].includes(b.role))return send(res,400,{error:"Invalid account role."});update.role=b.role;}
   const{data,error}=await admin.from("profiles").upsert({id:auth.user.id,...update}).select().single();
   if(error)return send(res,400,{error:"Could not update profile."});
