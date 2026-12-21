@@ -3,6 +3,20 @@ import {createClient} from "@supabase/supabase-js";
 export default async function handler(req,res){
  if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
  const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(action==="quick_job_seeker_signup"){
+  const fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim();
+  if(!fullName)return send(res,400,{error:"Enter your first and last name."});
+  const identity=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2));
+  const internalEmail="jobseeker-"+identity+"@accounts.alegn.local";
+  const temporaryPassword=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2))+"Aa9!";
+  const{data:created,error:createError}=await admin.auth.admin.createUser({email:internalEmail,password:temporaryPassword,email_confirm:true,user_metadata:{pending_role:"job_seeker",registration_method:"quick_profile"}});
+  if(createError)return send(res,400,{error:"Could not create your Job Seeker profile. Please try again."});
+  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role:"job_seeker",full_name:fullName,phone:phone||null,location:location||null});
+  if(profileError){await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not save your profile. Please try again."});}
+  const{data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email:internalEmail,password:temporaryPassword});
+  if(loginError){await admin.from("profiles").delete().eq("id",created.user.id);await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not start your profile session. Please try again."});}
+  return send(res,201,{user:created.user,session:loginData.session,message:"Your Job Seeker profile has been created."});
+ }
  if(action==="quick_employer_signup"){
   const employerType=b.employer_type==="private"?"private":"company",fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim(),companyName=String(b.company_name||"").trim(),sector=String(b.sector||"").trim();
   if(!email||!/^\S+@\S+\.\S+$/.test(email))return send(res,400,{error:"Enter a valid contact email address."});
