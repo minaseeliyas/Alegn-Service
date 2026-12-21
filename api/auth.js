@@ -1,8 +1,22 @@
-import {supabase,send} from "./_lib/supabase.js";
+import {supabase,admin,send} from "./_lib/supabase.js";
 import {createClient} from "@supabase/supabase-js";
 export default async function handler(req,res){
  if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
  const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(action==="quick_employer_signup"){
+  const employerType=b.employer_type==="private"?"private":"company",fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim(),companyName=String(b.company_name||"").trim(),sector=String(b.sector||"").trim();
+  if(!email||!/^\S+@\S+\.\S+$/.test(email))return send(res,400,{error:"Enter a valid contact email address."});
+  if(!phone||!location||!fullName)return send(res,400,{error:"Name, phone number and location are required."});
+  if(employerType==="company"&&!companyName)return send(res,400,{error:"Enter the company or organization name."});
+  const temporaryPassword=(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2))+"Aa9!";
+  const{data:created,error:createError}=await admin.auth.admin.createUser({email,password:temporaryPassword,email_confirm:true,user_metadata:{pending_role:"employer",employer_type:employerType}});
+  if(createError)return send(res,400,{error:/already|registered|exists/i.test(createError.message)?"This email already has an ALEGN account. Please log in with that account or use another contact email.":createError.message});
+  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role:"employer",full_name:fullName,phone,location,company_name:employerType==="company"?companyName:"Private employer — "+fullName,headline:employerType==="company"?sector:"Private employer"});
+  if(profileError){await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not save employer information. Please try again."});}
+  const{data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email,password:temporaryPassword});
+  if(loginError)return send(res,500,{error:"Your employer profile was created, but we could not start the posting session. Please contact ALEGN support."});
+  return send(res,201,{user:created.user,session:loginData.session,message:"Employer information saved. You can set a password later; your vacancy will be reviewed before publication."});
+ }
  if(action==="send_email_otp"){
   const role=b.role;
   if(!email)return send(res,400,{error:"Enter a valid email address."});
