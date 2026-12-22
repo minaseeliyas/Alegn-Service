@@ -82,6 +82,96 @@ main.wrap{display:flex;flex-direction:column}main.wrap>#workspace{order:-1;paddi
 
 .cv-divider{height:1px;background:#eee5d1;margin:22px 0}.field select[multiple]{min-height:132px;padding:10px}.field select[multiple] option{padding:7px;border-radius:5px}
  .profile-complete{max-width:520px;margin:12px auto;padding:26px 20px;text-align:center;border:1px solid var(--line,#e5e7eb);border-radius:20px;background:var(--surface,#fff)}.profile-complete-icon{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#e9f8ef;color:#16834a;font-size:28px;font-weight:800}.profile-complete p{line-height:1.65;color:var(--muted,#667085)}.profile-complete-note{margin:18px 0;padding:12px;border-radius:12px;background:#fff8df;color:#5f4b00;font-size:14px}</style>  <link rel="stylesheet" href="assets/ethiopian-pattern.css?v=3">
+<style id="jobs-page-modern-ui">
+/* ALEGN Jobs — modern responsive visual refresh */
+html,body{background:#f6f6f3!important}
+body{color:#171717!important;background-image:none!important;font-family:"DM Sans",sans-serif}
+body:before{display:none!important}
+header{background:rgba(23,23,23,.96)!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 28px rgba(0,0,0,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .bar{min-height:72px}
+header .nav a{color:#f4f1e8!important;opacity:.82;transition:opacity .2s,color .2s,transform .2s}
+header .nav a:hover{color:#ffc400!important;opacity:1;transform:translateY(-1px)}
+header .brand{box-shadow:0 5px 18px rgba(255,196,0,.18)}
+header .actions .btn{font-size:12px;padding:10px 15px}
+.hero{padding:82px 0 78px;background:radial-gradient(circle at 82% 22%,rgba(255,196,0,.22),transparent 27%),radial-gradient(circle at 12% 100%,rgba(255,196,0,.12),transparent 30%),#171717!important;color:#fff}
+.hero:before{width:500px;height:500px;right:-120px;top:-280px;border-color:rgba(255,196,0,.25);box-shadow:0 0 0 45px rgba(255,196,0,.035),0 0 0 95px rgba(255,196,0,.025)}
+.hero:after{border-color:rgba(255,255,255,.13);background:rgba(255,196,0,.08)}
+.hero .tag{background:rgba(255,196,0,.13);border:1px solid rgba(255,196,0,.35);color:#ffd84d;padding:8px 13px;letter-spacing:.7px}
+.hero h1{font-size:clamp(42px,6.4vw,68px);line-height:1.02;letter-spacing:-2.8px;color:#fff;margin-top:19px}
+.hero p{color:#c9c8c2;font-size:16px;line-height:1.8;max-width:570px}
+.hero .actions{margin-top:30px;gap:12px}
+.hero .btn{min-height:48px;padding:14px 21px;border-radius:13px}
+.hero .btn.dark{background:#ffc400;color:#171717}
+.hero .btn:not(.dark){background:#fff;color:#171717}
+.hero-visual{border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#292929,#101010);border-radius:28px;padding:28px;transform:none;box-shadow:0 28px 70px rgba(0,0,0,.35);animation:jobsFloat 7s ease-in-out infinite}
+.hero-visual-icon{box-shadow:0 10px 28px rgba(255,196,0,.2)}
+.hero-visual strong{font-size:26px;letter-spacing:-.7px}
+main.wrap{max-width:1200px;padding:0 0 22px}
+#vacancies{padding:54px 0 42px}
+#vacancies .topline{align-items:center;margin-bottom:20px}
+#vacancies .section-heading{gap:15px}
+#vacancies .section-symbol{width:50px;height:50px;border-radius:16px;background:#ffc400;color:#171717;box-shadow:0 7px 18px rgba(255,196,0,.18)}
+#vacancies .topline h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.8px}
+#jobCount{display:inline-flex;margin-top:5px;padding:5px 10px;border-radius:30px;background:#fff1b8;color:#6c5200;font-weight:800;font-size:11px}
+#postOpen{padding:13px 18px;border-radius:12px;box-shadow:0 7px 18px rgba(255,196,0,.2)}
+.filters{align-items:center;margin:20px 0 25px;padding:9px;border:1px solid #e8e6df;border-radius:17px;background:#fff;box-shadow:0 12px 32px rgba(23,23,23,.055)}
+.searchbox{min-height:46px;padding:0 14px;color:#8c887d}
+.searchbox input{font-size:14px!important;color:#171717!important}
+.searchbox input::placeholder{color:#9a988f}
+.filters select{min-height:46px;border:1px solid #e9e7e1!important;border-radius:11px!important;color:#37352f;font-size:13px;font-weight:700}
+#jobs{gap:19px}
+#jobs .card{position:relative;overflow:hidden;padding:22px;border:1px solid #eae8e1!important;border-radius:19px!important;background:#fff!important;box-shadow:0 5px 18px rgba(23,23,23,.035)!important;animation:jobsCardIn .55s cubic-bezier(.2,.75,.25,1) both}
+#jobs .card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#ffc400;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+#jobs .card:hover{transform:translateY(-6px);border-color:#e4c24a!important;box-shadow:0 18px 38px rgba(23,23,23,.09)!important}
+#jobs .card:hover:before{transform:scaleX(1)}
+#jobs .card h3{font-size:18px;letter-spacing:-.35px;line-height:1.35}
+#jobs .card>b{font-size:12px;color:#777}
+#jobs .company-mark{width:46px;height:46px;border-radius:14px;background:#fff4c5;color:#765700}
+#jobs .tag{padding:6px 10px;background:#f5f3ed;color:#5b574d;border:1px solid #ebe8de;font-size:10px;letter-spacing:.2px}
+#jobs .meta{gap:9px 13px;margin:13px 0;color:#777;font-size:11px}
+#jobs .card p{color:#65635d;line-height:1.7;font-size:13px;min-height:62px}
+#jobs .foot{border-color:#efede7;padding-top:15px}
+#jobs .foot small{color:#999;font-size:10px}
+#jobs .apply{padding:10px 13px;border-radius:10px;font-size:11px;box-shadow:0 5px 12px rgba(255,196,0,.16)}
+#jobs .empty{border:1px dashed #d9d5c9;border-radius:18px;background:#fff;padding:40px 20px;color:#777}
+#workspace .panel{border:1px solid #e9e6dc!important;border-radius:22px!important;background:#fff!important;box-shadow:0 15px 40px rgba(23,23,23,.06)!important;padding:clamp(18px,3vw,30px)}
+#workspace .panel h2{font:850 26px Manrope;letter-spacing:-.7px}
+#workspace .rowitem{padding:16px 0;border-color:#efede7;line-height:1.6}
+.btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(23,23,23,.13)}
+.btn:active{transform:scale(.96);transition-duration:.12s}
+footer{margin-top:22px!important;border-top:4px solid #ffc400!important}
+@keyframes jobsCardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jobsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:850px){
+ .hero{padding:62px 0}
+ .hero .wrap{grid-template-columns:1fr}
+ .hero-visual{display:block;justify-self:start;width:min(100%,430px);margin-top:10px}
+ #vacancies{padding:40px 0 30px}
+}
+@media(max-width:650px){
+ header .bar{min-height:62px}
+ .hero{padding:46px 0 42px}
+ .hero h1{font-size:clamp(39px,11vw,54px);letter-spacing:-1.9px}
+ .hero p{font-size:14px}
+ .hero .actions{display:grid;grid-template-columns:1fr 1fr}
+ .hero .actions .btn{width:100%;justify-content:center;font-size:12px;padding:12px 9px}
+ .hero-visual{padding:22px;border-radius:22px}
+ #vacancies{padding:34px 0 26px}
+ #vacancies .topline{gap:15px}
+ #vacancies .topline>.btn{width:100%;justify-content:center}
+ .filters{padding:9px;gap:8px}
+ .searchbox{min-height:44px}
+ #jobs{gap:13px}
+ #jobs .card{padding:18px}
+ #jobs .card p{min-height:0}
+ #jobs .foot{align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #jobs .card,.hero-visual{animation:none!important}
+ .btn,.card,.hero-visual{transition:none!important}
+}
+</style>
 </head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 9a2 2 0 0 0 2-2m10 10a2 2 0 0 0 2-2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol></svg>
 <header><div class="wrap bar"><a class="brand" href="/"><img src="https://profound-amphisbaena-taco.wpcomstaging.com/wp-content/uploads/2026/12/alegn-official-logo.jpg" alt="ALEGN"></a><nav class="nav"><a href="/"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#vacancies"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Find jobs</a><a href="#workspace" id="dashboardNav"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Dashboard</a></nav><div class="actions"><button class="btn dark" id="loginOpen">Log in</button><button class="btn" id="registerOpen">Join ALEGN</button></div></div></header>
 <section class="hero"><div class="wrap"><div class="hero-copy"><span class="tag"><svg class="ico" aria-hidden="true" style="width:13px;height:13px"><use href="#i-spark"/></svg> ALEGN JOBS & CAREERS</span><h1>Find a job.<br>Post a job.</h1><p>Discover your next career opportunity or connect with the right people for your team. ALEGN makes finding work and hiring talent simple.</p><div class="actions"><button class="btn dark" id="seekBtn"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> Job Seeker</button><button class="btn" id="hireBtn"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg> Post a job</button></div></div><aside class="hero-visual"><div class="hero-visual-top"><span>YOUR NEXT MOVE STARTS HERE</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></div><div class="hero-visual-icon"><svg class="ico xl" aria-hidden="true"><use href="#i-briefcase"/></svg></div><strong>Opportunities<br>meet talent.</strong><p>One place to take the next step in your career or grow your team.</p><div class="visual-pills"><span>Find opportunities</span><span>Hire smarter</span></div></aside></div></section>
