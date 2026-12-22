@@ -28,7 +28,9 @@ export default async function handler(req,res){
   return send(res,200,{verification:data,company_verification_status:profile?.company_verification_status||"not_submitted"});
  }
  if(req.method==="PATCH"){
-  if(profile?.role!=="admin")return send(res,403,{error:"Only administrators can review company verification requests."});
+  const {requireAdmin}=await import("./admin/_access.js");
+  const adminAuth=await requireAdmin(req,"users");
+  if(adminAuth.error)return send(res,adminAuth.status,{error:adminAuth.error});
   const b=req.body||{},id=String(b.id||""),status=String(b.status||"");
   if(!id||!["approved","rejected"].includes(status))return send(res,400,{error:"Choose a valid verification request and review decision."});
   const{data:v,error:lookupError}=await admin.from("company_verifications").select("user_id").eq("id",id).maybeSingle();
