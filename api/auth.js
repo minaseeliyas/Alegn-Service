@@ -58,7 +58,7 @@ export default async function handler(req,res){
  if(action==="set_password"){
   const token=String(b.access_token||""),nextPassword=String(b.password||"");
   if(!token)return send(res,401,{error:"Your verification session has expired. Please verify your email again."});
-  if(nextPassword.length<6)return send(res,400,{error:"Use a password with at least 6 characters."});
+  if(nextPassword.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
   const userClient=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
   const{data,error}=await userClient.auth.updateUser({password:nextPassword});
   if(error)return send(res,400,{error:error.message});
@@ -81,7 +81,7 @@ export default async function handler(req,res){
   return send(res,200,{user:data.user,session:data.session,message:"Email verified. Complete your profile."});
  }
  if(action==="forgot_password"){
-  if(!email)return send(res,400,{error:"Enter your administrator email address."});
+  if(!email)return send(res,400,{error:"Enter your account email address."});
   const{error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:"https://alegn-service.vercel.app/reset-password.html"});
   if(error)return send(res,400,{error:error.message});
   return send(res,200,{message:"If the account exists, a password reset link has been sent. Check your inbox and spam folder."});
