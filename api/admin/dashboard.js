@@ -35,6 +35,10 @@ export default async function handler(req,res){
  if(verificationError)return send(res,500,{error:"Could not load employer verification requests. Check the company verification migration."});
  const verifications=[];
  for(const v of employerApprovals||[]){const documents={};for(const [key,path] of Object.entries({trade_license:v.trade_license_path,representative_id:v.representative_id_path,authorization_letter:v.authorization_letter_path})){if(path){const {data:signed,error}=await admin.storage.from("company-verification-documents").createSignedUrl(path,3600);documents[key]={url:signed?.signedUrl||null,error:error?.message||null,path};}else{documents[key]={url:null,error:"No file was submitted.",path:null};}}const profile=users.find(u=>u.id===v.user_id)||null;verifications.push({...v,account_email:profile?.email||"",profile,documents});}
+ const submittedUserIds=new Set(verifications.map(v=>v.user_id));
+ for(const profile of users.filter(u=>u.role==="employer"&&u.employer_type==="company"&&!submittedUserIds.has(u.id))){
+  verifications.push({id:"profile-"+profile.id,user_id:profile.id,company_name:profile.company_name||profile.full_name||"Company profile",representative_type:"not_submitted",status:"not_submitted",submitted_at:profile.created_at||null,account_email:profile.email||"",profile,documents:{trade_license:{url:null,error:"No verification request submitted.",path:null},representative_id:{url:null,error:"No verification request submitted.",path:null},authorization_letter:{url:null,error:"No verification request submitted.",path:null}}});
+ }
  const counts={users:users.length,jobSeekers:users.filter(u=>u.role==="job_seeker").length,employers:users.filter(u=>u.role==="employer").length,jobs:(jobs.data||[]).length,pendingJobs:(jobs.data||[]).filter(j=>j.status==="pending").length,applications:(applications.data||[]).length,pendingModeration:(moderation.data||[]).filter(x=>x.status==="pending").length};
  return send(res,200,{users,jobs:jobs.data||[],applications:applications.data||[],moderation:moderation.data||[],employerApprovals:verifications,counts,admin:{role:auth.member.role,permissions:p}});
 }
