@@ -15,6 +15,10 @@ export default async function handler(req,res){
  if(userError)return send(res,500,{error:"Could not load account email addresses."});
  const emails=new Map((authUsers?.users||[]).map(u=>[u.id,u.email||""]));
  const users=(profiles.data||[]).map(u=>({...u,email:emails.get(u.id)||""}));
+ const {data:employerApprovals,error:verificationError}=p.includes("users")?await admin.from("company_verifications").select("*").order("submitted_at",{ascending:false}).limit(500):{data:[],error:null};
+ if(verificationError)return send(res,500,{error:"Could not load employer verification requests. Check the company verification migration."});
+ const verifications=[];
+ for(const v of employerApprovals||[]){const documents={};for(const [key,path] of Object.entries({trade_license:v.trade_license_path,representative_id:v.representative_id_path,authorization_letter:v.authorization_letter_path})){if(path){const {data:signed}=await admin.storage.from("company-verification-documents").createSignedUrl(path,300);documents[key]=signed?.signedUrl||null;}}verifications.push({...v,documents});}
  const counts={users:users.length,jobSeekers:users.filter(u=>u.role==="job_seeker").length,employers:users.filter(u=>u.role==="employer").length,jobs:(jobs.data||[]).length,pendingJobs:(jobs.data||[]).filter(j=>j.status==="pending").length,applications:(applications.data||[]).length,pendingModeration:(moderation.data||[]).filter(x=>x.status==="pending").length};
- return send(res,200,{users,jobs:jobs.data||[],applications:applications.data||[],moderation:moderation.data||[],counts,admin:{role:auth.member.role,permissions:p}});
+ return send(res,200,{users,jobs:jobs.data||[],applications:applications.data||[],moderation:moderation.data||[],employerApprovals:verifications,counts,admin:{role:auth.member.role,permissions:p}});
 }
