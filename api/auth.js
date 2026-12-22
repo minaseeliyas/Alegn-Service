@@ -34,7 +34,7 @@ export default async function handler(req,res){
   if(employerType==="company"&&!companyName)return send(res,400,{error:"Enter the company or organization name."});
   const{data:created,error:createError}=await admin.auth.admin.createUser({email,password:accountPassword,email_confirm:true,user_metadata:{pending_role:"employer",employer_type:employerType}});
   if(createError)return send(res,400,{error:/already|registered|exists/i.test(createError.message)?"This email already has an ALEGN account. Please log in with that account or use another contact email.":createError.message});
-  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role:"employer",full_name:fullName,phone,location,company_name:employerType==="company"?companyName:"Private employer — "+fullName,headline:employerType==="company"?sector:"Private employer"});
+  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role:"employer",employer_type:employerType,company_verification_status:employerType==="company"?"pending":"not_required",full_name:fullName,phone,location,company_name:employerType==="company"?companyName:"Private employer — "+fullName,headline:employerType==="company"?sector:"Private employer"});
   if(profileError){await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not save employer information. Please try again."});}
   const{data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email,password:accountPassword});
   if(loginError){await admin.from("profiles").delete().eq("id",created.user.id);await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not start your employer session. Please try again."});}
