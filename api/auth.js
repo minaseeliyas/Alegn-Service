@@ -3,6 +3,15 @@ import {createClient} from "@supabase/supabase-js";
 export default async function handler(req,res){
  if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
  const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(action==="google_oauth"){
+  const redirectTo=String(b.redirect_to||"https://alegn-service.vercel.app/jobs.html?employer_google=1");
+  if(!/^https:\/\/alegn-service\.vercel\.app\//.test(redirectTo))return send(res,400,{error:"Invalid Google sign-in return address."});
+  const base=String(process.env.SUPABASE_URL||"").replace(/\/$/,"");
+  const key=String(process.env.SUPABASE_ANON_KEY||"");
+  if(!base||!key)return send(res,500,{error:"Google sign-in is not configured."});
+  const url=base+"/auth/v1/authorize?provider=google&flow_type=implicit&redirect_to="+encodeURIComponent(redirectTo)+"&apikey="+encodeURIComponent(key);
+  return send(res,200,{url});
+ }
  if(action==="quick_job_seeker_signup"){
   const fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim();
   if(!fullName)return send(res,400,{error:"Enter your first and last name."});
