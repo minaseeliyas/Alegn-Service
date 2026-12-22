@@ -5,7 +5,7 @@ export default async function handler(req,res){
  const auth=await requireAdmin(req,"overview");if(auth.error)return send(res,auth.status,{error:auth.error});
  const p=auth.permissions;
  const [profiles,jobs,applications,moderation]=await Promise.all([
-  p.includes("users")?admin.from("profiles").select("id,role,full_name,phone,location,headline,skills,company_name,created_at").order("created_at",{ascending:false}).limit(500):Promise.resolve({data:[],error:null}),
+  p.includes("users")?admin.from("profiles").select("*").order("created_at",{ascending:false}).limit(500):Promise.resolve({data:[],error:null}),
   p.includes("jobs")?admin.from("jobs").select("*").order("created_at",{ascending:false}).limit(500):Promise.resolve({data:[],error:null}),
   p.includes("applications")?admin.from("applications").select("*").order("created_at",{ascending:false}).limit(1000):Promise.resolve({data:[],error:null}),
   p.some(x=>["products","rentals","hotels","shops","marketing"].includes(x))?admin.from("moderation_items").select("*").order("created_at",{ascending:false}).limit(1000):Promise.resolve({data:[],error:null})
@@ -18,7 +18,7 @@ export default async function handler(req,res){
  const {data:employerApprovals,error:verificationError}=p.includes("users")?await admin.from("company_verifications").select("*").order("submitted_at",{ascending:false}).limit(500):{data:[],error:null};
  if(verificationError)return send(res,500,{error:"Could not load employer verification requests. Check the company verification migration."});
  const verifications=[];
- for(const v of employerApprovals||[]){const documents={};for(const [key,path] of Object.entries({trade_license:v.trade_license_path,representative_id:v.representative_id_path,authorization_letter:v.authorization_letter_path})){if(path){const {data:signed}=await admin.storage.from("company-verification-documents").createSignedUrl(path,300);documents[key]=signed?.signedUrl||null;}}verifications.push({...v,documents});}
+ for(const v of employerApprovals||[]){const documents={};for(const [key,path] of Object.entries({trade_license:v.trade_license_path,representative_id:v.representative_id_path,authorization_letter:v.authorization_letter_path})){if(path){const {data:signed,error}=await admin.storage.from("company-verification-documents").createSignedUrl(path,3600);documents[key]={url:signed?.signedUrl||null,error:error?.message||null,path};}else{documents[key]={url:null,error:"No file was submitted.",path:null};}}const profile=users.find(u=>u.id===v.user_id)||null;verifications.push({...v,account_email:profile?.email||"",profile,documents});}
  const counts={users:users.length,jobSeekers:users.filter(u=>u.role==="job_seeker").length,employers:users.filter(u=>u.role==="employer").length,jobs:(jobs.data||[]).length,pendingJobs:(jobs.data||[]).filter(j=>j.status==="pending").length,applications:(applications.data||[]).length,pendingModeration:(moderation.data||[]).filter(x=>x.status==="pending").length};
  return send(res,200,{users,jobs:jobs.data||[],applications:applications.data||[],moderation:moderation.data||[],employerApprovals:verifications,counts,admin:{role:auth.member.role,permissions:p}});
 }
