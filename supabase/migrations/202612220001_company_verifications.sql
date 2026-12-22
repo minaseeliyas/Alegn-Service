@@ -1,4 +1,4 @@
-alter table public.profiles add column if not exists employer_type text not null default 'company' check (employer_type in ('private','company')), add column if not exists company_verification_status text not null default 'not_required' check (company_verification_status in ('not_required','pending','approved','rejected'));
+alter table public.profiles add column if not exists employer_type text not null default 'company' check (employer_type in ('private','company')), add column if not exists company_verification_status text not null default 'not_required' check (company_verification_status in ('not_required','pending','approved','rejected')), add column if not exists company_profile_complete boolean not null default false;
 create table if not exists public.company_verifications (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null unique references public.profiles(id) on delete cascade,
