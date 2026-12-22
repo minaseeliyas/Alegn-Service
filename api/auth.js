@@ -28,7 +28,7 @@ export default async function handler(req,res){
  }
  if(action==="create_job_seeker_account"){
   const fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim(),accountPassword=String(b.password||"");
-  if(!email||!/^[^\\s]+@[^\\s]+\\.[^\\s]+$/.test(email))return send(res,400,{error:"Enter a valid email address."});
+  if(!email||!/^[^\s]+@[^\s]+\.[^\s]+$/.test(email))return send(res,400,{error:"Enter a valid email address."});
   if(accountPassword.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
   if(!fullName)return send(res,400,{error:"Enter your first and last name."});
   const{data:created,error:createError}=await admin.auth.admin.createUser({email,password:accountPassword,email_confirm:true,user_metadata:{pending_role:"job_seeker",registration_method:"email_password"}});
