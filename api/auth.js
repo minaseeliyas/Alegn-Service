@@ -26,6 +26,19 @@ export default async function handler(req,res){
   if(loginError){await admin.from("profiles").delete().eq("id",created.user.id);await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not start your profile session. Please try again."});}
   return send(res,201,{user:created.user,session:loginData.session,message:"Your Job Seeker profile has been created."});
  }
+ if(action==="create_job_seeker_account"){
+  const fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim(),accountPassword=String(b.password||"");
+  if(!email||!/^[^\\s]+@[^\\s]+\\.[^\\s]+$/.test(email))return send(res,400,{error:"Enter a valid email address."});
+  if(accountPassword.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
+  if(!fullName)return send(res,400,{error:"Enter your first and last name."});
+  const{data:created,error:createError}=await admin.auth.admin.createUser({email,password:accountPassword,email_confirm:true,user_metadata:{pending_role:"job_seeker",registration_method:"email_password"}});
+  if(createError)return send(res,400,{error:/already|registered|exists/i.test(createError.message)?"This email already has an ALEGN account. Please log in or use another email address.":createError.message});
+  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role:"job_seeker",full_name:fullName,phone:phone||null,location:location||null});
+  if(profileError){await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not save your Job Seeker profile. Please try again."});}
+  const{data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email,password:accountPassword});
+  if(loginError){await admin.from("profiles").delete().eq("id",created.user.id);await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not start your account session. Please try again."});}
+  return send(res,201,{user:created.user,session:loginData.session,message:"Your Job Seeker account is ready. Use this email and password to sign in anytime."});
+ }
  if(action==="quick_employer_signup"){
   const employerType=b.employer_type==="private"?"private":"company",fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim(),location=String(b.location||"").trim(),companyName=String(b.company_name||"").trim(),sector=String(b.sector||"").trim(),accountPassword=String(b.password||"");
   if(!email||!/^[^\s]+@[^\s]+\.[^\s]+$/.test(email))return send(res,400,{error:"Enter a valid account email address."});
