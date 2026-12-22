@@ -34,7 +34,70 @@ footer a,footer p{color:#eee}
 
 /* Official ALEGN logo background: brand yellow on every page */
 .logo img,.brand img{background-color:#FFC400!important;padding:4px!important;border-radius:10px!important;box-sizing:content-box}
- .application-details{min-width:220px;max-width:390px;max-height:280px;overflow:auto;line-height:1.55}.application-details p{margin:5px 0 9px}.application-details a{font-weight:800;color:#765600}.application-details strong{font-size:11px}</style>  <link rel="stylesheet" href="assets/ethiopian-pattern.css?v=3">
+ .application-details{min-width:220px;max-width:390px;max-height:280px;overflow:auto;line-height:1.55}.application-details p{margin:5px 0 9px}.application-details a{font-weight:800;color:#765600}.application-details strong{font-size:11px}</style>  <link rel="stylesheet" href="assets/ethiopian-pattern.css?v=3"><style>
+/* Modern ALEGN admin dashboard refresh */
+:root{--admin-yellow:#ffc400;--admin-ink:#171717;--admin-muted:#737373;--admin-line:#e9e6de;--admin-surface:#fff;--admin-bg:#f5f4f0}
+html,body{background:var(--admin-bg)!important;background-image:none!important}
+body:before{display:none!important}
+#app.shell{max-width:1440px;padding:28px 34px 48px}
+#app>.top{position:relative;overflow:hidden;align-items:center;padding:24px 26px;margin:0 0 24px;border:1px solid #171717;border-radius:22px;background:var(--admin-ink)!important;box-shadow:0 12px 28px #17171716}
+#app>.top:after{content:"";position:absolute;width:190px;height:190px;right:20%;top:-125px;border:26px solid #ffc40018;border-radius:50%;pointer-events:none}
+#app>.top .brand{font:900 24px Manrope,sans-serif;letter-spacing:-.8px;gap:9px}
+#app>.top .brand span:first-child{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--admin-yellow)!important;color:#171717!important}
+#app>.top .brand span:last-child{font-size:16px;font-weight:700;color:#d6d6d6!important}
+#app>.top .sub{color:#b9b9b9;font-size:12px}
+#app>.top .actions{position:relative;z-index:1}
+#app>.top .btn{min-height:40px;padding:10px 15px;border-radius:11px}
+#app>.top .btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff25}
+#app>.top .btn.dark{background:var(--admin-yellow);color:#171717}
+.stats{gap:16px;margin:0 0 24px}
+.stat{position:relative;overflow:hidden;min-height:112px;padding:20px 21px;border:1px solid var(--admin-line);border-radius:17px;background:#fff;box-shadow:0 5px 18px #17171708;transition:transform .2s ease,box-shadow .2s ease}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17171712}
+.stat:after{content:"";position:absolute;right:-20px;bottom:-34px;width:90px;height:90px;border-radius:50%;background:#ffc40022}
+.stat small{position:relative;z-index:1;color:var(--admin-muted);font-size:12px;letter-spacing:.01em}
+.stat strong{position:relative;z-index:1;font-size:31px;letter-spacing:-1.2px}
+.tabs{position:sticky;top:8px;z-index:5;gap:7px;padding:9px;margin:0 0 16px;border:1px solid var(--admin-line);border-radius:15px;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 6px 20px #1717170b}
+.tab{padding:10px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:#555;font-size:12px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.tab:hover{background:#f5f2e9;color:#171717;transform:translateY(-1px)}
+.tab.active{background:#171717;color:#ffc400;border-color:#171717;box-shadow:0 3px 8px #17171720}
+.toolbar{align-items:center;margin:0 0 14px}
+.toolbar input,.toolbar select{min-height:43px;border:1px solid #e4e1d8;border-radius:11px;background:#fff;box-shadow:0 2px 6px #17171705}
+.toolbar input{flex:1;min-width:220px}
+.tablewrap{border:1px solid var(--admin-line);border-radius:17px;background:#fff;box-shadow:0 8px 28px #17171708}
+table{min-width:800px}
+th{position:sticky;top:0;padding:15px 16px;background:#f8f7f3;color:#777;font-size:10px;letter-spacing:.09em}
+td{padding:16px;border-bottom:1px solid #f1efe9;font-size:12px;line-height:1.5}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#fffdf6}
+td strong{font-size:13px;letter-spacing:-.1px}
+td small{font-size:11px;color:#85817a}
+.pill{padding:5px 10px;border:1px solid #e9e5da;background:#f7f5ef;color:#5c574e;font-size:10px;letter-spacing:.02em}
+.pill.pending,.pill.submitted{border-color:#f1d77c;background:#fff5d2;color:#795900}
+.pill.published,.pill.hired,.pill.approved{border-color:#bce5c9;background:#e9f8ee;color:#17663a}
+.pill.rejected{border-color:#f2c2bd;background:#fff0ee;color:#a11}
+.actions{gap:7px}
+.actions .btn,.btn{min-height:34px;padding:8px 12px;border-radius:9px;font-size:11px;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,filter .18s ease}
+.btn:hover{filter:brightness(.97);box-shadow:0 4px 10px #17171715}
+.btn:active{transform:scale(.96)}
+.btn.danger{background:#fff0ee;color:#a11;border:1px solid #f4d0cc}
+.btn.ghost{border:1px solid #e9e6de}
+.application-details{padding:11px 12px;border:1px solid #eeeae1;border-radius:11px;background:#fcfbf8}
+.application-details a{color:#795900;text-decoration:none}
+.application-details a:hover{text-decoration:underline}
+.empty{padding:58px 24px;font-size:13px}
+.foot{margin-top:18px;color:#89857d}
+.login{margin:9vh auto;padding:34px;border:1px solid #e8e4da;border-radius:23px;box-shadow:0 22px 65px #17171712}
+.login .brand{font:900 24px Manrope;gap:10px}
+.login .brand img{height:43px;width:auto;max-width:145px;object-fit:contain}
+.login h1{letter-spacing:-.8px}
+.login .field{font-size:12px;color:#49463f}
+.login .field input{min-height:46px;border:1px solid #e5e1d8;border-radius:11px;background:#fcfbf8}
+.login .field input:focus,.toolbar input:focus,.toolbar select:focus{outline:3px solid #ffc40044;border-color:#c69a00}
+.login .btn{min-height:45px;border-radius:11px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d6a500;outline-offset:2px}
+@media(max-width:760px){#app.shell{padding:15px 12px 32px}#app>.top{align-items:flex-start;flex-direction:column;padding:19px;border-radius:17px}#app>.top .actions{width:100%;flex-wrap:wrap}#app>.top .actions .btn{flex:1}.stats{gap:9px}.stat{min-height:96px;padding:14px;border-radius:13px}.stat strong{font-size:26px}.tabs{top:4px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;padding:10px 12px}.toolbar input{min-width:100%;width:100%}.toolbar select{flex:1;min-width:0;width:100%}.tablewrap{border-radius:13px}table{min-width:760px}.login{margin:7vh 16px;padding:25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head><body>
 <div id="loginView" class="login"><div class="brand"><img src="https://profound-amphisbaena-taco.wpcomstaging.com/wp-content/uploads/2026/12/alegn-official-logo.jpg" alt="ALEGN official logo"> Admin</div><p class="sub">Secure administrator sign in</p><form id="loginForm" novalidate><label class="field">Administrator email<input name="email" type="email" required autocomplete="username"></label><label class="field">Password<input name="password" type="password" required autocomplete="current-password"></label><button type="submit" class="btn dark" style="width:100%">Sign in</button></form><p id="loginMsg" class="msg"></p><button type="button" class="btn ghost" id="forgotPassword" style="width:100%;margin:0 0 14px">Forgot password?</button><a href="/jobs.html" class="sub">← Back to ALEGN Jobs</a></div>
 <main id="app" class="shell hidden"><header class="top"><div><div class="brand"><span>A</span> ALEGN <span style="background:none;padding:0">Administrator</span></div><div class="sub">Platform overview · User and content management</div></div><div class="actions"><a class="btn ghost" href="/admin-management.html" style="text-decoration:none;color:inherit">Manage admins</a><button class="btn ghost" id="refresh">↻ Refresh</button><button class="btn dark" id="logout">Log out</button></div></header>
