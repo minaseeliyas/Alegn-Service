@@ -19,6 +19,12 @@
     },
     "plugins": [
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2e2146f5-39fb-4a59-a29b-70c3fba2830f"
+      }
+    },
+    "owner": "alegnservice"
   }
 }
