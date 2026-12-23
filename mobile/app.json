@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "ALEGN",
+    "slug": "alegn",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "alegn",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alegn.marketplace"
+    },
+    "android": {
+      "package": "com.alegn.marketplace",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC400"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-sqlite"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}
