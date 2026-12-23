@@ -1,0 +1,27 @@
+{
+  "name": "alegn-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "build": "eas build --platform all"
+  },
+  "dependencies": {
+    "expo": "~58.0.0",
+    "react": "*",
+    "react-native": "*",
+    "@expo/vector-icons": "^15.0.3",
+    "@supabase/supabase-js": "^2.57.0",
+    "expo-sqlite": "*",
+    "react-native-url-polyfill": "^2.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2",
+    "@types/react": "~19.2.0"
+  }
+}
