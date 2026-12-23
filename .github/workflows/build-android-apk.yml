@@ -26,7 +26,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install mobile app dependencies
         working-directory: mobile
@@ -40,8 +40,8 @@ jobs:
 
       - name: Save the Expo project ID
         run: |
-          if ! grep -q 'REPLACE_WITH_EAS_PROJECT_ID' mobile/app.json; then
-            echo "Expo project ID already configured."
+          if git diff --quiet -- mobile/app.json; then
+            echo "Expo project configuration is unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
