@@ -1,0 +1,57 @@
+name: Build ALEGN Android APK
+
+on:
+  push:
+    branches:
+      - feature/alegn-mobile-app
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-android-apk.yml"
+      - "!mobile/app.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out ALEGN
+        uses: actions/checkout@v4
+        with:
+          ref: feature/alegn-mobile-app
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install mobile app dependencies
+        working-directory: mobile
+        run: npm install
+
+      - name: Link the Expo project
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest init --force --non-interactive
+
+      - name: Save the Expo project ID
+        run: |
+          if ! grep -q 'REPLACE_WITH_EAS_PROJECT_ID' mobile/app.json; then
+            echo "Expo project ID already configured."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/app.json
+          git commit -m "Configure ALEGN Expo project ID"
+          git push
+
+      - name: Build installable Android APK
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest build --platform android --profile preview --non-interactive
