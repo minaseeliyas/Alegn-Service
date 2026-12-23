@@ -37,6 +37,14 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: npx eas-cli@latest init --force --non-interactive
 
+      - name: Add Supabase configuration to the EAS build profile
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node -e 'const fs = require("fs"); const p = JSON.parse(fs.readFileSync("eas.json", "utf8")); p.build = p.build || {}; p.build.preview = p.build.preview || {}; p.build.preview.env = { ...(p.build.preview.env || {}), EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }; fs.writeFileSync("eas.json", JSON.stringify(p, null, 2) + "\n");'
+
       - name: Build installable Android APK
         working-directory: mobile
         env:
