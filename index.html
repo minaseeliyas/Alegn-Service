@@ -475,6 +475,55 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 #food #foodStart .choice i,#food #foodStart .choice svg{font-size:15px!important;width:16px!important;height:16px!important}
 @media(min-width:700px){#food #foodStart .food-searchbar{max-width:620px!important}#food #foodStart>.grid{max-width:420px!important}}
 </style>
+
+<style id="alegn-food-carousel-motion-fix">
+/* Restore the five-slide, 3-second-per-slide food promotion carousel. */
+#food #foodPremiumWindow{overflow:hidden!important}
+#food #foodPremiumWindow .food-feature-track{
+  display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+  width:max-content!important;max-width:none!important;
+  animation:alegnFoodBannerLoop 15s linear infinite!important;
+  transform:translate3d(0,0,0);will-change:transform;
+}
+#food #foodPremiumWindow .food-feature-slide{
+  display:flex!important;flex:0 0 min(1080px,calc(100vw - 32px))!important;
+  width:min(1080px,calc(100vw - 32px))!important;height:230px!important;
+  min-height:230px!important;position:relative!important;overflow:hidden!important;
+  align-items:flex-end!important;padding:24px!important;
+  background:#171714!important;isolation:isolate;
+}
+#food #foodPremiumWindow .food-feature-slide:not(:first-child){display:flex!important}
+#food #foodPremiumWindow .food-feature-slide>img{
+  display:block!important;position:absolute!important;z-index:-2!important;
+  inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+}
+#food #foodPremiumWindow .food-feature-slide::before{display:none!important}
+#food #foodPremiumWindow .food-feature-slide::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:-1!important;
+  inset:0!important;border-radius:0!important;
+  background:linear-gradient(90deg,#171714 0%,#171714e8 35%,#171714a8 57%,#17171412 100%)!important;
+}
+#food #foodPremiumWindow .food-feature-copy{
+  display:flex!important;position:relative!important;z-index:1!important;
+  flex-direction:column!important;align-items:flex-start!important;
+  width:min(54%,500px)!important;max-width:500px!important;gap:7px!important;
+}
+#food #foodPremiumWindow .food-feature-copy small{color:#ffc400!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.5px!important}
+#food #foodPremiumWindow .food-feature-copy h2{color:#fff!important;font:700 clamp(23px,3vw,34px)/1.08 'Space Grotesk',sans-serif!important;margin:3px 0!important}
+#food #foodPremiumWindow .food-feature-copy p{color:#fff!important;font-size:13px!important;line-height:1.35!important;margin:0!important}
+#food #foodPremiumWindow .food-feature-copy b{color:#ffc400!important;font-size:11px!important}
+#food #foodPremiumWindow .food-feature-cta{display:inline-flex!important;color:#171714!important;background:#ffc400!important;border-radius:9px!important;padding:8px 11px!important;font-size:11px!important;font-weight:900!important;margin-top:5px!important}
+@keyframes alegnFoodBannerLoop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:600px){
+ #food #foodPremiumWindow .food-feature-slide{height:210px!important;min-height:210px!important;padding:18px!important}
+ #food #foodPremiumWindow .food-feature-copy{width:68%!important}
+ #food #foodPremiumWindow .food-feature-copy h2{font-size:24px!important}
+ #food #foodPremiumWindow .food-feature-copy p{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#food #foodPremiumWindow .food-feature-track{animation:none!important}}
+</style>
+
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
