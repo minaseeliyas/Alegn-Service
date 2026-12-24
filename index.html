@@ -199,6 +199,15 @@
    <button class="primary full" type="submit">Submit restaurant for verification</button>
   </form>
  </div>
+
+ <div id="foodOwnerDashboard" class="panel" style="display:none;margin-top:18px">
+  <button class="back" type="button" onclick="closeFoodOwnerDashboard()">← Back to Post Food</button>
+  <h2 class="page-title">Restaurant owner dashboard</h2>
+  <p class="muted">Your storefront application and incoming food orders appear here on this device in preview mode.</p>
+  <div id="foodOwnerApplication"></div>
+  <div class="heading" style="margin-top:22px"><h2>Incoming orders</h2><span id="foodOwnerOrderCount">0 orders</span></div>
+  <div id="foodOwnerOrders"><div class="empty">No orders yet.</div></div>
+ </div>
 </div></div>
 </section>
 <section id="saved" class="page"><div class="section"><h1 class="page-title">Saved items</h1><p class="muted">Your bookmarked products, vacancies and listings.</p><div id="savedList" class="panel empty"><div class="emoji">♡</div>No saved items yet.</div></div></section>
@@ -524,6 +533,90 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 @media(prefers-reduced-motion:reduce){#food #foodPremiumWindow .food-feature-track{animation:none!important}}
 </style>
 
+
+<style id="alegn-food-owner-order-workflow">
+#food .food-owner-dashboard-link{display:inline-flex;align-items:center;justify-content:center;margin:12px 0 0;border:1px solid #171714;background:#fff;color:#171714;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800}
+#food .food-owner-order{background:#fff;border:1px solid #eee5c9;border-radius:14px;padding:13px;margin:10px 0}
+#food .food-owner-order h3{font-size:14px;margin:0 0 6px}
+#food .food-owner-order p{font-size:12px;color:#666;margin:5px 0}
+#food .food-owner-order .food-status-select{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px;margin-top:8px}
+#food .food-call-link{display:inline-flex;background:#171714;color:#ffc400;text-decoration:none;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800;margin-top:9px}
+#food .food-owner-application{background:#fff8dc;border:1px solid #eadcae;border-radius:13px;padding:13px;margin-top:12px}
+#food .food-owner-application img{width:70px;height:70px;object-fit:cover;border-radius:12px;margin:5px 8px 0 0}
+#food .food-owner-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:600px){#food .food-owner-form-grid{grid-template-columns:1fr}}
+</style>
+<script id="alegn-food-owner-order-workflow-script">
+(function(){
+ const STORE='alegn_food_preview_v1';
+ const phones={'Habesha Kitchen':'+251911000001','Urban Bite':'+251911000002','Fresh Sip Cafe':'+251911000003'};
+ const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{"applications":[],"orders":[]}')}catch(e){return {applications:[],orders:[]}}};
+ const write=data=>localStorage.setItem(STORE,JSON.stringify(data));
+ const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const fileData=file=>new Promise(resolve=>{if(!file){resolve('');return}const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve('');reader.readAsDataURL(file)});
+ function addBusinessFields(){
+  const form=document.getElementById('foodBusinessForm');if(!form||form.dataset.enhanced==='yes')return;form.dataset.enhanced='yes';
+  const old=[...form.querySelectorAll('.field')].find(x=>x.textContent.includes('Business logo / cover photo'));
+  if(old)old.outerHTML='<div class="food-owner-form-grid"><div class="field"><label>Restaurant logo</label><input id="foodBusinessLogo" type="file" accept="image/*"></div><div class="field"><label>Cover / storefront photo</label><input id="foodBusinessCover" type="file" accept="image/*"></div></div>';
+  const service=[...form.querySelectorAll('.field')].find(x=>x.textContent.includes('Service options'));
+  if(service)service.insertAdjacentHTML('beforebegin',`
+   <div class="field"><label>Menu item name</label><input id="foodBusinessItemName" required placeholder="e.g. Special Tibs"></div>
+   <div class="food-owner-form-grid"><div class="field"><label>Menu item price (ETB)</label><input id="foodBusinessItemPrice" type="number" min="1" required placeholder="450"></div><div class="field"><label>Food category</label><select id="foodBusinessItemCategory"><option>Ethiopian</option><option>Fast Food</option><option>Drinks</option><option>Breakfast</option><option>Dessert</option><option>Other</option></select></div></div>
+   <div class="field"><label>Food photo</label><input id="foodBusinessItemPhoto" type="file" accept="image/*" required></div>
+   <div class="field"><label>Menu item description</label><textarea id="foodBusinessItemDescription" required placeholder="Describe ingredients, portion and taste"></textarea></div>
+   <div class="field"><label>Opening hours</label><input id="foodBusinessHours" placeholder="e.g. Every day, 8:00 AM – 10:00 PM"></div>
+  `);
+  const submit=form.querySelector('button[type="submit"]');if(submit)submit.textContent='Submit storefront for admin review';
+ }
+ function openDashboard(){addBusinessFields();document.getElementById('foodExplore').style.display='none';document.getElementById('foodStart').style.display='block';document.getElementById('foodListing').style.display='block';document.getElementById('foodIndividualForm').style.display='none';document.getElementById('foodRestaurantForm').style.display='none';document.getElementById('foodOwnerDashboard').style.display='block';renderDashboard();document.getElementById('foodOwnerDashboard').scrollIntoView({behavior:'smooth',block:'start'})}
+ window.closeFoodOwnerDashboard=function(){document.getElementById('foodOwnerDashboard').style.display='none';document.getElementById('foodListing').style.display='block';window.scrollTo({top:0,behavior:'smooth'})};
+ window.openFoodOwnerDashboard=openDashboard;
+ window.updateFoodOrderStatus=function(id,status){const data=read();const order=data.orders.find(x=>x.id===id);if(order){order.status=status;write(data);renderDashboard();}};
+ function renderDashboard(){
+  const data=read(),app=data.applications[data.applications.length-1],appEl=document.getElementById('foodOwnerApplication');
+  appEl.innerHTML=app?`<div class="food-owner-application"><strong>${escapeHtml(app.name)}</strong> <span class="tag">Pending admin approval</span><p>${escapeHtml(app.type)} · ${escapeHtml(app.area)}, ${escapeHtml(app.city)}</p><p>Phone: ${escapeHtml(app.phone)} · ${escapeHtml(app.hours||'Hours not provided')}</p>${app.logo?'<img alt="Restaurant logo" src="'+app.logo+'">':''}${app.cover?'<img alt="Storefront cover" src="'+app.cover+'">':''}<p><b>Menu preview:</b> ${escapeHtml(app.itemName)} — ETB ${escapeHtml(app.itemPrice)}</p>${app.itemPhoto?'<img alt="Food item" src="'+app.itemPhoto+'">':''}<p class="muted">Your storefront is not public until ALEGN admin approval. This preview stores the application only in this browser.</p></div>`:'<div class="empty">No restaurant application submitted on this device yet.</div>';
+  document.getElementById('foodOwnerOrderCount').textContent=data.orders.length+' orders';
+  document.getElementById('foodOwnerOrders').innerHTML=data.orders.length?data.orders.slice().reverse().map(o=>`<article class="food-owner-order"><h3>${escapeHtml(o.ref)} · ${escapeHtml(o.restaurant)}</h3><p><b>${escapeHtml(o.customer)}</b> · ${escapeHtml(o.phone)}</p><p>${escapeHtml(o.items)} </p><p>Total: <b>ETB ${Number(o.total).toLocaleString()}</b> · ${escapeHtml(o.fulfillment)}</p><p>Address: ${escapeHtml(o.address||'Not required')}</p><select class="food-status-select" aria-label="Update order status" onchange="updateFoodOrderStatus('${o.id}',this.value)"><option ${o.status==='New order'?'selected':''}>New order</option><option ${o.status==='Accepted'?'selected':''}>Accepted</option><option ${o.status==='Preparing'?'selected':''}>Preparing</option><option ${o.status==='Ready'?'selected':''}>Ready</option><option ${o.status==='Completed'?'selected':''}>Completed</option><option ${o.status==='Rejected'?'selected':''}>Rejected</option></select></article>`).join(''):'<div class="empty">No incoming orders yet. New customer orders will appear here in preview mode.</div>';
+ }
+ function enhanceCheckout(){
+  const form=document.getElementById('foodCheckout');if(!form||form.dataset.enhanced==='yes')return;form.dataset.enhanced='yes';
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();e.stopImmediatePropagation();
+   if(!foodCart.length){notify('Add at least one menu item first.');return}
+   const mode=document.getElementById('foodFulfillment').value;
+   if(mode==='Restaurant delivery'&&!document.getElementById('foodAddress').value.trim()){notify('Enter your delivery address.');return}
+   const total=foodCart.reduce((sum,x)=>sum+x.qty*x.p,0),ref='ALG-F'+(1001+read().orders.length);
+   const phone=phones[selectedRestaurantName]||'+251911000000';
+   const order={id:ref,ref,restaurant:selectedRestaurantName==='All restaurants'?(foodCart[0]?.r||'Restaurant'):selectedRestaurantName,customer:document.getElementById('foodCustomer').value.trim(),phone:document.getElementById('foodPhone').value.trim(),items:foodCart.map(x=>x.n+' × '+x.qty).join(', '),total,fulfillment:mode,address:document.getElementById('foodAddress').value.trim(),status:'New order',createdAt:new Date().toISOString()};
+   const data=read();data.orders.push(order);write(data);
+   const restaurantPhone=phones[order.restaurant]||phone;
+   document.getElementById('foodOrderStatus').innerHTML='<div class="panel"><div class="food-kicker">Order submitted · Preview</div><h2 class="page-title">Order '+escapeHtml(ref)+'</h2><p class="muted">Your order has been added to the restaurant owner dashboard in this browser preview. Status: New order.</p><p class="muted">Fulfillment: '+escapeHtml(mode)+' · Total: ETB '+total.toLocaleString()+'</p><a class="food-call-link" href="tel:'+restaurantPhone.replace(/[^+0-9]/g,'')+'">☎ Call '+escapeHtml(order.restaurant)+'</a><p class="muted">For a real notification across different accounts/devices, ALEGN must connect the order system to Supabase and send dashboard notifications.</p></div>';
+   foodCart=[];renderFoodCart();form.reset();document.getElementById('foodAddressField').style.display='none';document.getElementById('foodOrderStatus').scrollIntoView({behavior:'smooth',block:'start'});
+  },true);
+ }
+ function enhanceBusinessForm(){
+  const form=document.getElementById('foodBusinessForm');if(!form||form.dataset.workflow==='yes')return;form.dataset.workflow='yes';
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();e.stopImmediatePropagation();addBusinessFields();
+   const val=id=>document.getElementById(id)?.value?.trim()||'';
+   const [logo,cover,itemPhoto]=await Promise.all([fileData(document.getElementById('foodBusinessLogo')?.files[0]),fileData(document.getElementById('foodBusinessCover')?.files[0]),fileData(document.getElementById('foodBusinessItemPhoto')?.files[0])]);
+   const fields=[...form.querySelectorAll('.field input:not([type=file]),.field textarea,.field select')];
+   const app={name:fields[0]?.value||'',type:fields[1]?.value||'',description:fields[2]?.value||'',city:fields[3]?.value||'',area:fields[4]?.value||'',address:fields[5]?.value||'',contact:fields[6]?.value||'',phone:fields[7]?.value||'',email:fields[8]?.value||'',services:fields[9]?.value||'',logo,cover,itemName:val('foodBusinessItemName'),itemPrice:val('foodBusinessItemPrice'),itemCategory:val('foodBusinessItemCategory'),itemPhoto,itemDescription:val('foodBusinessItemDescription'),hours:val('foodBusinessHours'),status:'Pending admin approval'};
+   if(!app.name||!app.phone||!app.itemName||!app.itemPrice||!itemPhoto){notify('Complete the required business and menu details, including a food photo.');return}
+   const data=read();data.applications.push(app);write(data);form.reset();document.getElementById('foodOwnerDashboard').style.display='block';document.getElementById('foodExplore').style.display='none';document.getElementById('foodListing').style.display='block';renderDashboard();document.getElementById('foodOwnerDashboard').scrollIntoView({behavior:'smooth',block:'start'});notify('Storefront application submitted for admin review.');
+  },true);
+ }
+ function init(){
+  addBusinessFields();enhanceCheckout();enhanceBusinessForm();
+  const listing=document.getElementById('foodListing');
+  if(listing&&!document.getElementById('foodOwnerDashboardButton')){const b=document.createElement('button');b.id='foodOwnerDashboardButton';b.type='button';b.className='food-owner-dashboard-link';b.textContent='▣ Restaurant owner dashboard';b.onclick=openDashboard;listing.insertBefore(b,document.getElementById('foodOwnerDashboard'));}
+  const appForm=document.getElementById('foodBusinessForm');
+  if(appForm){const callout=document.createElement('p');callout.className='muted';callout.textContent='Your storefront includes your business profile and first menu item. After admin approval, your restaurant page and menu can appear in See Food.';appForm.prepend(callout);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ setTimeout(init,700);setTimeout(init,1600);
+})();
+</script>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
