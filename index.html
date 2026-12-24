@@ -220,6 +220,19 @@ footer a,footer p{color:#eee}
 .addCartBtn:active,.add-cart:active{transform:scale(.96)}
 .addCartBtn.added,.add-cart.added{background:#171717;color:#FFC400;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.addCartBtn,.add-cart{transition:none}}
+
+/* ALEGN mobile floating pill navigation */
+.alegn-floating-nav{display:none}
+@media(max-width:650px){
+  body{padding-bottom:108px}
+  .alegn-floating-nav{position:fixed;z-index:1000;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(390px,calc(100% - 30px));height:68px;padding:7px 10px;display:grid;grid-template-columns:1fr 1fr 1.12fr 1fr;align-items:center;gap:4px;background:#171717;border:1px solid #ffffff20;border-radius:999px;box-shadow:0 12px 34px #0005,0 3px 10px #0002}
+  .alegn-floating-nav a,.alegn-floating-nav button{min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#d4d4d4;text-decoration:none;font:700 9px "DM Sans",Arial,sans-serif;cursor:pointer;border-radius:999px;-webkit-tap-highlight-color:transparent}
+  .alegn-floating-nav a i,.alegn-floating-nav button i{width:20px;height:20px;stroke-width:2}
+  .alegn-floating-nav a.active{color:#FFC400}
+  .alegn-floating-nav .nav-post{height:52px;background:#FFC400;color:#171717;border-radius:18px;box-shadow:0 5px 13px #ffc40035;gap:2px}
+  .alegn-floating-nav .nav-post i{width:22px;height:22px;stroke-width:2.6}
+  .alegn-floating-nav a:active,.alegn-floating-nav button:active{transform:scale(.94)}
+}
 </style>
   <link rel="stylesheet" href="assets/ethiopian-pattern.css?v=3">
 </head>
@@ -379,4 +392,12 @@ document.querySelectorAll('a.product .details').forEach(details=>{
  button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();button.classList.add('added');button.textContent='✓ Added to Cart';});
  details.appendChild(button);
 });
-</script></body></html>
+</script>
+<nav class="alegn-floating-nav" id="alegnFloatingNav" aria-label="Main navigation">
+  <a class="active" href="/index.html" aria-current="page"><i data-lucide="house"></i><span>Home</span></a>
+  <a href="/account.html#saved"><i data-lucide="heart"></i><span>Saved</span></a>
+  <button class="nav-post" type="button" onclick="openModal('post')" aria-label="Post an ad"><i data-lucide="plus"></i><span>Post</span></button>
+  <a href="/account.html"><i data-lucide="user-round"></i><span>Profile</span></a>
+</nav>
+
+</body></html>
