@@ -342,4 +342,62 @@ document.getElementById('employerForm').addEventListener('submit',e=>{e.preventD
 document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();notify('Vacancy submitted in preview. Admin approval workflow will be connected to the database.');showPage('jobs')});
 document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();notify('Authentication is not connected yet. Supabase integration is required before applying.');});
 document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();notify('Listing form completed in preview. Admin review and publishing will be connected next.');showPage('home')});
-</script></body></html>
+</script>
+<style id="alegn-food-home-refresh">
+/* ALEGN Food: compact search-first homepage */
+#food #foodStart{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
+#food #foodStart>.grid{order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#food #foodStart>.food-searchbar{order:1;margin:0 0 2px}
+#food #foodStart>.food-categories{order:3}
+#food #foodStart>#foodPremiumWindow{order:4}
+#food .food-searchbar{height:58px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 20px;box-shadow:0 8px 24px #6e500022}
+#food .food-searchbar>span{font-size:25px;color:#555}
+#food .food-searchbar input{border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;font-size:16px;width:100%;min-width:0}
+#food #foodStart .choice{min-height:52px;border-radius:14px;background:#171714;color:#ffc400;font-size:15px;font-weight:800;box-shadow:0 5px 12px #6e500022}
+#food .food-categories{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin:0}
+#food .food-categories::-webkit-scrollbar{display:none}
+#food .food-categories button{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;padding:0;color:#171714;font-size:13px;font-weight:700;white-space:nowrap}
+#food .food-categories button span{width:76px;height:76px;border-radius:50%;display:block;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 3px 12px #8a650022}
+#food .food-categories button span img{width:100%;height:100%;object-fit:cover;display:block}
+#food #foodPremiumWindow{display:block!important;position:relative;border-radius:24px!important;overflow:hidden;margin:2px 0 18px!important;min-height:230px;background:#171714!important;box-shadow:0 12px 28px #6e500022}
+#food #foodPremiumWindow .premium-track{display:block!important;width:100%!important;animation:none!important}
+#food #foodPremiumWindow .premium-slide{display:flex!important;align-items:flex-end;position:relative;width:100%!important;height:230px!important;min-height:230px!important;padding:24px!important;background:linear-gradient(90deg,#171714 0%,#171714 43%,#171714cc 59%,#17171400 100%)!important;isolation:isolate}
+#food #foodPremiumWindow .premium-slide::before{content:'';position:absolute;z-index:-2;inset:0;background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=88') center right/cover no-repeat}
+#food #foodPremiumWindow .premium-slide::after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#171714 0%,#171714 37%,#171714df 53%,#17171416 100%);border-radius:0}
+#food #foodPremiumWindow .premium-slide:not(:first-child){display:none!important}
+#food #foodPremiumWindow .premium-copy{max-width:54%;position:relative;z-index:1}
+#food #foodPremiumWindow .eyebrow{color:#ffc400;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+#food #foodPremiumWindow h1{font:700 clamp(25px,4vw,36px)/1.12 'Space Grotesk';color:#fff;margin:14px 0 10px;max-width:330px}
+#food #foodPremiumWindow p{font-size:15px;line-height:1.4;color:#fff;margin:0 0 14px;max-width:280px}
+#food #foodPremiumWindow .primary{background:#ffc400;color:#171714;border:0;border-radius:10px;padding:12px 16px;font-weight:900}
+#food .food-photo-window,#food .food-appbar{display:none!important}
+@media(max-width:600px){#food #foodPremiumWindow,#food #foodPremiumWindow .premium-slide{min-height:210px!important;height:210px!important}#food #foodPremiumWindow .premium-slide{padding:18px!important}#food #foodPremiumWindow .premium-copy{max-width:66%}#food #foodPremiumWindow h1{font-size:25px}#food #foodPremiumWindow p{font-size:13px}}
+</style>
+<script>
+(function(){
+ const foodImages=[
+  'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=240&q=80',
+  'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=240&q=80',
+  'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=240&q=80',
+  'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=240&q=80',
+  'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=240&q=80',
+  'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=240&q=80'
+ ];
+ function arrangeFoodHome(){
+  const start=document.getElementById('foodStart'), explore=document.getElementById('foodExplore');
+  if(!start||!explore||start.dataset.refreshed==='yes')return;
+  start.dataset.refreshed='yes';
+  const search=explore.querySelector('.food-searchbar'), cats=explore.querySelector('.food-categories'), premium=document.getElementById('foodPremiumWindow'), actions=start.querySelector('.grid');
+  if(search)start.insertBefore(search,start.firstChild);
+  if(actions&&cats)start.insertBefore(cats,actions.nextSibling);
+  if(premium&&cats)start.insertBefore(premium,cats.nextSibling);
+  if(actions){const buttons=[...actions.querySelectorAll('button')];buttons.sort((a,b)=>a.textContent.trim().localeCompare(b.textContent.trim()));buttons.forEach(b=>actions.appendChild(b));}
+  if(cats){[...cats.querySelectorAll('button')].forEach((button,i)=>{const old=button.querySelector('span');if(old){old.innerHTML='<img loading="lazy" src="'+foodImages[i%foodImages.length]+'" alt="'+button.textContent.trim()+'">';}});}
+  if(premium){const slide=premium.querySelector('.premium-slide');if(slide){const copy=slide.querySelector('.premium-copy');if(copy){copy.innerHTML='<div class="eyebrow">ALEGN FOOD SPECIAL</div><h1>Delicious deals for every day</h1><p>Discover tasty meals and special offers near you.</p><div style="color:#ffc400;font-weight:900;font-size:20px">Up to 20% OFF</div>';}}}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeFoodHome);else arrangeFoodHome();
+ setTimeout(arrangeFoodHome,500);
+})();
+</script>
+
+</body></html>
