@@ -198,7 +198,7 @@ document.getElementById('foodItemForm').addEventListener('submit',e=>{e.preventD
 document.getElementById('foodBusinessForm').addEventListener('submit',e=>{e.preventDefault();notify('Restaurant registration submitted in preview for verification and admin approval. Supabase account and business setup will be connected next.');e.target.reset()});
 
 const rail=document.getElementById('rail'),vp=document.getElementById('railViewport');
-document.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.name==='Jobs')showPage('jobs');else if(b.dataset.name==='Foods')showPage('food');else if(b.dataset.name==='Rent')showPage('rent');else notify(b.dataset.name+' category selected')}));
+vp.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b||b.getAttribute('aria-hidden')==='true')return;if(b.dataset.name==='Foods'){e.preventDefault();e.stopImmediatePropagation();openFoodCategory();return}if(b.dataset.name==='Jobs'){e.preventDefault();e.stopImmediatePropagation();showPage('jobs');return}if(b.dataset.name==='Rent'){e.preventDefault();e.stopImmediatePropagation();showPage('rent');return}notify(b.dataset.name+' category selected')},true);
 const pauseRail=()=>rail.classList.add('paused'),resumeRail=()=>rail.classList.remove('paused');
 vp.addEventListener('pointerdown',pauseRail,{passive:true});
 ['pointerup','pointercancel','touchend','touchcancel','mouseleave','pointerleave','focusout'].forEach(ev=>vp.addEventListener(ev,resumeRail,{passive:true}));
