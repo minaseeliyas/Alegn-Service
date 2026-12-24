@@ -16,18 +16,20 @@ export default async function handler(req,res){
   if(!auth.error){
    const{data:restaurant,error}=await admin.from("food_restaurants").select("*").eq("owner_id",auth.user.id).maybeSingle();
    if(error)return send(res,500,{error:"Could not load restaurant account. Apply the Food SQL migration."});
-   if(!restaurant)return send(res,200,{restaurant:null,listings:[],orders:[]});
+   if(restaurant){
    const [l,o]=await Promise.all([
     admin.from("food_listings").select("*").eq("restaurant_id",restaurant.id).order("created_at",{ascending:false}),
     admin.from("food_orders").select("*").eq("restaurant_id",restaurant.id).order("created_at",{ascending:false})
    ]);
    if(l.error||o.error)return send(res,500,{error:"Could not load your restaurant dashboard."});
    return send(res,200,{restaurant,listings:l.data||[],orders:o.data||[]});
+   }
   }
   const{data:restaurants,error}=await admin.from("food_restaurants").select("id,business_name,business_type,description,city,area,phone,services,logo_url,cover_url,status").eq("status","approved").order("created_at",{ascending:false});
   if(error)return send(res,500,{error:"Food marketplace is not initialized. Apply the Food SQL migration."});
   const ids=(restaurants||[]).map(x=>x.id);
-  const{data:listings,listError}=await admin.from("food_listings").select("*").in("restaurant_id",ids.length?ids:["00000000-0000-0000-0000-000000000000"]).eq("status","approved").order("created_at",{ascending:false});
+  const{data:listings,error:listError}=await admin.from("food_listings").select("*").in("restaurant_id",ids.length?ids:["00000000-0000-0000-0000-000000000000"]).eq("status","approved").order("created_at",{ascending:false});
+  if(listError)return send(res,500,{error:"Could not load approved food menus."});
   return send(res,200,{restaurants:restaurants||[],listings:listings||[]});
  }
  if(req.method==="POST"){
