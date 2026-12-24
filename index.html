@@ -549,7 +549,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 <script id="alegn-food-owner-order-workflow-script">
 (function(){
  const STORE='alegn_food_preview_v1';
- const phones={'Habesha Kitchen':'+251911000001','Urban Bite':'+251911000002','Fresh Sip Cafe':'+251911000003'};
+ const phones={};
  const read=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{"applications":[],"orders":[]}')}catch(e){return {applications:[],orders:[]}}};
  const write=data=>localStorage.setItem(STORE,JSON.stringify(data));
  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -589,7 +589,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
    const phone=phones[selectedRestaurantName]||'+251911000000';
    const order={id:ref,ref,restaurant:selectedRestaurantName==='All restaurants'?(foodCart[0]?.r||'Restaurant'):selectedRestaurantName,customer:document.getElementById('foodCustomer').value.trim(),phone:document.getElementById('foodPhone').value.trim(),items:foodCart.map(x=>x.n+' × '+x.qty).join(', '),total,fulfillment:mode,address:document.getElementById('foodAddress').value.trim(),status:'New order',createdAt:new Date().toISOString()};
    const data=read();data.orders.push(order);write(data);
-   const restaurantPhone=phones[order.restaurant]||phone;
+   const registeredBusiness=read().applications.slice().reverse().find(a=>a.name===order.restaurant);const restaurantPhone=registeredBusiness?.phone||'';
    document.getElementById('foodOrderStatus').innerHTML='<div class="panel"><div class="food-kicker">Order submitted · Preview</div><h2 class="page-title">Order '+escapeHtml(ref)+'</h2><p class="muted">Your order has been added to the restaurant owner dashboard in this browser preview. Status: New order.</p><p class="muted">Fulfillment: '+escapeHtml(mode)+' · Total: ETB '+total.toLocaleString()+'</p><a class="food-call-link" href="tel:'+restaurantPhone.replace(/[^+0-9]/g,'')+'">☎ Call '+escapeHtml(order.restaurant)+'</a><p class="muted">For a real notification across different accounts/devices, ALEGN must connect the order system to Supabase and send dashboard notifications.</p></div>';
    foodCart=[];renderFoodCart();form.reset();document.getElementById('foodAddressField').style.display='none';document.getElementById('foodOrderStatus').scrollIntoView({behavior:'smooth',block:'start'});
   },true);
@@ -601,7 +601,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
    const val=id=>document.getElementById(id)?.value?.trim()||'';
    const [logo,cover,itemPhoto]=await Promise.all([fileData(document.getElementById('foodBusinessLogo')?.files[0]),fileData(document.getElementById('foodBusinessCover')?.files[0]),fileData(document.getElementById('foodBusinessItemPhoto')?.files[0])]);
    const fields=[...form.querySelectorAll('.field input:not([type=file]),.field textarea,.field select')];
-   const app={name:fields[0]?.value||'',type:fields[1]?.value||'',description:fields[2]?.value||'',city:fields[3]?.value||'',area:fields[4]?.value||'',address:fields[5]?.value||'',contact:fields[6]?.value||'',phone:fields[7]?.value||'',email:fields[8]?.value||'',services:fields[9]?.value||'',logo,cover,itemName:val('foodBusinessItemName'),itemPrice:val('foodBusinessItemPrice'),itemCategory:val('foodBusinessItemCategory'),itemPhoto,itemDescription:val('foodBusinessItemDescription'),hours:val('foodBusinessHours'),status:'Pending admin approval'};
+   const app={name:fields[0]?.value||'',type:fields[1]?.value||'',description:fields[2]?.value||'',city:fields[3]?.value||'',area:fields[4]?.value||'',address:fields[5]?.value||'',contact:fields[6]?.value||'',phone:fields[7]?.value||'',email:fields[8]?.value||'',services:fields[14]?.value||'',logo,cover,itemName:val('foodBusinessItemName'),itemPrice:val('foodBusinessItemPrice'),itemCategory:val('foodBusinessItemCategory'),itemPhoto,itemDescription:val('foodBusinessItemDescription'),hours:val('foodBusinessHours'),status:'Pending admin approval'};
    if(!app.name||!app.phone||!app.itemName||!app.itemPrice||!itemPhoto){notify('Complete the required business and menu details, including a food photo.');return}
    const data=read();data.applications.push(app);write(data);form.reset();document.getElementById('foodOwnerDashboard').style.display='block';document.getElementById('foodExplore').style.display='none';document.getElementById('foodListing').style.display='block';renderDashboard();document.getElementById('foodOwnerDashboard').scrollIntoView({behavior:'smooth',block:'start'});notify('Storefront application submitted for admin review.');
   },true);
