@@ -637,6 +637,25 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<script id="alegn-food-live-marketplace">
+(function(){
+ let liveRestaurants=[],liveItems=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ window.renderFoodMenu=function(){
+  const q=(document.getElementById('foodSearch')?.value||'').toLowerCase();
+  const source=liveItems.length?liveItems:foodMenuItems.map(x=>({...x,demo:true}));
+  const items=source.filter(x=>(activeFoodFilter==='All'||x.cat===activeFoodFilter)&&(selectedRestaurantName==='All restaurants'||x.r===selectedRestaurantName)&&(!q||(x.n+' '+x.r+' '+x.d).toLowerCase().includes(q)));
+  document.getElementById('foodMenuTitle').textContent=selectedRestaurantName==='All restaurants'?'Approved restaurant menus':selectedRestaurantName+' menu';
+  document.getElementById('foodMenu').innerHTML=items.length?items.map(x=>'<article class="food-item"><div class="food-item-art">'+(x.photo_url?'<img src="'+esc(x.photo_url)+'" alt="'+esc(x.n)+'" style="width:100%;height:100%;object-fit:cover">':x.e||'🍽️')+'</div><div class="food-item-info"><h3>'+esc(x.n)+'</h3><p>'+esc(x.d)+'</p><div class="food-item-bottom"><span class="food-price">ETB '+Number(x.p).toLocaleString()+'</span><button class="food-add" aria-label="Add '+esc(x.n)+'" onclick="addFood('+JSON.stringify(String(x.id))+')">＋</button></div></div></article>').join(''):'<div class="panel empty">No approved menu items are available yet.</div>';
+ };
+ window.addFood=function(id){const source=liveItems.length?liveItems:foodMenuItems.map(x=>({...x,demo:true}));const item=source.find(x=>String(x.id)===String(id));if(!item)return;const found=foodCart.find(x=>String(x.id)===String(id));if(found)found.qty++;else foodCart.push({...item,qty:1});renderFoodCart();notify(item.n+' added to cart')};
+ window.changeFoodQty=function(id,delta){const x=foodCart.find(y=>String(y.id)===String(id));if(!x)return;x.qty+=delta;if(x.qty<=0)foodCart=foodCart.filter(y=>String(y.id)!==String(id));renderFoodCart()};
+ window.renderFoodCart=function(){const count=foodCart.reduce((s,x)=>s+x.qty,0),total=foodCart.reduce((s,x)=>s+x.qty*x.p,0);document.getElementById('foodCartCount').textContent=count+' item'+(count===1?'':'s');document.getElementById('foodCartTotal').textContent='ETB '+total.toLocaleString();document.getElementById('foodCartItems').innerHTML=foodCart.length?foodCart.map(x=>'<div class="food-cart-row"><span>'+esc(x.n)+' <b>ETB '+(x.p*x.qty).toLocaleString()+'</b></span><span class="food-qty"><button type="button" onclick="changeFoodQty('+JSON.stringify(String(x.id))+',-1)">−</button>'+x.qty+'<button type="button" onclick="changeFoodQty('+JSON.stringify(String(x.id))+',1)">+</button></span></div>').join(''):'Your cart is empty. Add a dish to get started.'};
+ async function loadApprovedFood(){try{const r=await fetch('/api/food/restaurants'),d=await r.json();if(!r.ok)throw Error(d.error||'');liveRestaurants=d.restaurants||[];liveItems=(d.listings||[]).map(x=>{const r=liveRestaurants.find(y=>y.id===x.restaurant_id);return{id:x.id,listing_id:x.id,restaurant_id:x.restaurant_id,n:x.item_name,p:Number(x.price),e:'🍽️',cat:x.category,r:r?.business_name||'Restaurant',d:x.description,photo_url:x.photo_url}});if(liveRestaurants.length){document.getElementById('foodRestaurants').innerHTML=liveRestaurants.map(r=>'<article class="food-restaurant" onclick="selectRestaurant('+JSON.stringify(r.business_name)+')"><div class="food-rest-image">'+(r.cover_url?'<img src="'+esc(r.cover_url)+'" alt="'+esc(r.business_name)+'" style="width:100%;height:100%;object-fit:cover">':'🍽️')+'</div><div class="food-rest-info"><h3>'+esc(r.business_name)+'</h3><p>'+esc(r.business_type)+' · '+esc(r.area)+', '+esc(r.city)+'</p><span class="tag">ALEGN verified restaurant</span></div></article>').join('')}renderFoodMenu()}catch(e){console.warn('ALEGN Food data unavailable',e)}}
+ loadApprovedFood();
+})();
+</script>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
