@@ -34,7 +34,17 @@
 <section id="food" class="page">
 <div class="section">
 <button class="back" onclick="showPage('home')">← Back to ALEGN</button>
-<div class="food-hero"><div><div class="food-kicker">ALEGN Food</div><h1>Good food, close to you.</h1><p>Discover restaurants, explore menus and order your favourites. Browse first — sign in only when you're ready to place an order.</p></div><div class="food-hero-art">🍲</div></div>
+
+<div id="foodStart">
+ <div class="food-hero"><div><div class="food-kicker">ALEGN Food</div><h1>Food marketplace</h1><p>Discover meals from restaurants and cafés, or bring your food business to ALEGN.</p></div><div class="food-hero-art">🍲</div></div>
+ <div class="grid">
+  <button class="choice" onclick="openFoodExplore()"><span class="emoji">🍽️</span><span><strong>Explore Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Find restaurants, browse menus and order food</small></span></button>
+  <button class="choice" onclick="openFoodListing()"><span class="emoji">＋</span><span><strong>List Your Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">List an individual food item or register your restaurant</small></span></button>
+ </div>
+</div>
+<div id="foodExplore" style="display:none">
+ <button class="back" onclick="backFoodHome()">← Back to Food</button>
+ <div class="food-hero"><div><div class="food-kicker">ALEGN Food</div><h1>Good food, close to you.</h1><p>Discover restaurants, explore menus and order your favourites. Browse first — sign in only when you're ready to place an order.</p></div><div class="food-hero-art">🍲</div></div>
 <div class="heading"><h2>Find food you love</h2><span>Restaurants & menus</span></div>
 <div class="food-tools"><input id="foodSearch" type="search" placeholder="Search dishes or restaurants…"><button class="food-chip active" data-food-filter="All" onclick="filterFood('All',this)">All</button><button class="food-chip" data-food-filter="Ethiopian" onclick="filterFood('Ethiopian',this)">Ethiopian</button><button class="food-chip" data-food-filter="Fast Food" onclick="filterFood('Fast Food',this)">Fast food</button><button class="food-chip" data-food-filter="Drinks" onclick="filterFood('Drinks',this)">Drinks</button></div>
 <div class="heading"><h2>Restaurants near you</h2><span>Demo restaurants</span></div>
@@ -49,9 +59,49 @@
 <div class="field"><label>How would you like to receive your order?</label><select id="foodFulfillment"><option value="Takeaway">Takeaway</option><option value="Dine-in">Dine-in</option><option value="Restaurant delivery">Home delivery (restaurant's own delivery)</option></select></div>
 <div class="field"><label>Customer name</label><input id="foodCustomer" required placeholder="Your name"></div><div class="field"><label>Phone number</label><input id="foodPhone" required placeholder="+251…"></div><div class="field" id="foodAddressField" style="display:none"><label>Delivery address</label><input id="foodAddress" placeholder="Area, street, house / building"></div><button class="primary full" type="submit">Place order</button><p class="muted">Demo checkout: payment and order confirmation will be connected to the live service later.</p></form></div>
 <div id="foodOrderStatus"></div>
-<div class="food-owner"><h3>Are you a restaurant or hotel owner?</h3><p class="muted">Manage your business, publish menus, set prices and receive orders from customers.</p><button class="secondary" onclick="showFoodOwner()">Open restaurant / hotel portal</button></div>
-<div id="foodOwnerPanel" class="panel" style="display:none"><h2 class="page-title">Business menu portal</h2><p class="muted">Demo form for restaurant owners. New menu items require account verification and admin review before publishing.</p><form id="foodOwnerForm"><div class="field"><label>Restaurant / hotel name</label><input required placeholder="Business name"></div><div class="field"><label>Menu item name</label><input required placeholder="e.g. Special Tibs"></div><div class="field"><label>Category</label><select><option>Food</option><option>Drinks</option><option>Breakfast</option><option>Dessert</option></select></div><div class="field"><label>Price (ETB)</label><input type="number" min="1" required></div><div class="field"><label>Portion / size</label><input placeholder="e.g. Regular / Large"></div><div class="field"><label>Food photo</label><input type="file" accept="image/*"></div><button class="primary full" type="submit">Submit menu item for review</button></form></div>
+
 </div>
+<div id="foodListing" style="display:none">
+ <button class="back" onclick="backFoodHome()">← Back to Food</button>
+ <div class="food-hero"><div><div class="food-kicker">For food sellers</div><h1>List your food on ALEGN</h1><p>Choose how you want to join the ALEGN food marketplace.</p></div><div class="food-hero-art">🧑‍🍳</div></div>
+ <div class="grid">
+  <button class="choice" onclick="showFoodForm('individual')"><span class="emoji">🍛</span><span><strong>List Individual Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Submit a food or drink item with its price and photo</small></span></button>
+  <button class="choice" onclick="showFoodForm('restaurant')"><span class="emoji">🏪</span><span><strong>Register a Restaurant</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Create your restaurant, hotel or café business profile</small></span></button>
+ </div>
+ <div id="foodIndividualForm" class="panel" style="display:none">
+  <button class="back" onclick="backFoodListing()">← Back to options</button><h2 class="page-title">List individual food</h2><p class="muted">Add the food details. Your listing will be reviewed before it appears publicly.</p>
+  <form id="foodItemForm">
+   <div class="field"><label>Your name / seller name</label><input required placeholder="Seller name"></div>
+   <div class="field"><label>Food or drink name</label><input required placeholder="e.g. Special Tibs"></div>
+   <div class="field"><label>Category</label><select><option>Food</option><option>Drinks</option><option>Breakfast</option><option>Dessert</option><option>Groceries</option></select></div>
+   <div class="field"><label>Price (ETB)</label><input type="number" min="1" required placeholder="Price"></div>
+   <div class="field"><label>Portion / size</label><input required placeholder="e.g. Single plate / Half / Full"></div>
+   <div class="field"><label>Food photo</label><input type="file" accept="image/*" required></div>
+   <div class="field"><label>Description</label><textarea required placeholder="Describe your food"></textarea></div>
+   <div class="field"><label>Availability</label><select><option>Available now</option><option>Pre-order</option></select></div>
+   <div class="field"><label>Fulfillment options</label><select><option>Takeaway</option><option>Dine-in</option><option>Restaurant's own delivery</option><option>Takeaway and restaurant delivery</option></select></div>
+   <div class="field"><label>Phone number</label><input required placeholder="+251…"></div>
+   <button class="primary full" type="submit">Submit food for admin review</button>
+  </form>
+ </div>
+ <div id="foodRestaurantForm" class="panel" style="display:none">
+  <button class="back" onclick="backFoodListing()">← Back to options</button><h2 class="page-title">Register your restaurant</h2><p class="muted">For restaurants, hotels and cafés. Submit your business profile for verification and admin approval.</p>
+  <form id="foodBusinessForm">
+   <div class="field"><label>Business name</label><input required placeholder="Restaurant / hotel / café name"></div>
+   <div class="field"><label>Business type</label><select><option>Restaurant</option><option>Hotel</option><option>Café</option><option>Food shop</option></select></div>
+   <div class="field"><label>Business description</label><textarea required placeholder="Tell customers about your business"></textarea></div>
+   <div class="field"><label>City</label><input required value="Addis Ababa"></div>
+   <div class="field"><label>Subcity / area</label><input required placeholder="e.g. Bole"></div>
+   <div class="field"><label>Business address</label><input required placeholder="Street / building"></div>
+   <div class="field"><label>Contact person</label><input required placeholder="Full name"></div>
+   <div class="field"><label>Phone number</label><input required placeholder="+251…"></div>
+   <div class="field"><label>Business email</label><input type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>Business logo / cover photo</label><input type="file" accept="image/*"></div>
+   <div class="field"><label>Service options</label><select><option>Dine-in, takeaway and restaurant's own delivery</option><option>Dine-in and takeaway</option><option>Takeaway only</option><option>Restaurant's own delivery only</option></select></div>
+   <button class="primary full" type="submit">Submit restaurant for verification</button>
+  </form>
+ </div>
+</div></div>
 </section>
 <section id="saved" class="page"><div class="section"><h1 class="page-title">Saved items</h1><p class="muted">Your bookmarked products, vacancies and listings.</p><div id="savedList" class="panel empty"><div class="emoji">♡</div>No saved items yet.</div></div></section>
 <section id="post" class="page"><div class="section"><h1 class="page-title">Create a post</h1><p class="muted">Choose what you want to publish on ALEGN.</p><div class="grid" id="postChoices">
@@ -135,11 +185,16 @@ function selectRestaurant(name){selectedRestaurantName=name;activeFoodFilter='Al
 function addFood(id){const item=foodMenuItems.find(x=>x.id===id);const found=foodCart.find(x=>x.id===id);if(found)found.qty++;else foodCart.push({...item,qty:1});renderFoodCart();notify(item.n+' added to cart')}
 function changeFoodQty(id,delta){const x=foodCart.find(y=>y.id===id);if(!x)return;x.qty+=delta;if(x.qty<=0)foodCart=foodCart.filter(y=>y.id!==id);renderFoodCart()}
 function renderFoodCart(){const count=foodCart.reduce((s,x)=>s+x.qty,0),total=foodCart.reduce((s,x)=>s+x.qty*x.p,0);document.getElementById('foodCartCount').textContent=count+' item'+(count===1?'':'s');document.getElementById('foodCartTotal').textContent='ETB '+total.toLocaleString();document.getElementById('foodCartItems').innerHTML=foodCart.length?foodCart.map(x=>'<div class="food-cart-row"><span>'+x.e+' '+x.n+' <b>ETB '+(x.p*x.qty).toLocaleString()+'</b></span><span class="food-qty"><button type="button" onclick="changeFoodQty('+x.id+',-1)">−</button>'+x.qty+'<button type="button" onclick="changeFoodQty('+x.id+',1)">+</button></span></div>').join(''):'Your cart is empty. Add a dish to get started.'}
-function showFoodOwner(){const p=document.getElementById('foodOwnerPanel');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')p.scrollIntoView({behavior:'smooth',block:'start'})}
+function openFoodExplore(){document.getElementById('foodStart').style.display='none';document.getElementById('foodListing').style.display='none';document.getElementById('foodExplore').style.display='block';renderFoodMenu();window.scrollTo({top:0,behavior:'smooth'})}
+function openFoodListing(){document.getElementById('foodStart').style.display='none';document.getElementById('foodExplore').style.display='none';document.getElementById('foodListing').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+function backFoodHome(){document.getElementById('foodStart').style.display='block';document.getElementById('foodExplore').style.display='none';document.getElementById('foodListing').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function showFoodForm(which){document.getElementById('foodIndividualForm').style.display=which==='individual'?'block':'none';document.getElementById('foodRestaurantForm').style.display=which==='restaurant'?'block':'none';document.getElementById(which==='individual'?'foodIndividualForm':'foodRestaurantForm').scrollIntoView({behavior:'smooth',block:'start'})}
+function backFoodListing(){document.getElementById('foodIndividualForm').style.display='none';document.getElementById('foodRestaurantForm').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('foodSearch').addEventListener('input',renderFoodMenu);
 document.getElementById('foodFulfillment').addEventListener('change',e=>{document.getElementById('foodAddressField').style.display=e.target.value==='Restaurant delivery'?'block':'none';document.getElementById('foodAddress').required=e.target.value==='Restaurant delivery'});
 document.getElementById('foodCheckout').addEventListener('submit',e=>{e.preventDefault();if(!foodCart.length){notify('Add at least one menu item first.');return}const mode=document.getElementById('foodFulfillment').value;if(mode==='Restaurant delivery'&&!document.getElementById('foodAddress').value.trim()){notify('Enter your delivery address.');return}const total=foodCart.reduce((s,x)=>s+x.qty*x.p,0);const ref='ALG-F'+foodOrderNumber++;document.getElementById('foodOrderStatus').innerHTML='<div class="panel"><div class="food-kicker">Order placed · Demo</div><h2 class="page-title">Order '+ref+'</h2><p class="muted">Your order request is ready for restaurant confirmation. Fulfillment: '+mode+'. Total: ETB '+total.toLocaleString()+'.</p><div class="food-status"><span>1 · Submitted</span><span>2 · Restaurant confirmation pending</span><span>3 · Preparing</span><span>4 · Ready / Delivered</span></div><p class="muted">The restaurant handles its own delivery. ALEGN does not assign independent couriers.</p></div>';foodCart=[];renderFoodCart();e.target.reset();document.getElementById('foodAddressField').style.display='none';document.getElementById('foodOrderStatus').scrollIntoView({behavior:'smooth',block:'start'})});
-document.getElementById('foodOwnerForm').addEventListener('submit',e=>{e.preventDefault();notify('Menu item submitted in preview. Business verification, image storage and admin approval will be connected to the backend.');e.target.reset()});
+document.getElementById('foodItemForm').addEventListener('submit',e=>{e.preventDefault();notify('Food listing submitted in preview for admin review. Account verification and publishing will be connected to Supabase.');e.target.reset()});
+document.getElementById('foodBusinessForm').addEventListener('submit',e=>{e.preventDefault();notify('Restaurant registration submitted in preview for verification and admin approval. Supabase account and business setup will be connected next.');e.target.reset()});
 
 const rail=document.getElementById('rail'),vp=document.getElementById('railViewport');
 document.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.name==='Jobs')showPage('jobs');else if(b.dataset.name==='Foods')showPage('food');else if(b.dataset.name==='Rent')showPage('rent');else notify(b.dataset.name+' category selected')}));
