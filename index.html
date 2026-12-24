@@ -237,7 +237,7 @@ rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
   activateCategory(card);
  });
 });
-function animateCategoryRail(now){if(!lastCategoryFrame)lastCategoryFrame=now;const elapsed=Math.min(now-lastCategoryFrame,40);lastCategoryFrame=now;const half=rail.scrollWidth/2;if(half>0&&!window.categoryRailStarted){vp.scrollLeft=half;window.categoryRailStarted=true;}if(!categoryPaused&&vp.matches(':hover')===false&&half>0){vp.scrollLeft-=elapsed*0.025;if(vp.scrollLeft<=0)vp.scrollLeft+=half;}requestAnimationFrame(animateCategoryRail)}
+function animateCategoryRail(now){if(!lastCategoryFrame)lastCategoryFrame=now;const elapsed=Math.min(now-lastCategoryFrame,40);lastCategoryFrame=now;const half=rail.scrollWidth/2;if(half>0&&!window.categoryRailStarted){vp.scrollLeft=0;window.categoryRailStarted=true;}if(!categoryPaused&&vp.matches(':hover')===false&&half>0){vp.scrollLeft+=elapsed*0.025;if(vp.scrollLeft>=half)vp.scrollLeft-=half;}requestAnimationFrame(animateCategoryRail)}
 requestAnimationFrame(animateCategoryRail);
 document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('query').value.trim();notify(q?'Searching ALEGN for “'+q+'” — live search connects next.':'Enter a search term.')});
 document.getElementById('seekerForm').addEventListener('submit',e=>{e.preventDefault();notify('Profile details captured in this preview. Supabase sign-up and CV storage are the next integration step.');showPage('jobs')});
