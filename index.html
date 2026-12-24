@@ -657,7 +657,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
  const setActive=email=>sessionStorage.setItem(SESSION,JSON.stringify({email,at:Date.now()}));
  const hash=async(salt,password)=>{const bytes=new TextEncoder().encode(salt+':'+password);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')};
  function buildGate(){
-  const listing=$('foodListing');if(!listing||$('foodOwnerAccountGate'))return;
+  const listing=$('foodListing');if(!listing)return;const dashboardButton=$('foodOwnerDashboardButton');if(dashboardButton)dashboardButton.style.display=active()?'inline-flex':'none';if($('foodOwnerAccountGate'))return;
   const gate=document.createElement('section');gate.id='foodOwnerAccountGate';gate.className='food-owner-gate';
   gate.innerHTML='<div class="food-kicker">ALEGN FOOD · RESTAURANT PARTNERS</div><h2 id="foodGateTitle">Welcome, restaurant owner</h2><p id="foodGateIntro">Sign in to your restaurant account, or create an account to set up your restaurant profile and start posting food.</p><div class="gate-tabs"><button type="button" class="active" data-mode="login">Sign in</button><button type="button" data-mode="register">Register</button></div><form id="foodOwnerAccountForm"><label for="foodOwnerAccountEmail">Email address</label><input id="foodOwnerAccountEmail" type="email" autocomplete="email" required placeholder="you@restaurant.com"><label for="foodOwnerAccountPassword">Password</label><input id="foodOwnerAccountPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><div id="foodOwnerConfirmWrap" style="display:none"><label for="foodOwnerAccountConfirm">Confirm password</label><input id="foodOwnerAccountConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></div><button class="primary full" id="foodOwnerAccountSubmit" type="submit" style="margin-top:14px">Sign in and continue</button><div class="gate-error" id="foodOwnerAccountError" role="alert"></div></form><div class="gate-note">Preview account: currently saved only in this browser on this device. Secure multi-device accounts, password recovery and email verification will be enabled when ALEGN connects its production authentication backend.</div>';
   const hero=listing.querySelector('.food-hero');listing.insertBefore(gate,hero||listing.firstChild);
@@ -678,7 +678,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
      const account=accounts[email];
      if(!account||account.hash!==await hash(account.salt,password)){error.textContent='Email or password is incorrect. If you are new, choose Register.';return}
     }
-    setActive(email);$('foodOwnerAccountPassword').value='';$('foodOwnerAccountConfirm').value='';
+    setActive(email);const dashboardButton=$('foodOwnerDashboardButton');if(dashboardButton)dashboardButton.style.display='inline-flex';$('foodOwnerAccountPassword').value='';$('foodOwnerAccountConfirm').value='';
     gate.style.display='none';
     const listing=$('foodListing');listing.querySelector('.food-hero').style.display='none';listing.querySelector('.grid').style.display='none';
     if($('foodIndividualForm'))$('foodIndividualForm').style.display='none';
@@ -700,7 +700,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
   gate.scrollIntoView({behavior:'smooth',block:'start'});
  };
  window.addEventListener('DOMContentLoaded',buildGate);
- setTimeout(buildGate,500);setTimeout(buildGate,1400);
+ setTimeout(buildGate,500);setTimeout(buildGate,1400);setTimeout(buildGate,2200);
 })();
 </script>
 </body></html>
