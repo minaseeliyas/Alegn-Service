@@ -35,8 +35,9 @@
 <div class="section">
 <button class="back" onclick="showPage('home')">← Back to ALEGN</button>
 
+<section class="premium-window" id="foodPremiumWindow"><div class="premium-track" id="foodPremiumTrack"><article class="premium-slide"><div class="premium-copy"><div class="eyebrow">ALEGN Food Premium</div><h1>Give your restaurant the spotlight.</h1><p>Reach more customers and showcase your menu on ALEGN.</p></div><button class="primary" onclick="notify('Food premium options will be available soon.')">Explore Premium ↗</button></article><article class="premium-slide" aria-hidden="true"><div class="premium-copy"><div class="eyebrow">Discover Food</div><h1>Your next favourite meal is here.</h1><p>Explore restaurants, menus and delicious meals on ALEGN.</p></div><button class="primary" onclick="document.getElementById('foodExplore').scrollIntoView({behavior:'smooth'})">Explore Food ↗</button></article></div></section>
+
 <div id="foodStart">
- <div class="food-hero"><div><div class="food-kicker">ALEGN Food</div><h1>Food marketplace</h1><p>Discover meals from restaurants and cafés, or bring your food business to ALEGN.</p></div><div class="food-hero-art">🍲</div></div>
  <div class="grid">
   <button class="choice" onclick="openFoodExplore()"><span class="emoji">🍽️</span><span><strong>Explore Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Find restaurants, browse menus and order food</small></span></button>
   <button class="choice" onclick="openFoodListing()"><span class="emoji">＋</span><span><strong>List Your Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">List an individual food item or register your restaurant</small></span></button>
