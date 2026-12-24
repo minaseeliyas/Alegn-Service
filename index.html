@@ -404,7 +404,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 
 <style id="alegn-food-single-feature-carousel">
 #food #foodPremiumWindow.food-feature-carousel{display:block!important;overflow:hidden!important;position:relative;width:100%;height:252px;min-height:252px;border-radius:24px!important;margin:16px 0 26px!important;background:#171714!important;box-shadow:0 14px 32px #4b35002b}
-#food #foodPremiumWindow .food-feature-track{display:flex!important;flex-wrap:nowrap!important;width:1000%!important;height:100%!important;animation:foodFeatureSlide 40s linear infinite!important;animation-direction:normal!important;gap:0!important;will-change:transform}
+#food #foodPremiumWindow .food-feature-track{display:flex!important;flex-wrap:nowrap!important;width:1000%!important;height:100%!important;animation:foodFeatureSlide 15s linear infinite!important;animation-direction:normal!important;gap:0!important;will-change:transform}
 #food #foodPremiumWindow .food-feature-slide{position:relative!important;display:block!important;flex:0 0 10%!important;width:10%!important;max-width:none!important;height:252px!important;min-height:252px!important;padding:0!important;overflow:hidden!important;isolation:isolate}
 #food #foodPremiumWindow .food-feature-slide::before,#food #foodPremiumWindow .food-feature-slide::after{content:none!important;display:none!important}
 #food #foodPremiumWindow .food-feature-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:-2;transition:transform .7s ease}
@@ -418,7 +418,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 #food #foodPremiumWindow .food-feature-cta{display:none}
 #food #foodPremiumWindow .food-feature-count{position:absolute;z-index:3;bottom:12px;left:27px;right:27px;display:flex;align-items:center;gap:10px;color:#ffffffb5;font-size:8px;font-weight:800;letter-spacing:1.2px;pointer-events:none}
 #food #foodPremiumWindow .food-feature-progress{height:2px;flex:1;background:#ffffff55;border-radius:4px;overflow:hidden}
-#food #foodPremiumWindow .food-feature-progress i{display:block;width:20%;height:100%;background:#ffc400;animation:foodFeatureProgress 8s linear infinite}
+#food #foodPremiumWindow .food-feature-progress i{display:block;width:20%;height:100%;background:#ffc400;animation:foodFeatureProgress 3s linear infinite}
 @keyframes foodFeatureSlide{0%,17%{transform:translateX(0)}20%,37%{transform:translateX(-10%)}40%,57%{transform:translateX(-20%)}60%,77%{transform:translateX(-30%)}80%,97%{transform:translateX(-40%)}100%{transform:translateX(-50%)}}
 @keyframes foodFeatureProgress{0%{width:0}100%{width:100%}}
 #food #foodPremiumWindow:hover .food-feature-track{animation-play-state:paused!important}
@@ -426,4 +426,39 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 @media(max-width:600px){#food #foodPremiumWindow.food-feature-carousel,#food #foodPremiumWindow .food-feature-slide{height:224px!important;min-height:224px!important}#food #foodPremiumWindow .food-feature-copy{max-width:82%;padding:20px 20px 38px}#food #foodPremiumWindow .food-feature-copy h2{font-size:27px;max-width:280px}#food #foodPremiumWindow .food-feature-copy p{font-size:12px;max-width:235px}#food #foodPremiumWindow .food-feature-copy b{font-size:12px;padding:7px 11px}#food #foodPremiumWindow .food-feature-count{left:20px;right:20px;bottom:11px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){#food #foodPremiumWindow .food-feature-track{animation:none!important;transform:none!important}#food #foodPremiumWindow .food-feature-progress i{animation:none!important;width:20%}}
 </style>
+
+<style id="alegn-food-category-marquee">
+#food .food-categories{display:block!important;overflow:hidden!important;width:100%;position:relative;touch-action:pan-y;padding:8px 0 13px!important}
+#food .food-category-track{display:flex;align-items:flex-start;gap:14px;width:max-content;will-change:transform;animation:foodCategoryMarquee 24s linear infinite}
+#food .food-category-track button{flex:0 0 88px!important;width:88px!important}
+#food .food-category-track button span{width:76px!important;height:76px!important}
+#food .food-categories:hover .food-category-track{animation-play-state:paused}
+@keyframes foodCategoryMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#food .food-category-track{animation:none!important;transform:none!important}}
+</style>
+<script id="alegn-food-category-marquee-script">
+(function(){
+ function startFoodCategoryMarquee(){
+  const categories=document.querySelector('#food .food-categories');
+  if(!categories||categories.dataset.marqueeReady==='yes')return;
+  const buttons=[...categories.querySelectorAll(':scope > button')];
+  if(!buttons.length)return;
+  categories.dataset.marqueeReady='yes';
+  const track=document.createElement('div');
+  track.className='food-category-track';
+  buttons.forEach(button=>track.appendChild(button));
+  buttons.forEach(button=>{
+   const clone=button.cloneNode(true);
+   clone.setAttribute('aria-hidden','true');
+   clone.tabIndex=-1;
+   track.appendChild(clone);
+  });
+  categories.appendChild(track);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(startFoodCategoryMarquee,800));
+ else setTimeout(startFoodCategoryMarquee,800);
+ setTimeout(startFoodCategoryMarquee,1800);
+})();
+</script>
+
 </body></html>
