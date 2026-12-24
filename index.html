@@ -568,7 +568,33 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
   `);
   const submit=form.querySelector('button[type="submit"]');if(submit)submit.textContent='Submit storefront for admin review';
  }
- function openDashboard(){addBusinessFields();document.getElementById('foodExplore').style.display='none';document.getElementById('foodStart').style.display='block';document.getElementById('foodListing').style.display='block';document.getElementById('foodIndividualForm').style.display='none';document.getElementById('foodRestaurantForm').style.display='none';document.getElementById('foodOwnerDashboard').style.display='block';renderDashboard();document.getElementById('foodOwnerDashboard').scrollIntoView({behavior:'smooth',block:'start'})}
+
+ function ensureRestaurantDemoAuth(){
+  const dashboard=document.getElementById('foodOwnerDashboard');
+  if(!dashboard||dashboard.dataset.authReady==='yes')return;
+  dashboard.dataset.authReady='yes';
+  const back=dashboard.querySelector('.back');
+  const content=document.createElement('div');content.id='foodOwnerDashboardContent';
+  [...dashboard.children].filter(el=>el!==back).forEach(el=>content.appendChild(el));
+  const panel=document.createElement('div');panel.id='foodOwnerAuthPanel';panel.className='food-owner-auth';
+  panel.innerHTML='<div class="food-owner-auth-mark">🍽️</div><div class="food-kicker">ALEGN FOOD · TEST ACCOUNT</div><h2>Restaurant owner sign in</h2><p>Sign in to return to your restaurant dashboard and manage your storefront and orders.</p><form id="foodOwnerLoginForm"><label>Email address</label><input id="foodOwnerLoginEmail" type="email" autocomplete="username" required placeholder="Restaurant account email"><label>Password</label><input id="foodOwnerLoginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="primary full" type="submit">Sign in to restaurant account</button><small id="foodOwnerLoginError" role="alert"></small></form><div class="food-owner-demo-hint"><b>Test account credentials</b><br>Email: demo.restaurant@alegn.test<br>Password: AlegnFood!2026<br><small>Email verification is disabled for this preview.</small></div>';
+  if(back)back.insertAdjacentElement('afterend',panel);else dashboard.prepend(panel);
+  dashboard.appendChild(content);
+  panel.querySelector('#foodOwnerLoginForm').addEventListener('submit',e=>{
+   e.preventDefault();
+   const email=document.getElementById('foodOwnerLoginEmail').value.trim().toLowerCase();
+   const password=document.getElementById('foodOwnerLoginPassword').value;
+   if(email==='demo.restaurant@alegn.test'&&password==='AlegnFood!2026'){
+    localStorage.setItem('alegn_food_demo_owner_session','active');
+    panel.style.display='none';content.style.display='block';renderDashboard();
+   }else document.getElementById('foodOwnerLoginError').textContent='Email or password is incorrect. Use the test account details shown below.';
+  });
+  const logout=document.createElement('button');logout.type='button';logout.className='food-owner-logout';logout.textContent='Sign out';
+  logout.addEventListener('click',()=>{localStorage.removeItem('alegn_food_demo_owner_session');content.style.display='none';panel.style.display='block';});
+  content.prepend(logout);content.style.display='none';
+ }
+
+ function openDashboard(){ensureRestaurantDemoAuth();addBusinessFields();document.getElementById('foodExplore').style.display='none';document.getElementById('foodStart').style.display='block';document.getElementById('foodListing').style.display='block';document.getElementById('foodIndividualForm').style.display='none';document.getElementById('foodRestaurantForm').style.display='none';document.getElementById('foodOwnerDashboard').style.display='block';const signedIn=localStorage.getItem('alegn_food_demo_owner_session')==='active';document.getElementById('foodOwnerAuthPanel').style.display=signedIn?'none':'block';document.getElementById('foodOwnerDashboardContent').style.display=signedIn?'block':'none';if(signedIn)renderDashboard();document.getElementById('foodOwnerDashboard').scrollIntoView({behavior:'smooth',block:'start'})}
  window.closeFoodOwnerDashboard=function(){document.getElementById('foodOwnerDashboard').style.display='none';document.getElementById('foodListing').style.display='block';window.scrollTo({top:0,behavior:'smooth'})};
  window.openFoodOwnerDashboard=openDashboard;
  window.updateFoodOrderStatus=function(id,status){const data=read();const order=data.orders.find(x=>x.id===id);if(order){order.status=status;write(data);renderDashboard();}};
@@ -607,7 +633,7 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
   },true);
  }
  function init(){
-  addBusinessFields();enhanceCheckout();enhanceBusinessForm();
+  addBusinessFields();ensureRestaurantDemoAuth();enhanceCheckout();enhanceBusinessForm();
   const listing=document.getElementById('foodListing');
   if(listing&&!document.getElementById('foodOwnerDashboardButton')){const b=document.createElement('button');b.id='foodOwnerDashboardButton';b.type='button';b.className='food-owner-dashboard-link';b.textContent='▣ Restaurant owner dashboard';b.onclick=openDashboard;listing.insertBefore(b,document.getElementById('foodOwnerDashboard'));}
   const appForm=document.getElementById('foodBusinessForm');
@@ -617,6 +643,21 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
  setTimeout(init,700);setTimeout(init,1600);
 })();
 </script>
+<style id="alegn-food-demo-owner-auth">
+#food .food-owner-auth{background:#fff;border:1px solid #eadcae;border-radius:18px;padding:20px;margin:12px 0}
+#food .food-owner-auth-mark{width:48px;height:48px;border-radius:15px;background:#fff3c4;display:grid;place-items:center;font-size:25px;margin-bottom:12px}
+#food .food-owner-auth h2{font:700 22px 'Space Grotesk';margin:6px 0}
+#food .food-owner-auth>p{font-size:12px;color:#666;line-height:1.5}
+#food .food-owner-auth form{display:grid;gap:8px;margin-top:17px}
+#food .food-owner-auth label{font-size:12px;font-weight:800}
+#food .food-owner-auth input{width:100%;height:45px;border:1px solid #deddd6;border-radius:10px;padding:0 12px;background:#fff;font-size:14px}
+#food .food-owner-auth form button{margin-top:8px}
+#food .food-owner-auth form small{color:#b42318;font-size:11px;min-height:15px}
+#food .food-owner-demo-hint{background:#fff8df;border:1px dashed #d7b84b;border-radius:12px;padding:12px;margin-top:16px;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+#food .food-owner-demo-hint small{color:#74602b}
+#food .food-owner-logout{float:right;border:1px solid #ddd;background:#fff;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:800}
+</style>
+
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
