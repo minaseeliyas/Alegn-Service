@@ -28,6 +28,59 @@
 .food-hero{background:#171714;color:#fff;border-radius:20px;padding:23px;margin:18px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}.food-hero h1{font:700 clamp(24px,4vw,36px)/1.05 'Space Grotesk';margin:7px 0}.food-hero p{color:#d2d0c8;font-size:13px;max-width:490px;line-height:1.5;margin:0}.food-hero-art{font-size:76px;flex-shrink:0}.food-kicker{color:#ffc400;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.food-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0}.food-tools input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.food-chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:10px 15px;font-size:12px;font-weight:800;white-space:nowrap}.food-chip.active{background:#171714;color:#ffc400;border-color:#171714}.food-restaurants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.food-restaurant{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}.food-rest-image{height:125px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#ffe7b0,#f5c34b)}.food-rest-image.c2{background:linear-gradient(135deg,#f8d9d2,#d88d70)}.food-rest-image.c3{background:linear-gradient(135deg,#d9ead1,#95bb83)}.food-rest-info{padding:12px}.food-rest-info h3{font:700 15px 'Space Grotesk';margin:0 0 5px}.food-rest-info p{font-size:11px;color:var(--muted);margin:0 0 8px}.food-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.food-item{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.food-item-art{height:125px;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#fff0c4,#f4c65c)}.food-item-info{padding:12px}.food-item-info h3{font:700 14px 'Space Grotesk';margin:0 0 5px}.food-item-info p{font-size:11px;color:var(--muted);margin:0 0 10px;min-height:28px}.food-item-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px}.food-add{border:0;background:#171714;color:#ffc400;border-radius:9px;width:34px;height:34px;font-size:21px}.food-price{font:700 14px 'Space Grotesk'}.food-cart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}.food-cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.food-qty{display:flex;align-items:center;gap:8px}.food-qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:27px;height:27px;font-weight:800}.food-total{display:flex;justify-content:space-between;font:700 17px 'Space Grotesk';padding:13px 0}.food-status{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.food-status span{background:#fff4c8;border-radius:20px;padding:8px 11px;font-size:10px;font-weight:800}.food-owner{background:#fff;border:1px dashed #b9a04d;border-radius:15px;padding:16px;margin:22px 0}.food-owner h3{font:700 17px 'Space Grotesk';margin:0 0 5px}
 @media(max-width:700px){.food-restaurants,.food-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.food-hero{padding:18px}.food-hero-art{font-size:55px}.food-rest-image{height:105px}.food-item-art{height:105px}.food-item-info{padding:10px}.food-item-info h3{font-size:12px}}
 @media(max-width:420px){.food-restaurants,.food-menu-grid{grid-template-columns:1fr 1fr}.food-hero-art{font-size:43px}}
+
+/* ALEGN Food yellow discovery experience */
+#food{background:#ffc400!important;color:#171714;min-height:100vh;padding:0 0 100px}
+#food>.section{padding:14px 0 30px}
+#food .back{background:#171714;color:#ffc400;border:0;border-radius:22px;padding:9px 14px;margin:0 0 12px}
+#food .food-actions-top .grid{gap:9px}
+#food .food-actions-top .choice{background:#171714;color:#ffc400;border:1px solid #171714;border-radius:13px;min-height:48px;padding:10px}
+#food .food-actions-top .choice .emoji{display:none}
+#food #foodPremiumWindow{border-radius:15px;overflow:hidden;margin:12px 0;background:#171714}
+#food .premium-slide{min-height:140px}
+#food .food-photo-window{display:none}
+#food .food-appbar{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 10px}
+#food .food-greeting{display:block;font-weight:800;font-size:17px;color:#171714}
+#food .food-location{display:block;font-size:11px;margin-top:5px;color:#4b3900}
+#food .food-app-icons{display:flex;gap:12px}
+#food .food-app-icons button{border:0;background:transparent;font-size:22px;color:#171714}
+#food .food-searchbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:25px;padding:0 16px;height:45px;margin:8px 0 14px;box-shadow:0 3px 12px #9b710033}
+#food .food-searchbar span{font-size:25px;color:#555}
+#food .food-searchbar input{border:0;outline:0;flex:1;min-width:0;background:transparent;font-size:13px}
+#food .food-categories{display:flex;gap:17px;overflow-x:auto;padding:8px 0 13px;scrollbar-width:none}
+#food .food-categories::-webkit-scrollbar,#food .food-offers::-webkit-scrollbar{display:none}
+#food .food-categories button{flex:0 0 54px;border:0;background:transparent;color:#171714;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+#food .food-categories button span{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 3px 9px #9b710033}
+#food .food-filter-tools{display:none}
+#food .food-promo-banner{height:145px;border-radius:17px;overflow:hidden;position:relative;background:#171714;color:#fff;display:flex;align-items:center;margin:7px 0 19px;padding:17px}
+#food .food-promo-banner>div{position:relative;z-index:1;max-width:58%}
+#food .food-promo-banner small{font-size:9px;letter-spacing:1.2px;color:#ffc400;font-weight:900}
+#food .food-promo-banner h2{font-size:22px;line-height:1.05;margin:7px 0}
+#food .food-promo-banner b{font-size:14px;color:#ffc400}
+#food .food-promo-banner img{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;clip-path:polygon(17% 0,100% 0,100% 100%,0 100%)}
+#food .food-section-heading{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+#food .food-section-heading h2{font-size:16px;margin:0;color:#171714}
+#food .food-section-heading button{border:0;background:transparent;color:#6b3900;font-size:11px;font-weight:900}
+#food .food-offers{display:flex;gap:12px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+#food .food-offers article{position:relative;flex:0 0 47%;min-width:145px;background:#fff;border-radius:14px;overflow:hidden;padding-bottom:10px;box-shadow:0 3px 10px #9b710033}
+#food .food-offers img{width:100%;height:105px;object-fit:cover;display:block}
+#food .food-offers article span{position:absolute;top:9px;left:0;background:#ff6b24;color:#fff;padding:5px 9px;border-radius:0 12px 12px 0;font-size:10px;font-weight:900}
+#food .food-offers article b,#food .food-offers article small{display:block;padding:0 9px}
+#food .food-offers article b{font-size:12px;margin-top:8px}
+#food .food-offers article small{font-size:11px;color:#666;margin-top:3px}
+#food .food-restaurants{display:flex;flex-direction:column;gap:15px}
+#food .food-restaurant{border:0;border-radius:19px;overflow:hidden;background:#fff;box-shadow:0 4px 13px #9b710033}
+#food .food-rest-image{height:210px;position:relative;display:block;background:#eee}
+#food .food-rest-image img{width:100%;height:100%;object-fit:cover;display:block}
+#food .food-fav{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:#171714;color:#fff;font-size:18px}
+#food .food-rest-info{padding:12px 14px 14px}
+#food .food-rest-info h3{font-size:15px}
+#food .food-rest-info p{font-size:11px}
+#food .food-rest-info .tag{display:inline-block;background:#fff3c4;color:#5c4100;border-radius:20px;padding:6px 9px;font-size:10px}
+#food #foodMenuTitle{font-size:16px}
+#food .food-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#food .food-item,#food .food-cart{border:0;border-radius:15px;box-shadow:0 3px 10px #9b710033}
+@media(min-width:760px){#food>.section{max-width:900px;margin:auto}#food .food-restaurants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#food .food-rest-image{height:190px}}
 </style></head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
@@ -71,13 +124,31 @@
 </section>
 
 <div id="foodExplore">
-<div class="heading"><h2>Find food you love</h2><span>Restaurants & menus</span></div>
-<div class="food-tools"><input id="foodSearch" type="search" placeholder="Search dishes or restaurants…"><button class="food-chip active" data-food-filter="All" onclick="filterFood('All',this)">All</button><button class="food-chip" data-food-filter="Ethiopian" onclick="filterFood('Ethiopian',this)">Ethiopian</button><button class="food-chip" data-food-filter="Fast Food" onclick="filterFood('Fast Food',this)">Fast food</button><button class="food-chip" data-food-filter="Drinks" onclick="filterFood('Drinks',this)">Drinks</button></div>
-<div class="heading"><h2>Restaurants near you</h2><span>Demo restaurants</span></div>
+<div class="food-appbar"><div><span class="food-greeting">Hi, Guest</span><span class="food-location">⌖ Addis Ababa, Ethiopia</span></div><div class="food-app-icons"><button onclick="document.getElementById('foodCart').scrollIntoView({behavior:'smooth'})" aria-label="Cart">🛒</button><button aria-label="Saved foods">♥</button><button aria-label="Notifications">♧</button></div></div>
+<div class="food-searchbar"><span>⌕</span><input id="foodSearch" type="search" placeholder="Search restaurants, foods..."></div>
+<div class="food-categories" aria-label="Food categories">
+<button onclick="filterFood('Fast Food',document.querySelector('[data-food-filter=\'Fast Food\']'))"><span>🍔</span>Burger</button>
+<button onclick="filterFood('Fast Food',document.querySelector('[data-food-filter=\'Fast Food\']'))"><span>🍕</span>Pizza</button>
+<button onclick="filterFood('Chinese',null)"><span>🍜</span>Chinese</button>
+<button onclick="filterFood('All',document.querySelector('[data-food-filter=\'All\']'))"><span>🛒</span>Mart</button>
+<button onclick="filterFood('Ethiopian',document.querySelector('[data-food-filter=\'Ethiopian\']'))"><span>🍗</span>Chicken</button>
+<button onclick="filterFood('Fast Food',document.querySelector('[data-food-filter=\'Fast Food\']'))"><span>🥪</span>Sandwich</button>
+</div>
+<div class="food-tools food-filter-tools"><button class="food-chip active" data-food-filter="All" onclick="filterFood('All',this)">All</button><button class="food-chip" data-food-filter="Ethiopian" onclick="filterFood('Ethiopian',this)">Ethiopian</button><button class="food-chip" data-food-filter="Fast Food" onclick="filterFood('Fast Food',this)">Fast food</button><button class="food-chip" data-food-filter="Drinks" onclick="filterFood('Drinks',this)">Drinks</button></div>
+<div class="food-promo-banner"><div><small>ALEGN FOOD SPECIAL</small><h2>Delicious deals<br>for every day</h2><b>Up to 20% OFF</b></div><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85" alt="Fresh burger meal"></div>
+<div class="food-section-heading"><h2>Special Offers</h2><button onclick="document.getElementById('foodMenu').scrollIntoView({behavior:'smooth'})">FILTER</button></div>
+<div class="food-offers">
+<article><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=85" alt="Pizza offer"><span>10% OFF</span><b>Pizza favourites</b><small>From ETB 280</small></article>
+<article><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=85" alt="Burger offer"><span>15% OFF</span><b>Classic burger</b><small>From ETB 390</small></article>
+<article><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=85" alt="Grilled food offer"><span>12% OFF</span><b>Grilled delights</b><small>From ETB 420</small></article>
+<article><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=85" alt="Fresh salad offer"><span>10% OFF</span><b>Fresh & healthy</b><small>From ETB 250</small></article>
+<article><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=85" alt="Vegetable bowl offer"><span>8% OFF</span><b>Healthy bowls</b><small>From ETB 300</small></article>
+</div>
+<div class="food-section-heading"><h2>Nearby Restaurants</h2><button onclick="document.getElementById('foodRestaurants').scrollIntoView({behavior:'smooth'})">FILTER</button></div>
 <div class="food-restaurants" id="foodRestaurants">
-<article class="food-restaurant" onclick="selectRestaurant('Habesha Kitchen')"><div class="food-rest-image">🍛</div><div class="food-rest-info"><h3>Habesha Kitchen</h3><p>Traditional Ethiopian · Bole</p><span class="tag">★ 4.8 · 25–35 min</span></div></article>
-<article class="food-restaurant" onclick="selectRestaurant('Urban Bite')"><div class="food-rest-image c2">🍔</div><div class="food-rest-info"><h3>Urban Bite</h3><p>Burgers & fast food · Kazanchis</p><span class="tag">★ 4.6 · 20–30 min</span></div></article>
-<article class="food-restaurant" onclick="selectRestaurant('Fresh Sip Cafe')"><div class="food-rest-image c3">🥤</div><div class="food-rest-info"><h3>Fresh Sip Cafe</h3><p>Juices & snacks · CMC</p><span class="tag">★ 4.7 · 15–25 min</span></div></article>
+<article class="food-restaurant" onclick="selectRestaurant('Habesha Kitchen')"><div class="food-rest-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Traditional Ethiopian food"><button class="food-fav" aria-label="Save restaurant">♥</button></div><div class="food-rest-info"><h3>Habesha Kitchen</h3><p>Traditional Ethiopian · Bole</p><span class="tag">★ 4.8 · 1.3 km · 35 min</span></div></article>
+<article class="food-restaurant" onclick="selectRestaurant('Urban Bite')"><div class="food-rest-image c2"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="Grilled restaurant meal"><button class="food-fav" aria-label="Save restaurant">♥</button></div><div class="food-rest-info"><h3>Urban Bite</h3><p>Burgers & fast food · Kazanchis</p><span class="tag">★ 4.6 · 1.1 km · 30 min</span></div></article>
+<article class="food-restaurant" onclick="selectRestaurant('Fresh Sip Cafe')"><div class="food-rest-image c3"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="Fresh healthy food"><button class="food-fav" aria-label="Save restaurant">♥</button></div><div class="food-rest-info"><h3>Fresh Sip Cafe</h3><p>Juices & snacks · CMC</p><span class="tag">★ 4.7 · 2.0 km · 25 min</span></div></article>
 </div>
 <div class="heading" style="margin-top:27px"><h2 id="foodMenuTitle">Popular menu items</h2><span>Choose items to add to cart</span></div>
 <div class="food-menu-grid" id="foodMenu"></div>
