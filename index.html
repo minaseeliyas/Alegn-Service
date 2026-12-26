@@ -1108,3 +1108,48 @@ window.applyFoodFilters=function(){
  schedule();
 })();
 </script>
+
+
+<script id="alegn-food-entry-final-handler">
+(function(){
+  const $=id=>document.getElementById(id);
+  function showFoodExplore(){
+    if(typeof window.showPage==='function') window.showPage('food');
+    const start=$('foodStart'), banner=$('foodPremiumWindow'), explore=$('foodExplore'), listing=$('foodListing');
+    if(!start||!explore||!listing) return;
+    start.style.display='none';
+    if(banner) banner.style.display='none';
+    listing.style.display='none';
+    explore.style.display='block';
+    if(typeof window.renderFoodMenu==='function') window.renderFoodMenu();
+    explore.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function showFoodPost(){
+    if(typeof window.showPage==='function') window.showPage('food');
+    const start=$('foodStart'), banner=$('foodPremiumWindow'), explore=$('foodExplore'), listing=$('foodListing');
+    if(!start||!listing) return;
+    if(start) start.style.display='none';
+    if(banner) banner.style.display='none';
+    if(explore) explore.style.display='none';
+    listing.style.display='block';
+    const hero=listing.querySelector('.food-hero');
+    const choices=$('foodRestaurantEntryChoices');
+    if(hero) hero.style.display='';
+    if(choices) choices.style.display='grid';
+    ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=$(id);if(el)el.style.display='none';});
+    listing.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.addEventListener('click',function(e){
+    const b=e.target.closest&&e.target.closest('#foodStart button');
+    if(!b)return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    const label=(b.innerText||b.textContent||'').toLowerCase();
+    if(label.includes('see food')) showFoodExplore();
+    else if(label.includes('post food')) showFoodPost();
+  },true);
+  window.openFoodExplore=showFoodExplore;
+  window.openFoodListing=showFoodPost;
+})();
+</script>
