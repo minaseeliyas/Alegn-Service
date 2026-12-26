@@ -1004,3 +1004,36 @@ window.applyFoodFilters=function(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('foodOwnerDashboard')?.style.display!=='none'&&session())loadTables()});
 })();
 </script>
+
+
+<script id="alegn-food-refresh-state-restore">
+(function(){
+ const KEY='alegn_last_page', SUB='alegn_food_subview';
+ const originalShowPage=window.showPage;
+ if(typeof originalShowPage==='function'){
+  window.showPage=function(id){
+   try{if(id==='food')sessionStorage.setItem(KEY,'food');else sessionStorage.removeItem(KEY)}catch(e){}
+   return originalShowPage.apply(this,arguments);
+  };
+ }
+ function saveSubview(name){try{sessionStorage.setItem(SUB,name)}catch(e){}}
+ ['openFoodExplore','openFoodListing','backFoodHome'].forEach(name=>{
+  const original=window[name];
+  if(typeof original==='function')window[name]=function(){
+   saveSubview(name==='openFoodExplore'?'explore':name==='openFoodListing'?'listing':'home');
+   return original.apply(this,arguments);
+  };
+ });
+ function restore(){
+  let page='',sub='home';
+  try{page=sessionStorage.getItem(KEY)||'';sub=sessionStorage.getItem(SUB)||'home'}catch(e){}
+  if(page!=='food')return;
+  if(typeof window.showPage==='function')window.showPage('food');
+  if(sub==='explore'&&typeof window.openFoodExplore==='function')window.openFoodExplore();
+  else if(sub==='listing'&&typeof window.openFoodListing==='function')window.openFoodListing();
+  else if(typeof window.backFoodHome==='function')window.backFoodHome();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});
+ else restore();
+})();
+</script>
