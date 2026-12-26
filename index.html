@@ -1163,3 +1163,31 @@ window.applyFoodFilters=function(){
  });
 })();
 </script>
+
+
+<style id="alegn-category-icons-3d-v2">
+#home .cat{min-height:136px!important;border:1px solid #eee8d8!important;border-radius:22px!important;background:linear-gradient(155deg,#fff 0%,#fffdf5 58%,#fff8e4 100%)!important;box-shadow:0 8px 18px #1b1b1610,0 2px 4px #1b1b1608!important;gap:9px!important;transition:transform .25s ease,box-shadow .25s ease!important;overflow:visible!important}
+#home .cat .emoji{width:70px!important;height:70px!important;border-radius:21px!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#fff,#f4eddb)!important;box-shadow:inset 2px 2px 5px #fff, inset -3px -4px 8px #d9d0bb,0 8px 13px #17171418!important;overflow:visible!important}
+#home .cat .emoji svg{width:59px!important;height:59px!important;display:block!important;overflow:visible!important;filter:drop-shadow(0 4px 3px #17171420)!important}
+#home .cat:hover,#home .cat.selected{transform:translateY(-5px)!important;box-shadow:0 15px 25px #17171419!important;border-color:#e5bd37!important}
+#home .cat:hover .emoji{transform:translateY(-2px) rotate(-3deg) scale(1.04);transition:transform .25s ease}
+#home .cat{font-size:12px!important;letter-spacing:.15px}
+@media(max-width:600px){#home .cat{width:112px!important;min-height:128px!important}#home .cat .emoji{width:66px!important;height:66px!important}}
+@media(prefers-reduced-motion:reduce){#home .cat,#home .cat .emoji{transition:none!important}}
+</style>
+<script id="alegn-category-icons-3d-v2-script">
+(function(){
+const defs=(id,a,b)=>'<defs><linearGradient id="'+id+'a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><linearGradient id="'+id+'b" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".48" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#171714" stop-opacity=".22"/></linearGradient></defs>';
+const svg=(id,colors,body)=>'<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs(id,colors[0],colors[1])+'<g stroke-linejoin="round" stroke-linecap="round">'+body+'</g></svg>';
+const icons={
+Devices:svg('dv',['#73b9ff','#2458b5'],'<rect x="18" y="5" width="29" height="54" rx="7" fill="#153b78" opacity=".25" transform="translate(2 2)"/><rect x="17" y="4" width="29" height="54" rx="7" fill="url(#dva)" stroke="#2458b5" stroke-width="1.5"/><rect x="20" y="9" width="23" height="42" rx="3" fill="#dff4ff"/><path d="M23 14h17v25H23z" fill="#7ac8f4"/><path d="M23 14h17v7H23z" fill="#fff" opacity=".55"/><circle cx="31.5" cy="54" r="1.8" fill="#fff"/>'),
+Jobs:svg('jb',['#b8a8ff','#5944b5'],'<path d="M12 21h40v29H12z" fill="#46358f" opacity=".25" transform="translate(2 2)"/><rect x="10" y="19" width="44" height="31" rx="6" fill="url(#jba)" stroke="#5944b5" stroke-width="1.5"/><path d="M23 19v-5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5" fill="#8c79e5" stroke="#5944b5" stroke-width="2"/><path d="M10 30h44v7H10z" fill="#fff" opacity=".32"/><path d="M27 31h10v7H27z" rx="2" fill="#f4efff"/><path d="M18 44h28" stroke="#fff" stroke-width="2" opacity=".7"/>'),
+Foods:svg('fd',['#ffc078','#d94f24'],'<ellipse cx="32" cy="48" rx="24" ry="8" fill="#a53c1c" opacity=".28"/><ellipse cx="32" cy="39" rx="23" ry="13" fill="#fff4df" stroke="#d99a54" stroke-width="2"/><ellipse cx="32" cy="36" rx="18" ry="9" fill="url(#fda)"/><path d="M19 36q5-10 12-2t14-1" fill="none" stroke="#fff0a6" stroke-width="4"/><circle cx="25" cy="34" r="3" fill="#d94827"/><circle cx="39" cy="38" r="3" fill="#579b48"/><path d="M11 16v13m-4-13v8a4 4 0 0 0 8 0v-8m-4 13v13M49 15q-6 7-4 17h7V15m-4 17v11" fill="none" stroke="#b85a27" stroke-width="3"/>'),
+Hotels:svg('ht',['#8de0c0','#25836a'],'<path d="M13 56V13q0-4 4-4h30q4 0 4 4v43" fill="#176b59" opacity=".22" transform="translate(2 2)"/><path d="M11 56V13q0-4 4-4h30q4 0 4 4v43" fill="url(#hta)" stroke="#267b66" stroke-width="1.6"/><path d="M7 56h46" stroke="#267b66" stroke-width="4"/><path d="M18 17h7v8h-7zm16 0h7v8h-7zM18 32h7v8h-7zm16 0h7v8h-7z" fill="#e8fff5" stroke="#267b66"/><path d="M27 44h8v12h-8z" fill="#276f5e"/><path d="M15 12h30" stroke="#fff" stroke-width="2" opacity=".8"/>'),
+Fashion:svg('fa',['#ff9fc5','#b83d76'],'<path d="m22 10 10 5 10-5 13 9-7 13-7-4v25H23V28l-7 4-7-13z" fill="#8f2e60" opacity=".22" transform="translate(2 2)"/><path d="m22 8 10 5 10-5 13 9-7 13-7-4v25H23V26l-7 4-7-13z" fill="url(#faa)" stroke="#b83d76" stroke-width="1.6"/><path d="M25 10q7 12 14 0" fill="none" stroke="#fff0f7" stroke-width="3"/><path d="M24 34v14m16-14v14" stroke="#fff" stroke-width="2" opacity=".45"/>'),
+Rent:svg('rt',['#ffd77a','#b97920'],'<circle cx="25" cy="39" r="15" fill="#8c5b16" opacity=".22" transform="translate(2 2)"/><circle cx="24" cy="37" r="15" fill="url(#rta)" stroke="#a66b1b" stroke-width="2"/><circle cx="24" cy="37" r="7" fill="#fff3d0" stroke="#a66b1b" stroke-width="2"/><path d="m34 27 17-17 6 6-4 4-3-2-4 4 3 3-5 5-4-4-4 4z" fill="#d99a32" stroke="#956016" stroke-width="1.5"/><path d="m44 17 4 4" stroke="#fff4c9" stroke-width="2"/>'),
+Groceries:svg('gr',['#b8df79','#4e8b37'],'<path d="M13 22h39l-4 32H17z" fill="#356c2c" opacity=".25" transform="translate(2 2)"/><path d="M11 20h40l-4 34H15z" fill="url(#gra)" stroke="#4e8135" stroke-width="1.7"/><path d="m9 20 5-11h34l5 11" fill="#d7f1ae" stroke="#4e8135" stroke-width="2"/><path d="M21 20q0-13 10-13t10 13" fill="none" stroke="#4e8135" stroke-width="3"/><path d="M21 29v16m10-16v16m10-16v16" stroke="#f5ffe9" stroke-width="3" opacity=".8"/><path d="M17 20h28" stroke="#fff" stroke-width="2" opacity=".6"/>')
+};
+document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closest('.cat')?.dataset.name;if(icons[name]){el.innerHTML=icons[name];el.setAttribute('aria-hidden','true')}});
+})();
+</script>
