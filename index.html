@@ -795,6 +795,13 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
    $('foodCreateTable').addEventListener('submit',async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;try{await api('/food/tables',{method:'POST',body:JSON.stringify({table_number:new FormData(e.currentTarget).get('table_number')})});await loadTables()}catch(err){alert(err.message)}finally{b.disabled=false}});
   }catch(e){host.insertAdjacentHTML('beforeend','<p class="muted">'+esc(e.message)+'</p>')}
  }
+ async function refreshIncomingOrders(){
+  const dash=$('foodOwnerDashboard');if(!dash||dash.style.display==='none'||!session())return;
+  try{const d=await api('/food/restaurants');const orders=d.orders||[];$('foodOwnerOrderCount').textContent=orders.length+' orders';
+   $('foodOwnerOrders').innerHTML=orders.length?orders.map(o=>'<article class="food-owner-order"><h3>'+esc(o.id.slice(0,8))+' · '+esc(o.order_channel||'Online')+(o.table_number?' · Table '+esc(o.table_number):'')+'</h3><p><b>'+esc(o.customer_name)+'</b> · '+esc(o.customer_phone)+'</p><p>'+esc((o.items||[]).map(x=>x.name+' × '+x.quantity).join(', '))+'</p><p>Total: <b>ETB '+Number(o.total).toLocaleString()+'</b> · '+esc(o.fulfillment)+'</p><p>Location: '+esc(o.delivery_address||'Dine-in · Table '+(o.table_number||''))+'</p><select class="food-status-select" onchange="updateFoodOrderStatus(\\''+o.id+'\\',this.value)"><option '+(o.status==='New order'?'selected':'')+'>New order</option>'+['Accepted','Preparing','Ready','Completed','Rejected'].map(x=>'<option '+(o.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></article>').join(''):'<div class="empty">No incoming orders yet.</div>';
+  }catch(e){console.warn('ALEGN order refresh:',e.message)}
+ }
+ setInterval(refreshIncomingOrders,15000);
  const originalDashboard=window.openFoodOwnerDashboard;
  if(typeof originalDashboard==='function')window.openFoodOwnerDashboard=async function(){await originalDashboard();await loadTables()};
  const originalClose=window.closeFoodOwnerDashboard;
