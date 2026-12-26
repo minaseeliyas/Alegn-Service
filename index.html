@@ -865,34 +865,40 @@ window.applyFoodFilters=function(){
 
 <script id="alegn-food-entry-single-handler">
 (function(){
+ function activateFood(){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='food');});
+  window.scrollTo(0,0);
+ }
  function showExplore(){
-  const page=document.getElementById('food'), start=document.getElementById('foodStart'), banner=document.getElementById('foodPremiumWindow'), explore=document.getElementById('foodExplore'), listing=document.getElementById('foodListing');
-  if(!page||!start||!explore||!listing){console.error('Food marketplace view is incomplete');return;}
-  window.showPage('food');
-  start.style.display='none'; if(banner)banner.style.display='none';
-  listing.style.display='none'; explore.style.display='block';
-  if(typeof window.renderFoodMenu==='function')window.renderFoodMenu();
-  window.scrollTo({top:0,behavior:'instant'});
+  activateFood();
+  var start=document.getElementById('foodStart'),banner=document.getElementById('foodPremiumWindow'),explore=document.getElementById('foodExplore'),listing=document.getElementById('foodListing');
+  if(start)start.style.display='none';
+  if(banner)banner.style.display='none';
+  if(explore)explore.style.display='block';
+  if(listing)listing.style.display='none';
+  try{if(typeof window.renderFoodMenu==='function')window.renderFoodMenu();}catch(err){console.error('ALEGN See Food render failed',err);}
  }
  function showPost(){
-  const page=document.getElementById('food'), start=document.getElementById('foodStart'), banner=document.getElementById('foodPremiumWindow'), explore=document.getElementById('foodExplore'), listing=document.getElementById('foodListing');
-  if(!page||!start||!listing){console.error('Food seller view is incomplete');return;}
-  window.showPage('food');
-  start.style.display='none'; if(banner)banner.style.display='none';
-  explore.style.display='none'; listing.style.display='block';
-  const hero=listing.querySelector('.food-hero'), choices=document.getElementById('foodRestaurantEntryChoices');
-  if(hero)hero.style.display='flex'; if(choices)choices.style.display='grid';
-  ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
-  window.scrollTo({top:0,behavior:'instant'});
+  activateFood();
+  var start=document.getElementById('foodStart'),banner=document.getElementById('foodPremiumWindow'),explore=document.getElementById('foodExplore'),listing=document.getElementById('foodListing');
+  if(start)start.style.display='none';
+  if(banner)banner.style.display='none';
+  if(explore)explore.style.display='none';
+  if(listing)listing.style.display='block';
+  var hero=listing&&listing.querySelector('.food-hero'),choices=document.getElementById('foodRestaurantEntryChoices');
+  if(hero)hero.style.display='flex';
+  if(choices)choices.style.display='grid';
+  ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
  }
- function bind(){
-  const see=document.getElementById('alegnSeeFoodButton'), post=document.getElementById('alegnPostFoodButton');
-  if(see){see.onclick=function(e){e.preventDefault();e.stopPropagation();showExplore();};}
-  if(post){post.onclick=function(e){e.preventDefault();e.stopPropagation();showPost();};}
- }
+ document.addEventListener('click',function(e){
+  var target=e.target&&e.target.closest?e.target.closest('#alegnSeeFoodButton,#alegnPostFoodButton'):null;
+  if(!target)return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if(target.id==='alegnSeeFoodButton')showExplore();else showPost();
+ },true);
  window.openFoodExplore=showExplore;
  window.openFoodListing=showPost;
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
 </script>
 
