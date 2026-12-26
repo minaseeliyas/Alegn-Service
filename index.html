@@ -161,10 +161,10 @@
 </div>
 <div id="foodListing" style="display:none">
  <button class="back" onclick="backFoodHome()">← Back to Food</button>
- <div class="food-hero"><div><div class="food-kicker">For food sellers</div><h1>List your food on ALEGN</h1><p>Choose how you want to join the ALEGN food marketplace.</p></div><div class="food-hero-art">🧑‍🍳</div></div>
- <div class="grid">
-  <button class="choice" onclick="showFoodForm('individual')"><span class="emoji">🍛</span><span><strong>List Individual Food</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Submit a food or drink item with its price and photo</small></span></button>
-  <button class="choice" onclick="showFoodForm('restaurant')"><span class="emoji">🏪</span><span><strong>Register a Restaurant</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Create your restaurant, hotel or café business profile</small></span></button>
+ <div class="food-hero"><div><div class="food-kicker">ALEGN FOOD PARTNERS</div><h1>Sell your food on ALEGN</h1><p>Register your restaurant or sign in to manage your menu, orders and business.</p></div><div class="food-hero-art">🏪</div></div>
+ <div class="grid" id="foodRestaurantEntryChoices">
+  <button class="choice" type="button" onclick="openRestaurantAccess('register')"><span class="emoji">🏪</span><span><strong>Register Restaurant</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Create an account for your restaurant, hotel or café</small></span></button>
+  <button class="choice" type="button" onclick="openRestaurantAccess('login')"><span class="emoji">🔐</span><span><strong>Sign In</strong><small style="display:block;font-weight:500;color:#777;margin-top:4px">Access your restaurant dashboard and manage food listings</small></span></button>
  </div>
  <div id="foodIndividualForm" class="panel" style="display:none">
   <button class="back" onclick="backFoodListing()">← Back to options</button><h2 class="page-title">List individual food</h2><p class="muted">Add the food details. Your listing will be reviewed before it appears publicly.</p>
@@ -723,5 +723,19 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
  function bind(){const btn=[...document.querySelectorAll('#foodStart button')].find(b=>/post food/i.test(b.textContent||''));if(btn){btn.type='button';btn.onclick=e=>{e.preventDefault();postScreen()}}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
  document.addEventListener('click',e=>{const b=e.target.closest?.('#foodStart button');if(b&&/post food/i.test(b.textContent||'')){e.preventDefault();postScreen()}},true);
+})();
+</script>
+
+<script id="alegn-restaurant-only-entry-flow">
+(function(){
+ const $=id=>document.getElementById(id);
+ window.openRestaurantAccess=function(mode){
+  const gate=$('foodOwnerAccountGate');
+  const choices=$('foodRestaurantEntryChoices');
+  const hero=$('foodListing')?.querySelector('.food-hero');
+  if(choices)choices.style.display='none';
+  if(hero)hero.style.display='none';
+  if(gate){gate.style.display='block';const tab=gate.querySelector('[data-mode="'+(mode==='register'?'register':'login')+'"]');if(tab)tab.click();gate.scrollIntoView({behavior:'smooth',block:'start'});}
+ };
 })();
 </script>
