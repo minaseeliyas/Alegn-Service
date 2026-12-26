@@ -1,8 +1,9 @@
-import {supabase,admin,send} from "./_lib/supabase.js";
+import {supabase,admin,send,requireUser} from "./_lib/supabase.js";
+import {requireAdmin} from "./admin/_access.js";
 import {createClient} from "@supabase/supabase-js";
 export default async function handler(req,res){
- if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
- const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(!["POST","GET"].includes(req.method)){res.setHeader("Allow","GET, POST");return send(res,405,{error:"Method not allowed."});}
+ const b=req.method==="GET"?(req.query||{}):(req.body||{}),action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
  if(action==="report_listing"){
   const clean=(v,max=1000)=>String(v||"").replace(/[<>]/g,"").trim().slice(0,max);
   const listingUrl=clean(b.listing_url,1000),title=clean(b.listing_title,180),category=clean(b.listing_category,100),reason=clean(b.reason,180),details=clean(b.details,3000),name=clean(b.reporter_name,100),reporterEmail=clean(b.reporter_email,180);
@@ -126,6 +127,90 @@ export default async function handler(req,res){
   const{data,error}=await supabase.auth.signInWithPassword({email,password});
   if(error)return send(res,401,{error:"Email or password is incorrect, or the email is not verified."});
   return send(res,200,{user:data.user,session:data.session});
+ }
+
+ // Unified account, listing and messaging API (kept inside this route to respect Vercel Hobby's 12-function limit).
+ const categories=["Devices","Jobs","Foods","Hotels","Fashion","Rent","Groceries"];
+ const clean=(v,n=4000)=>String(v??"").trim().slice(0,n);
+ const fail=(status,message)=>send(res,status,{error:message});
+ const isAdminAction=String(action||"").startsWith("admin_");
+ if(["account","add_role"].includes(action)){
+  const auth=await requireUser(req);if(auth.error)return fail(auth.status,auth.error);
+  if(action==="account"){
+   const [profile,roles,member]=await Promise.all([
+    admin.from("profiles").select("*").eq("id",auth.user.id).maybeSingle(),
+    admin.from("user_roles").select("role,status,created_at").eq("user_id",auth.user.id).order("created_at"),
+    admin.from("admin_members").select("role,is_active").eq("user_id",auth.user.id).maybeSingle()
+   ]);
+   if(roles.error)return fail(503,"Apply the unified accounts and messaging SQL migration first.");
+   return send(res,200,{user:{id:auth.user.id,email:auth.user.email},profile:profile.data||{},roles:roles.data||[],admin:member.data?.is_active?member.data:null});
+  }
+  const allowed=["seller","restaurant_owner","hotel_owner","employer","job_seeker","rental_provider"],role=clean(b.role,40);
+  if(!allowed.includes(role))return fail(400,"Choose a valid additional account role.");
+  const {data:old}=await admin.from("user_roles").select("id,status").eq("user_id",auth.user.id).eq("role",role).maybeSingle();
+  if(old)return send(res,200,{role:old,message:"This role is already linked to your account."});
+  const pending=["seller","restaurant_owner","hotel_owner","rental_provider"].includes(role);
+  const {data,error}=await admin.from("user_roles").insert({user_id:auth.user.id,role,status:pending?"pending":"active"}).select().single();
+  if(error)return fail(503,"Could not add role. Apply the unified accounts and messaging SQL migration first.");
+  return send(res,201,{role:data,message:pending?"Role request submitted for Super Admin approval.":"Role added to your account."});
+ }
+ if(action==="listings" && req.method==="GET"){
+  const category=clean(b.category,30);let q=admin.from("marketplace_listings").select("id,owner_id,category,title,description,payload,status,created_at").eq("status","approved").order("created_at",{ascending:false}).limit(100);
+  if(category){if(!categories.includes(category))return fail(400,"Invalid category.");q=q.eq("category",category);}
+  const {data,error}=await q;if(error)return fail(503,"Marketplace listing tables are not initialized. Apply the unified accounts and messaging SQL migration.");
+  return send(res,200,{listings:data||[]});
+ }
+ if(action==="create_listing" && req.method==="POST"){
+  const auth=await requireUser(req);if(auth.error)return fail(auth.status,auth.error);
+  const category=clean(b.category,30),title=clean(b.title,180),description=clean(b.description,3000);
+  if(!categories.includes(category)||!title||!description)return fail(400,"Category, title and description are required.");
+  const {data,error}=await admin.from("marketplace_listings").insert({owner_id:auth.user.id,category,title,description,payload:b.payload&&typeof b.payload==="object"?b.payload:{},status:"pending"}).select().single();
+  if(error)return fail(503,"Could not save listing. Apply the unified accounts and messaging SQL migration.");
+  return send(res,201,{listing:data,message:"Listing submitted for Super Admin review."});
+ }
+ if(["conversations","thread","admin_conversations","admin_thread"].includes(action) || ["start","send","admin_reply"].includes(action)){
+  const adminAction=String(action).startsWith("admin_");
+  let auth;
+  if(adminAction){auth=await requireAdmin(req,"audit");if(auth.error)return fail(auth.status,auth.error);if(auth.member.role!=="super_admin")return fail(403,"Only the Super Administrator can review platform conversations.");}
+  else {auth=await requireUser(req);if(auth.error)return fail(auth.status,auth.error);}
+  const uid=auth.user.id;
+  const participant=(c)=>c&&(c.participant_one===uid||c.participant_two===uid);
+  if(req.method==="GET"&&action==="conversations"){
+   const {data,error}=await admin.from("conversations").select("*").or("participant_one.eq."+uid+",participant_two.eq."+uid).order("last_message_at",{ascending:false}).limit(100);
+   if(error)return fail(503,"Messaging tables are not initialized. Apply the unified accounts and messaging SQL migration.");
+   const ids=[...new Set((data||[]).flatMap(c=>[c.participant_one,c.participant_two]))],{data:profiles}=ids.length?await admin.from("profiles").select("id,full_name").in("id",ids):{data:[]},names=new Map((profiles||[]).map(p=>[p.id,p.full_name||"ALEGN user"]));
+   return send(res,200,{conversations:(data||[]).map(c=>({...c,other_user_id:c.participant_one===uid?c.participant_two:c.participant_one,other_user_name:names.get(c.participant_one===uid?c.participant_two:c.participant_one)||"ALEGN user"}))});
+  }
+  if(req.method==="GET"&&action==="admin_conversations"){
+   const {data,error}=await admin.from("conversations").select("*").order("last_message_at",{ascending:false}).limit(500);if(error)return fail(503,"Messaging tables are not initialized.");
+   const ids=[...new Set((data||[]).flatMap(c=>[c.participant_one,c.participant_two]))],{data:profiles}=ids.length?await admin.from("profiles").select("id,full_name").in("id",ids):{data:[]},names=new Map((profiles||[]).map(p=>[p.id,p.full_name||"ALEGN user"]));
+   return send(res,200,{conversations:(data||[]).map(c=>({...c,participant_one_name:names.get(c.participant_one)||"ALEGN user",participant_two_name:names.get(c.participant_two)||"ALEGN user"}))});
+  }
+  if(req.method==="GET"&&(action==="thread"||action==="admin_thread")){
+   const id=clean(b.conversation_id,60),{data:c}=await admin.from("conversations").select("*").eq("id",id).maybeSingle();if(!c)return fail(404,"Conversation not found.");
+   if(!adminAction&&!participant(c))return fail(403,"You are not a participant in this conversation.");
+   const {data:messages,error}=await admin.from("messages").select("*").eq("conversation_id",id).order("created_at").limit(500);if(error)return fail(500,"Could not load messages.");
+   if(!adminAction)await admin.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",id).neq("sender_id",uid).is("read_at",null);
+   return send(res,200,{conversation:c,messages:messages||[]});
+  }
+  if(req.method==="POST"&&action==="start"){
+   const recipient=clean(b.recipient_id,60),category=clean(b.category,30),title=clean(b.listing_title,180),listingId=clean(b.listing_id,60)||null;
+   if(!recipient||recipient===uid||!categories.includes(category))return fail(400,"Choose a valid listing owner and category.");
+   const {data:target}=await admin.auth.admin.getUserById(recipient);if(!target?.user)return fail(404,"Listing owner account not found.");
+   if(listingId){const {data:l}=await admin.from("marketplace_listings").select("id,owner_id,status").eq("id",listingId).maybeSingle();if(!l||l.owner_id!==recipient||l.status!=="approved")return fail(404,"This listing is not available for messaging.");}
+   const one=uid<recipient?uid:recipient,two=uid<recipient?recipient:uid;
+   let q=admin.from("conversations").select("*").eq("participant_one",one).eq("participant_two",two).eq("category",category).eq("listing_title",title);q=listingId?q.eq("listing_id",listingId):q.is("listing_id",null);
+   const {data:old,error:lookup}=await q.maybeSingle();if(lookup)return fail(500,"Could not open conversation.");if(old)return send(res,200,{conversation:old});
+   const {data:c,error}=await admin.from("conversations").insert({participant_one:one,participant_two:two,listing_id:listingId,category,listing_title:title}).select().single();if(error)return fail(500,"Could not start conversation.");
+   return send(res,201,{conversation:c});
+  }
+  if(req.method==="POST"&&(action==="send"||action==="admin_reply")){
+   const id=clean(b.conversation_id,60),body=clean(b.body,4000);if(!id||!body)return fail(400,"Write a message before sending.");
+   const {data:c}=await admin.from("conversations").select("*").eq("id",id).maybeSingle();if(!c)return fail(404,"Conversation not found.");
+   if(!adminAction&&!participant(c))return fail(403,"You cannot send messages in this conversation.");
+   const {data:m,error}=await admin.from("messages").insert({conversation_id:id,sender_id:uid,body}).select().single();if(error)return fail(500,"Message could not be sent.");
+   await admin.from("conversations").update({last_message:body.slice(0,180),last_message_at:m.created_at}).eq("id",id);return send(res,201,{message:m});
+  }
  }
  return send(res,400,{error:"Unsupported authentication action."});
 }
