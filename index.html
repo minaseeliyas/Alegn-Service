@@ -145,8 +145,8 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
 
 <div id="foodStart" class="food-actions-top">
  <div class="grid">
-  <button class="choice" type="button" id="alegnSeeFoodButton"><span class="emoji">🍽️</span><span><strong>See Food</strong></span></button>
-  <button class="choice" type="button" id="alegnPostFoodButton"><span class="emoji">＋</span><span><strong>Post Food</strong></span></button>
+  <button class="choice" type="button" id="alegnSeeFoodButton" onclick="showPage('food');document.getElementById('foodStart').style.display='none';document.getElementById('foodExplore').style.display='block';document.getElementById('foodListing').style.display='none';if(typeof renderFoodMenu==='function')renderFoodMenu();window.scrollTo(0,0)"><span class="emoji">🍽️</span><span><strong>See Food</strong></span></button>
+  <button class="choice" type="button" id="alegnPostFoodButton" onclick="showPage('food');document.getElementById('foodStart').style.display='none';document.getElementById('foodPremiumWindow').style.display='none';document.getElementById('foodExplore').style.display='none';document.getElementById('foodListing').style.display='block';document.getElementById('foodRestaurantEntryChoices').style.display='grid';document.querySelector('#foodListing .food-hero').style.display='flex';['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});window.scrollTo(0,0)"><span class="emoji">＋</span><span><strong>Post Food</strong></span></button>
  </div>
 </div>
 
