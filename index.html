@@ -1127,3 +1127,39 @@ window.applyFoodFilters=function(){
 
 
 
+
+
+<style id="alegn-explore-category-icons-v1">
+/* Premium, illustrative category icon treatment */
+#home .cat{min-height:122px;gap:9px;border:1px solid #eee9dc;border-radius:19px;background:linear-gradient(160deg,#fff 0%,#fffdf6 100%);box-shadow:0 5px 15px #1717140a;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#home .cat:hover,#home .cat.selected{transform:translateY(-4px);border:1px solid #e4bd35;background:#fffdf4;box-shadow:0 10px 22px #17171414}
+#home .cat .emoji{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fff8dc,#ffedaa);box-shadow:inset 0 1px 0 #fff,0 5px 12px #1717140d}
+#home .cat .emoji svg{width:31px;height:31px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home .cat[data-name="Devices"] .emoji{background:linear-gradient(145deg,#e4efff,#c8dcff);color:#285fa8}
+#home .cat[data-name="Jobs"] .emoji{background:linear-gradient(145deg,#e8e5ff,#d2cbff);color:#5b4ca8}
+#home .cat[data-name="Foods"] .emoji{background:linear-gradient(145deg,#ffead8,#ffd0a7);color:#bd5a21}
+#home .cat[data-name="Hotels"] .emoji{background:linear-gradient(145deg,#e0f4ed,#b9e6d5);color:#26785d}
+#home .cat[data-name="Fashion"] .emoji{background:linear-gradient(145deg,#ffe5ef,#ffc8dc);color:#b54b78}
+#home .cat[data-name="Rent"] .emoji{background:linear-gradient(145deg,#fff0cf,#ffdda0);color:#946016}
+#home .cat[data-name="Groceries"] .emoji{background:linear-gradient(145deg,#e8f4d9,#cce7a9);color:#527b2b}
+#home .cat{font-size:12px;letter-spacing:.1px}
+@media(max-width:600px){#home .cat{width:108px;min-height:116px;border-radius:17px}#home .cat .emoji{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){#home .cat{transition:none}}
+</style>
+<script id="alegn-explore-category-icons-v1-script">
+(function(){
+ const icons={
+  Devices:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8.5" y="2.8" width="15" height="26.4" rx="3.1"/><path d="M13 6.5h6M14.5 24.8h3"/></svg>',
+  Jobs:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="19" rx="3"/><path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5V9M3 16h26M13 16v3h6v-3"/></svg>',
+  Foods:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v9a4 4 0 0 0 8 0V3M9 3v26M24 3c-3 3-4 7-4 12h8V3M24 15v14"/></svg>',
+  Hotels:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V5a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v24M3 29h26M11 8h3m4 0h3M11 14h3m4 0h3M11 20h3m4 0h3M14 29v-5h4v5"/></svg>',
+  Fashion:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 4 6 3 6-3 7 5-4 7-4-2v15H11V14l-4 2-4-7 7-5Z"/><path d="M12 5.5a4 4 0 0 0 8 0"/></svg>',
+  Rent:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="20" r="7"/><path d="m16 15 11-11 3 3-3 3-2-2-3 3 2 2-3 3M8.5 20h5"/></svg>',
+  Groceries:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h24l-2 17H6L4 11ZM3 11l3-7h20l3 7M12 15v8m8-8v8"/></svg>'
+ };
+ document.querySelectorAll('#home .cat .emoji').forEach(el=>{
+  const name=el.closest('.cat')?.dataset.name;
+  if(icons[name]){el.innerHTML=icons[name];el.setAttribute('aria-hidden','true');}
+ });
+})();
+</script>
