@@ -100,3 +100,10 @@ alter table public.business_staff enable row level security;
 alter table public.hotel_reservations enable row level security;
 alter table public.business_audit_logs enable row level security;
 revoke all on public.business_accounts,public.business_customers,public.business_inventory,public.business_expenses,public.business_staff,public.hotel_reservations,public.business_audit_logs from anon,authenticated;
+
+-- Create hotel workspaces for already-approved hotel listings.
+insert into public.business_accounts(owner_id,business_type,business_name)
+select owner_id,'hotel',title
+from public.moderation_items
+where category='hotel' and status='approved' and owner_id is not null
+on conflict(owner_id,business_type) do update set business_name=excluded.business_name;
