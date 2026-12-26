@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
  <p class="market-form-intro">Add accurate details and photos. New listings remain pending until ALEGN admin review.</p>
  <form id="marketListingForm" onsubmit="submitMarketListing(event)">
   <div id="marketFormFields" class="market-form-grid"></div>
-  <div class="market-form-notice">Your listing will be saved as a pending preview on this device. Live seller accounts, image storage, and admin publishing require the marketplace backend connection.</div>
+  <div class="market-form-notice">Complete every required field and upload at least one clear photo. Your submission is marked pending review and is not published until ALEGN admin approval.</div>
   <button class="primary full" type="submit">Submit for admin review</button><p id="marketFormResult" class="market-form-result" aria-live="polite"></p>
  </form>
  </div>
@@ -1383,25 +1383,50 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  window.openMarketListing=function(){
   const cfg=configs[current],type=current;let fields='';
   fields+=field('Listing title','title','text',[],true,true,'Enter a clear listing title');
-  fields+=field('Category','subcategory','select',cfg.cats,true);
-  fields+=field('Price (ETB)','price','number',[],true,false,'Enter price');
-  fields+=field('Price unit / period','period','select',cfg.unit,false);
+  fields+=field(type==='Hotels'?'Property type':type==='Rent'?'Item type':'Product category','subcategory','select',cfg.cats,true);
+  fields+=field('Price (ETB)','price','number',[],true,false,'Enter your price');
+  fields+=field('Price unit / period','period','select',cfg.unit,true);
   fields+=field('City','city','text',[],true,false,'e.g. Addis Ababa');
-  fields+=field('Area / Subcity','area','text',[],false,false,'e.g. Bole');
-  fields+=field('Phone number','phone','tel',[],true,false,'+251...');
-  if(type==='Hotels')fields+=field('Room capacity / amenities','extra','text',[],false,false,'e.g. 2 guests · Wi-Fi · breakfast');
-  else if(type==='Rent')fields+=field('Availability','extra','text',[],false,false,'e.g. Available from 1 January');
-  else fields+=field('Brand / seller details','extra','text',[],false,false,'Optional details');
-  fields+=field('Description','description','textarea',[],true,true,'Describe condition, features, quantity, availability and delivery/pick-up details');
-  fields+=field('Photos','photos','file',[],false,true,'');
-  $('marketFormTitle').textContent=cfg.post;$('marketFormFields').innerHTML=fields;
-  $('marketFormFields').querySelector('[name="photos"]').setAttribute('accept','image/*');$('marketFormFields').querySelector('[name="photos"]').setAttribute('multiple','');
-  $('marketFormResult').textContent='';$('marketListingModal').classList.add('open');document.body.style.overflow='hidden';
+  fields+=field('Area / Subcity','area','text',[],true,false,'e.g. Bole');
+  fields+=field('Contact phone number','phone','tel',[],true,false,'+251...');
+  if(type==='Devices'){
+   fields+=field('Brand and model','brand_model','text',[],true,false,'e.g. Samsung Galaxy A-series');
+   fields+=field('Device condition','condition','select',['Brand new','Like new','Used - good','Used - fair','Refurbished'],true);
+   fields+=field('Warranty / accessories','extra','text',[],false,false,'Warranty, charger, box, etc.');
+  }else if(type==='Hotels'){
+   fields+=field('Room / unit capacity','capacity','text',[],true,false,'e.g. 2 guests, 1 bedroom');
+   fields+=field('Amenities','amenities','text',[],true,false,'e.g. Wi-Fi, breakfast, parking');
+   fields+=field('Check-in time','checkin_time','text',[],true,false,'e.g. 2:00 PM');
+   fields+=field('Check-out time','checkout_time','text',[],true,false,'e.g. 11:00 AM');
+  }else if(type==='Fashion'){
+   fields+=field('Brand / designer','brand_model','text',[],false,false,'Brand or designer');
+   fields+=field('Available sizes','sizes','text',[],true,false,'e.g. S, M, L, XL');
+   fields+=field('Condition','condition','select',['New','Like new','Used'],true);
+   fields+=field('Available colours','extra','text',[],false,false,'List available colours');
+  }else if(type==='Rent'){
+   fields+=field('Rental period','rental_period','select',['Per hour','Per day','Per week','Per month'],true);
+   fields+=field('Availability date','availability','date',[],true);
+   fields+=field('Deposit (ETB)','deposit','number',[],false,false,'If applicable');
+   fields+=field('Rental terms','extra','text',[],true,false,'e.g. ID required, fuel policy, minimum rental');
+  }else if(type==='Groceries'){
+   fields+=field('Available quantity','quantity','number',[],true,false,'Enter stock quantity');
+   fields+=field('Quantity unit','quantity_unit','select',['kg','gram','litre','piece','pack','box','bottle','crate'],true);
+   fields+=field('Freshness / expiry details','expiry','text',[],false,false,'Harvested date or expiry details');
+   fields+=field('Delivery / pickup','extra','select',['Pickup','Delivery available','Both'],true);
+  }
+  fields+=field('Full description','description','textarea',[],true,true,'Provide accurate details, condition, features, availability, delivery or pickup information');
+  fields+=field('Listing photos','photos','file',[],true,true,'Upload at least one clear photo');
+  $('marketFormTitle').textContent=cfg.post;
+  $('marketFormFields').innerHTML=fields;
+  const photoInput=$('marketFormFields').querySelector('[name="photos"]');
+  photoInput.setAttribute('accept','image/*');photoInput.setAttribute('multiple','');
+  $('marketFormResult').textContent='';
+  $('marketListingModal').classList.add('open');document.body.style.overflow='hidden';
  };
  window.closeMarketListing=function(){$('marketListingModal').classList.remove('open');document.body.style.overflow=''};
  window.submitMarketListing=function(e){
   e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0];
-  const listing={id:'user-'+Date.now(),cat:current,title:d.get('title'),subcategory:d.get('subcategory'),price:d.get('price')+(d.get('period')?' / '+d.get('period'):''),location:[d.get('area'),d.get('city')].filter(Boolean).join(', '),phone:d.get('phone'),description:d.get('description'),icon:configs[current].art,status:'Pending review',sample:false,created:new Date().toISOString()};
+  const listing={id:'user-'+Date.now(),cat:current,title:d.get('title'),subcategory:d.get('subcategory'),price:d.get('price')+(d.get('period')?' / '+d.get('period'):''),location:[d.get('area'),d.get('city')].filter(Boolean).join(', '),phone:d.get('phone'),description:d.get('description'),details:Object.fromEntries([...d.entries()].filter(([k])=>!['photos'].includes(k))),icon:configs[current].art,status:'Pending review',sample:false,created:new Date().toISOString()};
   if(file){if(file.size>3*1024*1024){$('marketFormResult').textContent='Please use an image smaller than 3 MB.';return}const reader=new FileReader();reader.onload=()=>{listing.image=reader.result;saveListing(listing)};reader.readAsDataURL(file)}else saveListing(listing);
  };
  function saveListing(item){userListings.unshift(item);try{localStorage.setItem('alegn_category_preview_listings',JSON.stringify(userListings))}catch(e){userListings.shift();$('marketFormResult').textContent='This image or listing is too large for browser preview storage. Try a smaller image.';return}
