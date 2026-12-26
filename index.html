@@ -98,12 +98,34 @@
 @media(max-width:480px){#food .food-filter-fields{grid-template-columns:1fr 1fr}#food .food-filter-fields label:first-child{grid-column:1/-1}}
 </style>
 <script id="alegn-food-filter-toggle">
-window.toggleFoodFilterPanel=function(force){const p=document.getElementById('foodFilterPanel'),b=document.getElementById('foodFilterToggle');if(!p||!b)return;const open=typeof force==='boolean'?force:!p.classList.contains('open');p.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));};
-window.updateFoodFilterCount=function(){const n=(document.getElementById('foodTypeSelect')?.value!=='All'?1:0)+(document.getElementById('foodMinPrice')?.value?1:0)+(document.getElementById('foodMaxPrice')?.value?1:0);const el=document.getElementById('foodFilterCount');if(el){el.hidden=!n;el.textContent=String(n)}};
-document.addEventListener('input',e=>{if(e.target.matches('#foodMinPrice,#foodMaxPrice'))window.updateFoodFilterCount()});
-document.addEventListener('change',e=>{if(e.target.matches('#foodTypeSelect'))window.updateFoodFilterCount()});
-document.addEventListener('DOMContentLoaded',window.updateFoodFilterCount);
-</script></head>
+window.updateFoodFilterCount=function(){const n=(document.getElementById("foodTypeSelect")?.value!=="All"?1:0)+(document.getElementById("foodMinPrice")?.value?1:0)+(document.getElementById("foodMaxPrice")?.value?1:0);const el=document.getElementById("foodFilterCount");if(el){el.hidden=!n;el.textContent=String(n)}};
+document.addEventListener("input",e=>{if(e.target.matches("#foodMinPrice,#foodMaxPrice"))window.updateFoodFilterCount()});
+document.addEventListener("change",e=>{if(e.target.matches("#foodTypeSelect"))window.updateFoodFilterCount()});
+document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
+</script><style id="alegn-food-filter-dropdown-fix">
+#food .food-searchbar{position:relative;z-index:30;overflow:visible!important;gap:10px;padding:6px 7px 6px 17px!important;height:62px!important;border:1px solid #f0e5c7;border-radius:20px!important;background:linear-gradient(135deg,#fff 0%,#fffdf7 100%);box-shadow:0 10px 28px #76540018!important}
+#food .food-searchbar .food-search-icon{color:#987a37!important;font-size:25px!important}
+#food .food-searchbar input{flex:1 1 auto!important;width:1px!important;min-width:0!important;font-size:14px!important}
+#food .food-filter-dropdown{position:relative;flex:0 0 auto;line-height:normal}
+#food .food-filter-dropdown>summary{list-style:none;cursor:pointer;user-select:none}
+#food .food-filter-dropdown>summary::-webkit-details-marker{display:none}
+#food .food-filter-toggle{height:46px!important;min-width:88px;border:0!important;border-radius:15px!important;background:#171714!important;color:#ffc400!important;padding:0 13px!important;display:flex!important;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:900;box-shadow:0 5px 14px #17171424!important}
+#food .food-filter-toggle:active{transform:scale(.97)}
+#food .food-filter-toggle i{font-style:normal;background:#ffc400;color:#171714;border-radius:20px;min-width:18px;height:18px;display:grid;place-items:center;font-size:10px}
+#food .food-filter-panel{display:none!important;position:absolute;right:0;top:calc(100% + 12px);z-index:100;width:min(330px,calc(100vw - 48px));margin:0!important;padding:18px!important;border:1px solid #f1e3bb;border-radius:22px!important;background:#fff!important;box-shadow:0 18px 48px #30200030!important}
+#food .food-filter-dropdown[open] .food-filter-panel{display:block!important;animation:foodPanelPop .18s ease-out}
+#food .food-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;color:#171714;font-size:15px}
+#food .food-filter-heading b{font-size:15px}
+#food .food-filter-heading button{border:0;border-radius:999px;background:#fff4cf;color:#6c4b00;padding:8px 12px;font-size:11px;font-weight:900}
+#food .food-filter-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#food .food-filter-fields label{display:flex;flex-direction:column;gap:7px;color:#51452c;font-size:11px;font-weight:800}
+#food .food-filter-fields label:first-child{grid-column:1/-1}
+#food .food-filter-fields input,#food .food-filter-fields select{width:100%;min-height:46px;border:1px solid #e9dfc7;border-radius:13px;background:#fffdfa;padding:0 12px;color:#171714;font-size:13px;outline:none}
+#food .food-filter-fields input:focus,#food .food-filter-fields select:focus{border-color:#d6a900;box-shadow:0 0 0 3px #ffc40025}
+#food .food-filter-hint{margin:13px 0 0;color:#8b806a;font-size:10px;line-height:1.45}
+@keyframes foodPanelPop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:420px){#food .food-filter-toggle{min-width:78px;padding:0 10px!important}#food .food-searchbar{gap:7px}}
+</style></head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
 <main class="wrap">
@@ -148,7 +170,7 @@ document.addEventListener('DOMContentLoaded',window.updateFoodFilterCount);
 
 <div id="foodExplore">
 <div class="food-appbar"><div><span class="food-greeting">Hi, Guest</span><span class="food-location">⌖ Addis Ababa, Ethiopia</span></div><div class="food-app-icons"><button onclick="document.getElementById('foodCart').scrollIntoView({behavior:'smooth'})" aria-label="Cart">🛒</button><button aria-label="Saved foods">♥</button><button aria-label="Notifications">♧</button></div></div>
-<div class="food-searchbar"><span class="food-search-icon">⌕</span><input id="foodSearch" type="search" placeholder="Search food, restaurant or type..." aria-label="Search food, restaurant or food type"><button type="button" class="food-filter-toggle" id="foodFilterToggle" aria-expanded="false" aria-controls="foodFilterPanel" onclick="toggleFoodFilterPanel()">☷ <span>Filter</span><i id="foodFilterCount" hidden>0</i></button></div><div class="food-filter-panel" id="foodFilterPanel"><div class="food-filter-heading"><b>Filter food</b><button type="button" onclick="resetFoodFilters()">Reset</button></div><div class="food-filter-fields"><label>Food type<select id="foodTypeSelect" onchange="setFoodType(this.value)"><option value="All">All food types</option><option>Burger</option><option>Pizza</option><option>Sandwich</option><option>Chicken</option><option>Ethiopian</option><option>Chinese</option><option>Drinks</option></select></label><label>Minimum price (ETB)<input id="foodMinPrice" type="number" min="0" placeholder="0" oninput="renderFoodMenu()"></label><label>Maximum price (ETB)<input id="foodMaxPrice" type="number" min="0" placeholder="No limit" oninput="renderFoodMenu()"></label></div></div>
+<div class="food-searchbar"><span class="food-search-icon">⌕</span><input id="foodSearch" type="search" placeholder="Search food, restaurant or type..." aria-label="Search food, restaurant or food type"><details class="food-filter-dropdown" id="foodFilterDetails"><summary class="food-filter-toggle" id="foodFilterToggle">☷ <span>Filter</span><i id="foodFilterCount" hidden>0</i></summary><div class="food-filter-panel" id="foodFilterPanel"><div class="food-filter-heading"><b>Refine your search</b><button type="button" onclick="resetFoodFilters()">Reset all</button></div><div class="food-filter-fields"><label>Food type<select id="foodTypeSelect" onchange="setFoodType(this.value)"><option value="All">All food types</option><option>Burger</option><option>Pizza</option><option>Sandwich</option><option>Chicken</option><option>Ethiopian</option><option>Chinese</option><option>Drinks</option></select></label><label>Minimum price (ETB)<input id="foodMinPrice" type="number" min="0" placeholder="0" oninput="renderFoodMenu()"></label><label>Maximum price (ETB)<input id="foodMaxPrice" type="number" min="0" placeholder="No limit" oninput="renderFoodMenu()"></label></div><p class="food-filter-hint">Choose a food type and price range to narrow your results.</p></div></details></div>
 <div class="food-categories" aria-label="Food categories">
 <button type="button" onclick="setFoodType('Burger')"><span>🍔</span>Burger</button><button type="button" onclick="setFoodType('Pizza')"><span>🍕</span>Pizza</button><button type="button" onclick="setFoodType('Sandwich')"><span>🥪</span>Sandwich</button><button type="button" onclick="setFoodType('Chicken')"><span>🍗</span>Chicken</button><button type="button" onclick="setFoodType('Ethiopian')"><span>🥘</span>Ethiopian</button><button type="button" onclick="setFoodType('Chinese')"><span>🍜</span>Chinese</button><button type="button" onclick="setFoodType('Drinks')"><span>🥤</span>Drinks</button><button type="button" onclick="setFoodType('All')"><span>🍽️</span>All</button>
 </div>
