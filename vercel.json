@@ -1,6 +1,16 @@
 {
   "rewrites": [
-    {"source": "/api/food/restaurants", "destination": "/api/food?resource=restaurants"},
-    {"source": "/api/food/orders", "destination": "/api/food?resource=orders"}
+    {
+      "source": "/api/food/restaurants",
+      "destination": "/api/food?resource=restaurants"
+    },
+    {
+      "source": "/api/food/orders",
+      "destination": "/api/food?resource=orders"
+    },
+    {
+      "source": "/api/food/tables",
+      "destination": "/api/food?resource=tables"
+    }
   ]
 }
