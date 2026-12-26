@@ -61,3 +61,19 @@ alter table public.conversations enable row level security;
 alter table public.messages enable row level security;
 revoke all on public.user_roles,public.marketplace_listings,public.conversations,public.messages from anon,authenticated;
 -- Access is performed only through API routes that verify the Supabase bearer token.
+
+-- Give every newly created account the shared customer role automatically.
+create or replace function public.alegn_assign_default_role()
+returns trigger language plpgsql security definer set search_path=public
+as $$
+begin
+  insert into public.user_roles(user_id,role,status)
+  values(new.id,'customer','active')
+  on conflict(user_id,role) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists alegn_auth_user_default_role on auth.users;
+create trigger alegn_auth_user_default_role
+after insert on auth.users
+for each row execute function public.alegn_assign_default_role();
