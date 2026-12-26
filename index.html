@@ -670,3 +670,30 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
 </style>
+
+<script id="alegn-post-food-reliable-fix">
+(function(){
+ function openPostFood(){
+  const page=document.getElementById('food');
+  const listing=document.getElementById('foodListing');
+  const explore=document.getElementById('foodExplore');
+  const start=document.getElementById('foodStart');
+  if(!page||!listing||!explore||!start){console.error('ALEGN Food posting view is missing');return;}
+  if(typeof window.showPage==='function') window.showPage('food');
+  start.style.display='block';
+  explore.style.display='none';
+  listing.style.display='block';
+  const hero=listing.querySelector('.food-hero'); if(hero) hero.style.display='';
+  const choices=listing.querySelector('.grid'); if(choices) choices.style.display='grid';
+  ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ window.openFoodListing=openPostFood;
+ function bind(){
+  const btn=[...document.querySelectorAll('#foodStart button')].find(b=>/post food/i.test(b.textContent||''));
+  if(btn){btn.type='button';btn.onclick=function(e){e.preventDefault();openPostFood();};}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('#foodStart button');if(b&&/post food/i.test(b.textContent||'')){e.preventDefault();openPostFood();}},true);
+})();
+</script>
