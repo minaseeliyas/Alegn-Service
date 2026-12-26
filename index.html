@@ -145,8 +145,8 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
 
 <div id="foodStart" class="food-actions-top">
  <div class="grid">
-  <button class="choice" onclick="openFoodExplore()"><span class="emoji">🍽️</span><span><strong>See Food</strong></span></button>
-  <button class="choice" onclick="openFoodListing()"><span class="emoji">＋</span><span><strong>Post Food</strong></span></button>
+  <button class="choice" type="button" id="alegnSeeFoodButton"><span class="emoji">🍽️</span><span><strong>See Food</strong></span></button>
+  <button class="choice" type="button" id="alegnPostFoodButton"><span class="emoji">＋</span><span><strong>Post Food</strong></span></button>
  </div>
 </div>
 
@@ -1112,44 +1112,36 @@ window.applyFoodFilters=function(){
 
 <script id="alegn-food-entry-final-handler">
 (function(){
-  const $=id=>document.getElementById(id);
-  function showFoodExplore(){
-    if(typeof window.showPage==='function') window.showPage('food');
-    const start=$('foodStart'), banner=$('foodPremiumWindow'), explore=$('foodExplore'), listing=$('foodListing');
-    if(!start||!explore||!listing) return;
-    start.style.display='none';
-    if(banner) banner.style.display='none';
-    listing.style.display='none';
-    explore.style.display='block';
-    if(typeof window.renderFoodMenu==='function') window.renderFoodMenu();
-    explore.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  function showFoodPost(){
-    if(typeof window.showPage==='function') window.showPage('food');
-    const start=$('foodStart'), banner=$('foodPremiumWindow'), explore=$('foodExplore'), listing=$('foodListing');
-    if(!start||!listing) return;
-    if(start) start.style.display='none';
-    if(banner) banner.style.display='none';
-    if(explore) explore.style.display='none';
-    listing.style.display='block';
-    const hero=listing.querySelector('.food-hero');
-    const choices=$('foodRestaurantEntryChoices');
-    if(hero) hero.style.display='';
-    if(choices) choices.style.display='grid';
-    ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=$(id);if(el)el.style.display='none';});
-    listing.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  document.addEventListener('click',function(e){
-    const b=e.target.closest&&e.target.closest('#foodStart button');
-    if(!b)return;
-    e.preventDefault();
-    e.stopPropagation();
-    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
-    const label=(b.innerText||b.textContent||'').toLowerCase();
-    if(label.includes('see food')) showFoodExplore();
-    else if(label.includes('post food')) showFoodPost();
-  },true);
-  window.openFoodExplore=showFoodExplore;
-  window.openFoodListing=showFoodPost;
+ function byId(id){return document.getElementById(id)}
+ function goFoodExplore(){
+  const food=byId('food'),start=byId('foodStart'),banner=byId('foodPremiumWindow'),explore=byId('foodExplore'),listing=byId('foodListing');
+  if(!food||!start||!explore||!listing){alert('Food page could not load. Please refresh.');return}
+  if(typeof window.showPage==='function')window.showPage('food');
+  start.style.display='none';if(banner)banner.style.display='none';
+  listing.style.display='none';explore.style.display='block';
+  if(typeof window.renderFoodMenu==='function')window.renderFoodMenu();
+  window.scrollTo(0,0);
+ }
+ function goFoodPost(){
+  const food=byId('food'),start=byId('foodStart'),banner=byId('foodPremiumWindow'),explore=byId('foodExplore'),listing=byId('foodListing');
+  if(!food||!start||!listing){alert('Food posting page could not load. Please refresh.');return}
+  if(typeof window.showPage==='function')window.showPage('food');
+  start.style.display='none';if(banner)banner.style.display='none';
+  explore.style.display='none';listing.style.display='block';
+  const hero=listing.querySelector('.food-hero'),choices=byId('foodRestaurantEntryChoices');
+  if(hero)hero.style.display='block';if(choices)choices.style.display='grid';
+  ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=byId(id);if(el)el.style.display='none'});
+  window.scrollTo(0,0);
+ }
+ window.alegnOpenFoodExplore=goFoodExplore;
+ window.alegnOpenFoodPost=goFoodPost;
+ window.openFoodExplore=goFoodExplore;
+ window.openFoodListing=goFoodPost;
+ function bind(){
+  const see=byId('alegnSeeFoodButton'),post=byId('alegnPostFoodButton');
+  if(see)see.onclick=function(e){e.preventDefault();goFoodExplore()};
+  if(post)post.onclick=function(e){e.preventDefault();goFoodPost()};
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
 })();
 </script>
