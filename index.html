@@ -1191,3 +1191,30 @@ Groceries:svg('gr',['#b8df79','#4e8b37'],'<path d="M13 22h39l-4 32H17z" fill="#3
 document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closest('.cat')?.dataset.name;if(icons[name]){el.innerHTML=icons[name];el.setAttribute('aria-hidden','true')}});
 })();
 </script>
+
+
+<style id="alegn-real-category-photos-v3">
+#home .cat .emoji{width:76px!important;height:76px!important;border-radius:20px!important;background:#f4f0e7!important;overflow:hidden!important;box-shadow:0 7px 16px #17171420!important}
+#home .cat .emoji img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:saturate(1.08) contrast(1.03)}
+#home .cat{min-height:140px!important}
+@media(max-width:600px){#home .cat .emoji{width:68px!important;height:68px!important}#home .cat{min-height:130px!important}}
+</style>
+<script id="alegn-real-category-photos-v3-script">
+(function(){
+ const photos={
+  Devices:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=240&q=85',
+  Jobs:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=240&q=85',
+  Foods:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=240&q=85',
+  Hotels:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=240&q=85',
+  Fashion:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=240&q=85',
+  Rent:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=240&q=85',
+  Groceries:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=240&q=85'
+ };
+ document.querySelectorAll('#home .cat').forEach(card=>{
+  const name=card.dataset.name,host=card.querySelector('.emoji');
+  if(!host||!photos[name])return;
+  const img=document.createElement('img');img.src=photos[name];img.alt=name+' category';img.loading='lazy';img.decoding='async';
+  host.replaceChildren(img);host.setAttribute('aria-hidden','true');
+ });
+})();
+</script>
