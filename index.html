@@ -1537,3 +1537,16 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 }
 </style>
 
+
+
+<style id="alegn-explore-categories-no-card">
+/* Remove the large section card around Explore categories; keep the category rail intact. */
+#home .section:has(#railViewport){
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+#home .section:has(#railViewport) .heading{padding:0 2px}
+</style>
