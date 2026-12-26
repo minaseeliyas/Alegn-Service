@@ -902,6 +902,72 @@ window.applyFoodFilters=function(){
 })();
 </script>
 
+<style id="alegn-food-seller-modern-layout">
+/* Modern seller entry and restaurant account experience */
+#food #foodListing{max-width:1040px;margin:0 auto;padding:8px 14px 36px}
+#food #foodListing>.back{margin:4px 0 14px}
+#food #foodListing .food-hero{
+ position:relative;isolation:isolate;min-height:190px;padding:clamp(22px,5vw,42px);
+ border:1px solid #34332d;border-radius:24px;
+ background:radial-gradient(circle at 88% 18%,#5b4b12 0,transparent 34%),linear-gradient(130deg,#171714 0%,#29271f 62%,#3a3014 100%);
+ box-shadow:0 16px 36px #5d430b30;overflow:hidden
+}
+#food #foodListing .food-hero:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-54px;bottom:-112px;border:1px solid #ffc40055;border-radius:50%;box-shadow:0 0 0 22px #ffc4000c,0 0 0 46px #ffc4000a}
+#food #foodListing .food-hero h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.2px;max-width:570px;margin:10px 0}
+#food #foodListing .food-hero p{font-size:14px;max-width:520px;color:#e3dfd2}
+#food #foodListing .food-hero-art{font-size:clamp(56px,9vw,88px);filter:drop-shadow(0 10px 12px #0005);margin-right:12px}
+#food #foodRestaurantEntryChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+#food #foodRestaurantEntryChoices .choice{
+ position:relative;display:flex;align-items:center;gap:16px;min-height:128px;
+ padding:22px;text-align:left;background:#fff;color:#171714;border:1px solid #e8dfc5;
+ border-radius:20px;box-shadow:0 8px 22px #60480012;transition:transform .18s,box-shadow .18s,border-color .18s
+}
+#food #foodRestaurantEntryChoices .choice:hover{transform:translateY(-3px);border-color:#171714;box-shadow:0 14px 28px #60480020}
+#food #foodRestaurantEntryChoices .choice .emoji{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:#fff2bd;font-size:27px}
+#food #foodRestaurantEntryChoices .choice strong{display:block;font-size:17px;font-weight:850;letter-spacing:-.3px}
+#food #foodRestaurantEntryChoices .choice small{display:block!important;color:#68645a!important;font-size:12px;line-height:1.5;margin-top:7px}
+#food #foodRestaurantEntryChoices .choice:after{content:"→";position:absolute;right:17px;top:17px;color:#9a7800;font-size:20px;font-weight:800}
+#food .food-owner-gate{
+ position:relative;max-width:720px;margin:22px auto 30px;padding:clamp(20px,4vw,34px);
+ background:linear-gradient(145deg,#fff 0%,#fffdf6 100%);border:1px solid #eadcae;
+ border-radius:24px;box-shadow:0 18px 44px #60480020;overflow:hidden
+}
+#food .food-owner-gate:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#171714,#ffc400,#e6a900)}
+#food .food-owner-gate .food-kicker{display:inline-flex;padding:7px 11px;background:#fff3c4;border-radius:30px;color:#725500;font-size:10px;letter-spacing:1.1px}
+#food .food-owner-gate h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.8px;margin:14px 0 8px}
+#food .food-owner-gate p{font-size:13px;color:#68645a;line-height:1.65}
+#food .food-owner-gate .gate-tabs{padding:5px;background:#f3f0e7;border-radius:14px;gap:5px;margin:20px 0}
+#food .food-owner-gate .gate-tabs button{border:0;border-radius:10px;background:transparent;padding:13px 16px;font-size:13px;color:#625e53;transition:background .18s,color .18s,box-shadow .18s}
+#food .food-owner-gate .gate-tabs button.active{background:#171714;color:#ffc400;box-shadow:0 4px 10px #0002}
+#food .food-owner-gate label{font-size:12px;color:#29271f;margin:14px 0 6px}
+#food .food-owner-gate input:not([type=file]),#food .food-owner-gate select,#food .food-owner-gate textarea{
+ width:100%;min-height:48px;border:1px solid #ded9ca;border-radius:12px;padding:12px 14px;
+ background:#fff;font:inherit;font-size:14px;color:#171714;outline:none;transition:border-color .18s,box-shadow .18s
+}
+#food .food-owner-gate textarea{min-height:96px;resize:vertical}
+#food .food-owner-gate input:focus,#food .food-owner-gate select:focus,#food .food-owner-gate textarea:focus{border-color:#b58b00;box-shadow:0 0 0 3px #ffc40030}
+#food .food-owner-gate input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #cfc5a9;border-radius:12px;background:#fffdf5;font-size:12px}
+#food .food-owner-gate .actions{display:flex;gap:10px;align-items:center;margin-top:18px}
+#food .food-owner-gate .primary,#food .food-owner-gate button.primary{
+ min-height:48px;border:0;border-radius:12px;background:#171714;color:#ffc400;padding:12px 20px;
+ font-size:13px;font-weight:850;box-shadow:0 6px 14px #0002
+}
+#food .food-owner-gate .secondary{min-height:46px;border:1px solid #ded9ca;border-radius:12px;background:#fff;color:#29271f;padding:11px 18px;font-weight:800}
+#food .food-owner-gate .gate-note{padding:14px 15px;border:1px solid #f0df9d;border-radius:13px;background:#fff7d9;color:#705719;font-size:11px;line-height:1.6}
+#food .food-owner-gate .gate-error{font-size:12px;margin-top:10px}
+@media(max-width:600px){
+ #food #foodListing{padding-left:10px;padding-right:10px}
+ #food #foodListing .food-hero{min-height:160px;border-radius:19px;padding:22px 18px}
+ #food #foodListing .food-hero-art{font-size:48px;margin:0}
+ #food #foodRestaurantEntryChoices{grid-template-columns:1fr;gap:11px;margin-top:14px}
+ #food #foodRestaurantEntryChoices .choice{min-height:104px;padding:17px;border-radius:17px}
+ #food #foodRestaurantEntryChoices .choice .emoji{flex-basis:48px;width:48px;height:48px;font-size:24px}
+ #food #foodRestaurantEntryChoices .choice strong{font-size:15px}
+ #food .food-owner-gate{padding:22px 17px;border-radius:20px;margin:16px 0 24px}
+ #food .food-owner-gate .gate-tabs button{padding:12px 8px}
+}
+@media(prefers-reduced-motion:reduce){#food #foodRestaurantEntryChoices .choice{transition:none}}
+</style>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
