@@ -697,3 +697,31 @@ document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDe
  document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('#foodStart button');if(b&&/post food/i.test(b.textContent||'')){e.preventDefault();openPostFood();}},true);
 })();
 </script>
+
+<script id="alegn-post-food-clean-screen-fix">
+(function(){
+ const $=id=>document.getElementById(id);
+ function postScreen(){
+  if(typeof window.showPage==='function')window.showPage('food');
+  const start=$('foodStart'),banner=$('foodPremiumWindow'),explore=$('foodExplore'),listing=$('foodListing');
+  if(start)start.style.display='none';
+  if(banner)banner.style.display='none';
+  if(explore)explore.style.display='none';
+  if(listing)listing.style.display='block';
+  const hero=listing?.querySelector('.food-hero'),choices=listing?.querySelector(':scope > .grid');
+  if(hero)hero.style.display='';if(choices)choices.style.display='grid';
+  ['foodIndividualForm','foodRestaurantForm','foodOwnerDashboard','foodOwnerPendingPanel','foodOwnerAccountGate'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function homeScreen(){
+  const start=$('foodStart'),banner=$('foodPremiumWindow'),explore=$('foodExplore'),listing=$('foodListing');
+  if(start)start.style.display='block';if(banner)banner.style.display='';if(explore)explore.style.display='block';if(listing)listing.style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ window.openFoodListing=postScreen;
+ window.backFoodHome=homeScreen;
+ function bind(){const btn=[...document.querySelectorAll('#foodStart button')].find(b=>/post food/i.test(b.textContent||''));if(btn){btn.type='button';btn.onclick=e=>{e.preventDefault();postScreen()}}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+ document.addEventListener('click',e=>{const b=e.target.closest?.('#foodStart button');if(b&&/post food/i.test(b.textContent||'')){e.preventDefault();postScreen()}},true);
+})();
+</script>
