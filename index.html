@@ -250,6 +250,90 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
  </div>
 </div></div>
 </section>
+
+<section id="marketplace" class="page">
+ <div class="section market-shell">
+  <button class="back" type="button" onclick="showPage('home')">← Back to ALEGN</button>
+  <div class="market-hero" id="marketHero">
+   <div><span class="market-kicker" id="marketKicker">ALEGN MARKETPLACE</span><h1 id="marketTitle">Explore the marketplace</h1><p id="marketIntro">Browse listings from local sellers and service providers.</p></div>
+   <div class="market-hero-art" id="marketArt">🛍️</div>
+  </div>
+  <div class="market-actions">
+   <button class="market-action primary" id="marketPostBtn" type="button" onclick="openMarketListing()"><span>＋</span><b id="marketPostText">Post a listing</b><small>Share your product or service</small></button>
+   <button class="market-action" type="button" onclick="document.getElementById('marketBrowse').scrollIntoView({behavior:'smooth'})"><span>⌕</span><b id="marketExploreText">Explore listings</b><small>Search and filter available listings</small></button>
+  </div>
+  <div class="market-search" id="marketBrowse">
+   <input id="marketSearch" type="search" placeholder="Search listings..." oninput="renderMarketplace()">
+   <select id="marketSubcategory" onchange="renderMarketplace()"><option value="">All categories</option></select>
+   <select id="marketSort" onchange="renderMarketplace()"><option value="recent">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+  </div>
+  <div class="market-filters" id="marketExtraFilters"></div>
+  <div class="market-heading"><div><h2 id="marketListingsHeading">Available listings</h2><p id="marketCount">Browse sample listings</p></div><span class="market-pending-count" id="marketPendingCount"></span></div>
+  <div class="market-grid" id="marketListings"></div>
+  <div class="market-note" id="marketNote">Sample listings are for preview. Seller listings submitted in this preview are marked pending and are not publicly published.</div>
+  <div class="market-owner" id="marketOwnerPanel" hidden><h3>Your submitted listings</h3><div id="marketOwnerListings"></div></div>
+ </div>
+</section>
+<div class="market-modal" id="marketListingModal" role="dialog" aria-modal="true" aria-labelledby="marketFormTitle">
+ <div class="market-dialog"><div class="market-dialog-head"><div><span class="market-kicker">ALEGN SELLER CENTRE</span><h2 id="marketFormTitle">Create a listing</h2></div><button type="button" class="market-close" onclick="closeMarketListing()">×</button></div>
+ <p class="market-form-intro">Add accurate details and photos. New listings remain pending until ALEGN admin review.</p>
+ <form id="marketListingForm" onsubmit="submitMarketListing(event)">
+  <div id="marketFormFields" class="market-form-grid"></div>
+  <div class="market-form-notice">Your listing will be saved as a pending preview on this device. Live seller accounts, image storage, and admin publishing require the marketplace backend connection.</div>
+  <button class="primary full" type="submit">Submit for admin review</button><p id="marketFormResult" class="market-form-result" aria-live="polite"></p>
+ </form>
+ </div>
+</div>
+<div class="market-modal" id="marketRequestModal" role="dialog" aria-modal="true" aria-labelledby="marketRequestTitle">
+ <div class="market-dialog"><div class="market-dialog-head"><div><span class="market-kicker">ALEGN REQUEST</span><h2 id="marketRequestTitle">Send a request</h2></div><button type="button" class="market-close" onclick="closeMarketRequest()">×</button></div>
+ <form id="marketRequestForm" onsubmit="submitMarketRequest(event)"><div id="marketRequestFields" class="market-form-grid"></div><button class="primary full" type="submit" style="margin-top:12px">Preview request</button><p id="marketRequestResult" class="market-form-result"></p></form>
+ </div>
+</div>
+<style id="alegn-marketplace-categories-v1">
+#marketplace{background:#ffc400;min-height:100vh;padding-bottom:100px}
+#marketplace .market-shell{max-width:1040px;padding-top:16px}
+.market-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#171714;color:#fff;border-radius:23px;padding:26px;margin:16px 0}
+.market-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#ffc400}
+.market-hero h1{font:800 clamp(26px,4vw,38px)/1.08 'Space Grotesk';margin:8px 0}
+.market-hero p{color:#d4d1c7;font-size:13px;line-height:1.5;margin:0;max-width:590px}
+.market-hero-art{font-size:72px;filter:drop-shadow(0 9px 8px #0006)}
+.market-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.market-action{border:1px solid #171714;background:#fff;border-radius:17px;padding:15px;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;text-align:left;align-items:center;box-shadow:0 5px 12px #17171410}
+.market-action>span{grid-row:1/3;width:44px;height:44px;border-radius:13px;background:#fff0b6;display:grid;place-items:center;font-size:25px}
+.market-action b{font-size:14px}.market-action small{font-size:10px;color:#777;margin-top:3px}
+.market-action.primary{background:#171714;color:#ffc400;border-color:#171714}.market-action.primary small{color:#e2d7a8}.market-action.primary>span{background:#ffc400;color:#171714}
+.market-search{display:grid;grid-template-columns:1fr 190px 160px;gap:9px;background:#fff;padding:10px;border-radius:15px;border:1px solid #e6d9a8}
+.market-search input,.market-search select{min-width:0;width:100%;border:1px solid #e5e1d5;border-radius:10px;padding:12px;background:#fff;font-size:12px}
+.market-filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.market-filters label{font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px;background:#fff;padding:8px 11px;border-radius:10px}
+.market-filters input{width:90px;border:0;border-bottom:1px solid #ccc;padding:5px;outline:0}
+.market-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}
+.market-heading h2{font:800 21px 'Space Grotesk';margin:0 0 4px}.market-heading p{font-size:11px;color:#5b4600;margin:0}
+.market-pending-count{font-size:10px;font-weight:800;color:#614800}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.market-card{background:#fff;border:1px solid #eadcae;border-radius:17px;overflow:hidden;box-shadow:0 5px 14px #17171410;cursor:pointer}
+.market-card img{display:block;width:100%;height:165px;object-fit:cover;background:#f3eee0}
+.market-card-art{height:165px;display:grid;place-items:center;font-size:58px;background:linear-gradient(140deg,#fff4c7,#f2d56c)}
+.market-card-info{padding:12px}.market-card-info h3{font:800 14px 'Space Grotesk';margin:0 0 6px}.market-card-meta{font-size:10px;color:#777;margin:0 0 8px}.market-card-price{font:800 15px 'Space Grotesk';color:#765700}.market-card-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:11px}
+.market-card-foot button{border:0;border-radius:9px;background:#171714;color:#ffc400;padding:9px 11px;font-size:10px;font-weight:800}
+.market-status{font-size:9px;font-weight:900;color:#7b5c00;background:#fff0bd;padding:5px 8px;border-radius:20px}
+.market-note{margin:20px 0;background:#fff6d6;border:1px solid #e7cf73;border-radius:12px;padding:12px;color:#624b00;font-size:10px;line-height:1.5}
+.market-owner{background:#fff;border-radius:15px;padding:15px;margin:18px 0}.market-owner h3{margin:0 0 10px;font:800 16px 'Space Grotesk'}
+.market-owner-row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eee;padding:10px 0;font-size:11px}
+.market-modal{display:none;position:fixed;z-index:2500;inset:0;background:#090909b8;backdrop-filter:blur(5px);padding:14px;align-items:center;justify-content:center}
+.market-modal.open{display:flex}
+.market-dialog{width:min(650px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:21px;padding:20px;box-shadow:0 25px 80px #0006}
+.market-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.market-dialog-head h2{font:800 23px 'Space Grotesk';margin:5px 0}
+.market-close{border:0;background:#f0eee7;width:36px;height:36px;border-radius:50%;font-size:23px}
+.market-form-intro{font-size:11px;color:#777;line-height:1.5}.market-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.market-field{display:block;margin:9px 0;font-size:11px;font-weight:800}.market-field.full{grid-column:1/-1}
+.market-field input,.market-field select,.market-field textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #dedbd1;border-radius:10px;background:#fff;font-size:12px}
+.market-field textarea{min-height:80px;resize:vertical}.market-field input[type=file]{padding:9px}
+.market-form-notice{background:#fff5d2;border-radius:10px;padding:11px;font-size:10px;color:#604900;line-height:1.5;margin:13px 0}
+.market-form-result{font-size:12px;font-weight:800;color:#176b42;line-height:1.5}
+@media(max-width:700px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-card img,.market-card-art{height:125px}.market-card-info{padding:10px}.market-card-info h3{font-size:12px}.market-search{grid-template-columns:1fr 1fr}.market-search input{grid-column:1/-1}.market-hero{padding:19px}.market-hero-art{font-size:48px}.market-actions{gap:9px}.market-action{padding:11px;grid-template-columns:36px 1fr;column-gap:8px}.market-action>span{width:36px;height:36px;font-size:20px}.market-action b{font-size:12px}.market-action small{font-size:9px}.market-form-grid{grid-template-columns:1fr}.market-field.full{grid-column:auto}}
+</style>
+
 <section id="saved" class="page"><div class="section"><h1 class="page-title">Saved items</h1><p class="muted">Your bookmarked products, vacancies and listings.</p><div id="savedList" class="panel empty"><div class="emoji">♡</div>No saved items yet.</div></div></section>
 <section id="post" class="page"><div class="section"><h1 class="page-title">Create a post</h1><p class="muted">Choose what you want to publish on ALEGN.</p><div class="grid" id="postChoices">
 <button class="choice" onclick="choosePost('Electronics')"><span class="emoji">📱</span>Electronics</button><button class="choice" onclick="choosePost('Food')"><span class="emoji">🍲</span>Food</button><button class="choice" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button><button class="choice" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" onclick="choosePost('Hotel')"><span class="emoji">🏨</span>Hotel</button><button class="choice" onclick="choosePost('Job')"><span class="emoji">💼</span>Job</button><button class="choice" onclick="choosePost('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" onclick="choosePost('Other')"><span class="emoji">＋</span>Other</button>
@@ -267,7 +351,7 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
 <nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="saved" onclick="showPage('saved')"><span class="ico">♡</span>Saved</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="showPage('post')"><span class="ico">＋</span></button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button><button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span class="ico">♙</span>Profile</button></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const pages=['home','food','saved','post','messages','profile','jobs','rent','seeker','employer','jobform','auth','listing'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
+const pages=['home','food','marketplace','saved','post','messages','profile','jobs','rent','seeker','employer','jobform','auth','listing'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
 
 const productSets={
 offers:[
@@ -1216,5 +1300,111 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   const img=document.createElement('img');img.src=photos[name];img.alt=name+' category';img.loading='lazy';img.decoding='async';
   host.replaceChildren(img);host.setAttribute('aria-hidden','true');
  });
+})();
+</script>
+
+<script id="alegn-marketplace-categories-v1-script">
+(function(){
+ const configs={
+  Devices:{title:'Devices & Technology',intro:'Discover smartphones, laptops, tablets, audio devices and everyday technology from local sellers.',art:'📱',post:'Sell a device',explore:'Explore devices',cats:['Smartphones','Laptops','Tablets','Audio','Accessories','Home appliances','Other'],unit:['Per item'],samples:[
+   ['Android smartphone','Smartphones','18,500','Bole, Addis Ababa','📱'],['HP Core i5 laptop','Laptops','42,000','CMC, Addis Ababa','💻'],['Wireless headphones','Audio','2,450','Piazza, Addis Ababa','🎧']
+  ]},
+  Hotels:{title:'Hotels & Stays',intro:'Discover hotels, guest houses, resorts, lodges and rooms. Compare locations, amenities and nightly rates.',art:'🏨',post:'List your hotel',explore:'Explore hotels',cats:['Hotel','Guest house','Resort','Lodge','Room / Apartment'],unit:['Per night','Per room','Per person'],samples:[
+   ['Capital View Hotel','Hotel','4,500','Bole, Addis Ababa','🏨'],['Sunrise Boutique Hotel','Hotel','3,800','Kazanchis, Addis Ababa','🛎️'],['Lakeside Resort','Resort','5,200','Hawassa, Ethiopia','🌴']
+  ]},
+  Fashion:{title:'Fashion & Beauty',intro:'Find clothing, shoes, bags, accessories and beauty products from local sellers.',art:'👗',post:'Sell fashion items',explore:'Explore fashion',cats:['Women','Men','Shoes','Bags','Accessories','Beauty'],unit:['Per item','Per set'],samples:[
+   ['Women’s casual dress','Women','1,350','Piazza, Addis Ababa','👗'],['Classic sneakers','Shoes','2,100','Piazza, Addis Ababa','👟'],['Minimalist handbag','Bags','1,750','Kazanchis, Addis Ababa','👜']
+  ]},
+  Rent:{title:'Rent spaces, vehicles & equipment',intro:'Find homes, rooms, cars, cameras, microphones, speakers and event equipment to rent.',art:'🔑',post:'List an item for rent',explore:'Explore rentals',cats:['House / Apartment','Car','Camera','Microphone','Speaker','Event equipment','Other'],unit:['Per hour','Per day','Per week','Per month'],samples:[
+   ['Two-bedroom apartment','House / Apartment','22,000 / month','Ayat, Addis Ababa','🏠'],['Furnished studio room','House / Apartment','9,500 / month','Bole, Addis Ababa','🛋️'],['Toyota sedan','Car','3,500 / day','Addis Ababa','🚗']
+  ]},
+  Groceries:{title:'Groceries & Fresh Essentials',intro:'Shop fruits, vegetables, dairy, bakery items, pantry essentials and beverages from local sellers.',art:'🛒',post:'Sell groceries',explore:'Explore groceries',cats:['Fruits','Vegetables','Dairy','Bakery','Pantry','Beverages','Other'],unit:['Per kg','Per item','Per pack','Per litre'],samples:[
+   ['Fresh tomatoes','Vegetables','180 / kg','Merkato, Addis Ababa','🍅'],['Organic honey','Pantry','950 / jar','Bole, Addis Ababa','🍯'],['Fresh bananas','Fruits','120 / kg','Piazza, Addis Ababa','🍌']
+  ]}
+ };
+ let current='Devices', userListings=JSON.parse(localStorage.getItem('alegn_category_preview_listings')||'[]'), requestItem=null;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const seed=Object.entries(configs).flatMap(([cat,cfg])=>cfg.samples.map((s,i)=>({id:'sample-'+cat+'-'+i,cat,title:s[0],subcategory:s[1],price:s[2],location:s[3],icon:s[4],sample:true,status:'Sample'})));
+ const all=()=>seed.concat(userListings);
+ function field(label,name,type='text',opts=[],required=true,full=false,placeholder=''){
+  let control=type==='select'?'<select name="'+name+'" '+(required?'required':'')+'><option value="">Choose '+label.toLowerCase()+'</option>'+opts.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>':type==='textarea'?'<textarea name="'+name+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'"></textarea>':'<input name="'+name+'" type="'+type+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'" '+(type==='number'?'min="0"':'')+'>';
+  return '<label class="market-field '+(full?'full':'')+'">'+label+(required?' *':'')+control+'</label>';
+ }
+ function openCategory(cat){
+  if(!configs[cat])return;
+  current=cat;const cfg=configs[cat];showPage('marketplace');
+  $('marketTitle').textContent=cfg.title;$('marketIntro').textContent=cfg.intro;$('marketArt').textContent=cfg.art;$('marketPostText').textContent=cfg.post;$('marketExploreText').textContent=cfg.explore;
+  $('marketListingsHeading').textContent=cat==='Hotels'?'Featured stays':cat==='Rent'?'Available rentals':cat==='Groceries'?'Fresh essentials':'Available '+cat.toLowerCase();
+  $('marketKicker').textContent='ALEGN '+cat.toUpperCase();
+  $('marketSubcategory').innerHTML='<option value="">All categories</option>'+cfg.cats.map(x=>'<option>'+esc(x)+'</option>').join('');
+  $('marketSearch').value='';$('marketExtraFilters').innerHTML=cat==='Hotels'?'<label>Check-in <input id="marketDateIn" type="date"></label><label>Check-out <input id="marketDateOut" type="date"></label><label>Guests <select id="marketGuests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></label>':cat==='Rent'?'<label>From ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>To ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':cat==='Devices'||cat==='Fashion'||cat==='Groceries'?'<label>Min price ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>Max price ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':'';
+  $('marketOwnerPanel').hidden=!userListings.some(x=>x.cat===cat);renderMarketplace();
+ }
+ function parsePrice(s){const n=String(s||'').replace(/[^0-9.]/g,'');return Number(n)||0}
+ window.renderMarketplace=function(){
+  if(!$('marketListings'))return;
+  const cfg=configs[current];let items=all().filter(x=>x.cat===current);
+  const q=$('marketSearch').value.toLowerCase().trim(),sub=$('marketSubcategory').value;
+  if(q)items=items.filter(x=>(x.title+' '+x.subcategory+' '+x.location).toLowerCase().includes(q));
+  if(sub)items=items.filter(x=>x.subcategory===sub);
+  const min=parsePrice($('marketMin')?.value),max=parsePrice($('marketMax')?.value);
+  if(min)items=items.filter(x=>parsePrice(x.price)>=min);
+  if(max)items=items.filter(x=>parsePrice(x.price)<=max);
+  const sort=$('marketSort').value;if(sort==='low')items.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));if(sort==='high')items.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
+  $('marketCount').textContent=items.length+' listing'+(items.length===1?'':'s')+' · '+(items.some(x=>x.sample)?'includes sample previews':'seller submissions');
+  $('marketPendingCount').textContent=userListings.filter(x=>x.cat===current).length+' pending submission(s)';
+  $('marketListings').innerHTML=items.length?items.map(x=>'<article class="market-card" onclick="openMarketRequest(\''+esc(x.id)+'\')">'+(x.image?'<img src="'+x.image+'" alt="'+esc(x.title)+'">':'<div class="market-card-art">'+esc(x.icon||cfg.art)+'</div>')+'<div class="market-card-info"><h3>'+esc(x.title)+'</h3><p class="market-card-meta">'+esc(x.subcategory)+' · '+esc(x.location)+'</p><div class="market-card-price">ETB '+esc(x.price)+'</div><div class="market-card-foot"><span class="market-status">'+(x.sample?'SAMPLE LISTING':x.status.toUpperCase())+'</span><button type="button" onclick="event.stopPropagation();openMarketRequest(\''+esc(x.id)+'\')">'+(current==='Hotels'?'View & book':current==='Rent'?'Request rental':current==='Groceries'?'Contact seller':'View details')+'</button></div></div></article>').join(''):'<div class="panel empty">No listings match these filters. Try another search or category.</div>';
+  const own=userListings.filter(x=>x.cat===current);$('marketOwnerPanel').hidden=!own.length;$('marketOwnerListings').innerHTML=own.map(x=>'<div class="market-owner-row"><span><b>'+esc(x.title)+'</b><br><small>'+esc(x.subcategory)+' · ETB '+esc(x.price)+'</small></span><span class="market-status">PENDING REVIEW</span></div>').join('');
+ };
+ window.openMarketListing=function(){
+  const cfg=configs[current],type=current;let fields='';
+  fields+=field('Listing title','title','text',[],true,true,'Enter a clear listing title');
+  fields+=field('Category','subcategory','select',cfg.cats,true);
+  fields+=field('Price (ETB)','price','number',[],true,false,'Enter price');
+  fields+=field('Price unit / period','period','select',cfg.unit,false);
+  fields+=field('City','city','text',[],true,false,'e.g. Addis Ababa');
+  fields+=field('Area / Subcity','area','text',[],false,false,'e.g. Bole');
+  fields+=field('Phone number','phone','tel',[],true,false,'+251...');
+  if(type==='Hotels')fields+=field('Room capacity / amenities','extra','text',[],false,false,'e.g. 2 guests · Wi-Fi · breakfast');
+  else if(type==='Rent')fields+=field('Availability','extra','text',[],false,false,'e.g. Available from 1 January');
+  else fields+=field('Brand / seller details','extra','text',[],false,false,'Optional details');
+  fields+=field('Description','description','textarea',[],true,true,'Describe condition, features, quantity, availability and delivery/pick-up details');
+  fields+=field('Photos','photos','file',[],false,true,'');
+  $('marketFormTitle').textContent=cfg.post;$('marketFormFields').innerHTML=fields;
+  $('marketFormFields').querySelector('[name="photos"]').setAttribute('accept','image/*');$('marketFormFields').querySelector('[name="photos"]').setAttribute('multiple','');
+  $('marketFormResult').textContent='';$('marketListingModal').classList.add('open');document.body.style.overflow='hidden';
+ };
+ window.closeMarketListing=function(){$('marketListingModal').classList.remove('open');document.body.style.overflow=''};
+ window.submitMarketListing=function(e){
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0];
+  const listing={id:'user-'+Date.now(),cat:current,title:d.get('title'),subcategory:d.get('subcategory'),price:d.get('price')+(d.get('period')?' / '+d.get('period'):''),location:[d.get('area'),d.get('city')].filter(Boolean).join(', '),phone:d.get('phone'),description:d.get('description'),icon:configs[current].art,status:'Pending review',sample:false,created:new Date().toISOString()};
+  if(file){if(file.size>3*1024*1024){$('marketFormResult').textContent='Please use an image smaller than 3 MB.';return}const reader=new FileReader();reader.onload=()=>{listing.image=reader.result;saveListing(listing)};reader.readAsDataURL(file)}else saveListing(listing);
+ };
+ function saveListing(item){userListings.unshift(item);try{localStorage.setItem('alegn_category_preview_listings',JSON.stringify(userListings))}catch(e){userListings.shift();$('marketFormResult').textContent='This image or listing is too large for browser preview storage. Try a smaller image.';return}
+  $('marketFormResult').textContent='Your listing preview has been saved and marked PENDING REVIEW. It is not publicly published yet.';renderMarketplace();$('marketOwnerPanel').hidden=false;
+ }
+ window.openMarketRequest=function(id){
+  const item=all().find(x=>x.id===id);if(!item)return;requestItem=item;
+  $('marketRequestTitle').textContent=current==='Hotels'?'Booking request':current==='Rent'?'Rental enquiry':current==='Groceries'?'Grocery enquiry':'Contact seller';
+  let fields=field('Your name','name','text',[],true,false,'Full name')+field('Phone number','phone','tel',[],true,false,'+251...');
+  if(current==='Hotels')fields+=field('Check-in','checkin','date',[],true)+field('Check-out','checkout','date',[],true)+field('Guests','guests','select',['1 guest','2 guests','3 guests','4 guests'],true);
+  else if(current==='Rent')fields+=field('Start date','startdate','date',[],true)+field('End date','enddate','date',[],true)+field('Message','message','textarea',[],false,true,'Tell the owner what you need');
+  else if(current==='Groceries')fields+=field('Quantity','quantity','number',[],true,false,'Enter quantity')+field('Message','message','textarea',[],false,true,'Ask about stock, delivery or pickup');
+  else fields+=field('Message','message','textarea',[],false,true,'Ask about condition, availability or arrange a viewing');
+  $('marketRequestFields').innerHTML=fields;$('marketRequestResult').textContent='';$('marketRequestModal').classList.add('open');document.body.style.overflow='hidden';
+ };
+ window.closeMarketRequest=function(){$('marketRequestModal').classList.remove('open');document.body.style.overflow=''};
+ window.submitMarketRequest=function(e){e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());$('marketRequestResult').textContent=(current==='Hotels'?'Booking request':current==='Rent'?'Rental enquiry':'Enquiry')+' preview prepared for '+requestItem.title+'. This does not confirm a booking, reserve a rental, or send a live message.';};
+ function $(id){return document.getElementById(id)}
+ const originalChoosePost=window.choosePost;
+ window.choosePost=function(n){
+  const map={Electronics:'Devices',Device:'Devices',Devices:'Devices',Hotel:'Hotels',Hotels:'Hotels',Fashion:'Fashion',Rent:'Rent',Groceries:'Groceries'};
+  if(map[n]){openCategory(map[n]);return}
+  originalChoosePost(n);
+ };
+ window.activateCategory=function(card){const name=card.dataset.name;if(name==='Foods'){openFoodCategory();return}if(name==='Jobs'){showPage('jobs');return}openCategory(name)};
+ document.querySelectorAll('#marketplace .market-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('open');document.body.style.overflow=''}}));
+ window.addEventListener('storage',()=>{userListings=JSON.parse(localStorage.getItem('alegn_category_preview_listings')||'[]');if($('marketplace')?.classList.contains('active'))renderMarketplace()});
+ window.openMarketCategory=openCategory;
 })();
 </script>
