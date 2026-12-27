@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
 
 <section class="section product-section"><div class="heading"><div><h2>Special Offers</h2></div><span class="deal-label">LIMITED DEALS</span></div><div class="product-rail" id="offersList"></div></section>
 <section class="section product-section"><div class="heading"><div><h2>New Arrivals</h2><span>Fresh finds just added</span></div><span>See what's new ↗</span></div><div class="product-rail" id="arrivalsList"></div></section>
-<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>15 items</span></div><div class="product-grid" id="allProductsList"></div></section>
+<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>10 demo items</span></div><div class="product-grid" id="allProductsList"></div></section>
 </section>
 
 <section id="food" class="page">
@@ -363,18 +363,28 @@ offers:[
 {n:'Blender 1.5L',p:'2,750',old:'3,500',loc:'Sar Bet, Addis Ababa',e:'🥤',c:'',b:'−21%'}
 ],
 arrivals:[
-{n:'Modern Desk Lamp',p:'980',loc:'Bole, Addis Ababa',e:'💡',c:'',b:'NEW'},
-{n:'Minimalist Handbag',p:'1,750',loc:'Kazanchis, Addis Ababa',e:'👜',c:'pink',b:'NEW'},
-{n:'Bluetooth Speaker',p:'1,650',loc:'Megenagna, Addis Ababa',e:'🔊',c:'blue',b:'NEW'},
-{n:'Ceramic Coffee Set',p:'850',loc:'Lideta, Addis Ababa',e:'☕',c:'green',b:'NEW'},
-{n:'Sports Water Bottle',p:'420',loc:'Gerji, Addis Ababa',e:'🧴',c:'dark',b:'NEW'}
+ {n:'Modern Desk Lamp',p:'980',loc:'Bole, Addis Ababa',e:'💡',c:'',b:'NEW'},
+ {n:'Minimalist Handbag',p:'1,750',loc:'Kazanchis, Addis Ababa',e:'👜',c:'pink',b:'NEW'},
+ {n:'Bluetooth Speaker',p:'1,650',loc:'Megenagna, Addis Ababa',e:'🔊',c:'blue',b:'NEW'},
+ {n:'Ceramic Coffee Set',p:'850',loc:'Lideta, Addis Ababa',e:'☕',c:'green',b:'NEW'},
+ {n:'Sports Water Bottle',p:'420',loc:'Gerji, Addis Ababa',e:'🧴',c:'dark',b:'NEW'},
+ {n:'Wireless Keyboard',p:'1,450',loc:'Kazanchis, Addis Ababa',e:'⌨️',c:'blue',b:'NEW'},
+ {n:'Running Shoes',p:'2,650',loc:'Piazza, Addis Ababa',e:'👟',c:'pink',b:'NEW'},
+ {n:'Tabletop Plant Pot',p:'560',loc:'Bole, Addis Ababa',e:'🪴',c:'green',b:'NEW'},
+ {n:'Portable Power Bank',p:'1,900',loc:'Megenagna, Addis Ababa',e:'🔋',c:'dark',b:'NEW'},
+ {n:'Reading Glasses',p:'750',loc:'Lideta, Addis Ababa',e:'👓',c:'',b:'NEW'}
 ],
 all:[
-{n:'Android Smartphone',p:'18,500',loc:'Bole, Addis Ababa',e:'📱',c:'blue',b:'POPULAR'},
-{n:'Leather Office Chair',p:'6,800',loc:'CMC, Addis Ababa',e:'🪑',c:'dark',b:'FURNITURE'},
-{n:'Women’s Casual Dress',p:'1,350',loc:'Piazza, Addis Ababa',e:'👗',c:'pink',b:'FASHION'},
-{n:'Mountain Bicycle',p:'12,000',loc:'Sar Bet, Addis Ababa',e:'🚲',c:'green',b:'SPORTS'},
-{n:'Kitchen Cookware Set',p:'3,400',loc:'Megenagna, Addis Ababa',e:'🍳',c:'',b:'HOME'}
+ {n:'Android Smartphone',p:'18,500',loc:'Bole, Addis Ababa',e:'📱',c:'blue',b:'POPULAR'},
+ {n:'Leather Office Chair',p:'6,800',loc:'CMC, Addis Ababa',e:'🪑',c:'dark',b:'FURNITURE'},
+ {n:'Women’s Casual Dress',p:'1,350',loc:'Piazza, Addis Ababa',e:'👗',c:'pink',b:'FASHION'},
+ {n:'Mountain Bicycle',p:'12,000',loc:'Sar Bet, Addis Ababa',e:'🚲',c:'green',b:'SPORTS'},
+ {n:'Kitchen Cookware Set',p:'3,400',loc:'Megenagna, Addis Ababa',e:'🍳',c:'',b:'HOME'},
+ {n:'Laptop Computer',p:'42,000',loc:'Bole, Addis Ababa',e:'💻',c:'blue',b:'DEVICES'},
+ {n:'Men’s Casual Jacket',p:'2,300',loc:'Piazza, Addis Ababa',e:'🧥',c:'dark',b:'FASHION'},
+ {n:'Dining Table Set',p:'16,500',loc:'CMC, Addis Ababa',e:'🪵',c:'green',b:'FURNITURE'},
+ {n:'Digital Camera',p:'28,000',loc:'Megenagna, Addis Ababa',e:'📷',c:'blue',b:'DEVICES'},
+ {n:'Travel Suitcase',p:'3,750',loc:'Sar Bet, Addis Ababa',e:'🧳',c:'pink',b:'ACCESSORIES'}
 ]
 };
 function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><span>'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
