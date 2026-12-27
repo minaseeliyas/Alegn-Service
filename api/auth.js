@@ -93,13 +93,17 @@ export default async function handler(req,res){
   return send(res,200,{user:data.user,message:"Password created successfully."});
  }
  if(action==="signup"){
-  const role=b.role;
-  if(!email||!password)return send(res,400,{error:"Email and password are required."});
+  const role=b.role,fullName=String(b.full_name||"").trim(),phone=String(b.phone||"").trim();
+  if(!email||!password)return send(res,400,{error:"Email and create password are required."});
   if(!["job_seeker","employer","marketplace_user"].includes(role))return send(res,400,{error:"Choose a valid ALEGN account type."});
-  if(password.length<6)return send(res,400,{error:"Use a password with at least 6 characters."});
-  const{data,error}=await supabase.auth.signUp({email,password,options:{data:{pending_role:role,full_name:String(b.full_name||"").trim(),phone:String(b.phone||"").trim()}}});
-  if(error)return send(res,400,{error:error.message});
-  return send(res,201,{user:data.user,session:data.session,message:data.session?"Email confirmed automatically. Continue to your profile.":"A confirmation link has been sent. Open it to continue your ALEGN registration."});
+  if(password.length<8)return send(res,400,{error:"Use a password with at least 8 characters."});
+  const{data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{pending_role:role,full_name:fullName,phone}});
+  if(createError)return send(res,400,{error:/already|registered|exists/i.test(createError.message)?"This email already has an ALEGN account. Please sign in or use another email address.":createError.message});
+  const{error:profileError}=await admin.from("profiles").upsert({id:created.user.id,role,full_name:fullName||null,phone:phone||null});
+  if(profileError){await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Could not save your ALEGN profile. Please try again."});}
+  const{data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email,password});
+  if(loginError){await admin.from("profiles").delete().eq("id",created.user.id);await admin.auth.admin.deleteUser(created.user.id);return send(res,500,{error:"Account created but sign-in could not start. Please try signing in."});}
+  return send(res,201,{user:created.user,session:loginData.session,message:"Your ALEGN account is ready. You can sign in immediately without email verification."});
  }
  if(action==="verify_otp"){
   const token=String(b.token||"").trim();
