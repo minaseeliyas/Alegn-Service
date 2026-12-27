@@ -1550,3 +1550,26 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 }
 #home .section:has(#railViewport) .heading{padding:0 2px}
 </style>
+
+
+<style id="alegn-compact-category-cards">
+#home #rail{gap:8px;padding:3px 2px 8px}
+#home #rail .cat{
+  flex:0 0 88px!important;
+  width:88px!important;
+  min-height:78px!important;
+  padding:8px 5px!important;
+  gap:6px!important;
+  border-radius:12px!important;
+  font-size:11px!important;
+}
+#home #rail .cat .emoji{
+  width:34px!important;
+  height:34px!important;
+  border-radius:10px!important;
+  font-size:19px!important;
+}
+@media(max-width:380px){
+  #home #rail .cat{flex-basis:82px!important;width:82px!important;min-height:74px!important}
+}
+</style>
