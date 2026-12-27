@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffc400"><meta name="description" content="ALEGN — Ethiopia's marketplace.">
+<meta name="theme-color" content="#FFC900"><meta name="description" content="ALEGN — Ethiopia's marketplace.">
 <title>ALEGN — Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +126,60 @@ document.addEventListener("DOMContentLoaded",window.updateFoodFilterCount);
 #food .food-filter-hint{margin:13px 0 0;color:#8b806a;font-size:10px;line-height:1.45}
 @keyframes foodPanelPop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){#food .food-filter-toggle{min-width:78px;padding:0 10px!important}#food .food-searchbar{gap:7px}}
-</style></head>
+</style>
+<style id="alegn-warm-marketplace-theme">
+:root{
+  --y:#FFC900;
+  --ink:#252525;
+  --muted:#77736A;
+  --line:#EEE7D2;
+  --paper:#FFF9E6;
+  --white:#FFFFFF;
+  --alegn-yellow:#FFC900;
+  --alegn-soft-yellow:#FFE88A;
+  --alegn-cream:#FFF9E6;
+  --alegn-charcoal:#252525;
+}
+html,body{background:var(--alegn-cream);color:var(--alegn-charcoal)}
+.top{background:var(--alegn-yellow);color:var(--alegn-charcoal);box-shadow:0 2px 12px #8c6b0018}
+.brand{color:var(--alegn-charcoal)}
+.mark{background:#fff;color:var(--alegn-charcoal)}
+.account{background:var(--alegn-charcoal);border-color:var(--alegn-charcoal);color:#fff}
+.secondary{background:#fff;color:var(--alegn-charcoal);border-color:var(--alegn-soft-yellow)}
+.primary{background:var(--alegn-yellow);color:var(--alegn-charcoal)}
+.search{background:#fff;border-color:var(--alegn-soft-yellow)}
+.section,.product-section{color:var(--alegn-charcoal)}
+.cat{background:#fff;border-color:var(--alegn-soft-yellow);color:var(--alegn-charcoal);box-shadow:0 4px 14px #8c6b0010}
+.cat:hover,.cat.selected{background:var(--alegn-soft-yellow);border-color:var(--alegn-yellow)}
+.emoji{background:#FFF2BD}
+.panel,.vacancy,.product-card,.food-cart,.food-item,.food-restaurant{background:#fff;border-color:var(--alegn-soft-yellow)}
+.product-art{background:linear-gradient(145deg,#FFF2BD,#FFE17A)}
+.deal-label,.tag,.food-status span{background:var(--alegn-soft-yellow);color:var(--alegn-charcoal)}
+.bottom-nav{background:#fff;border:1px solid #F0E6C8;box-shadow:0 10px 30px #6d57001f}
+.nav-btn{color:#77736A}
+.nav-btn.active{color:#B88A00}
+.nav-btn.active::before{background:var(--alegn-yellow)}
+.nav-btn.post{background:var(--alegn-yellow);color:var(--alegn-charcoal);border-color:#fff;box-shadow:0 5px 15px #b88a0030}
+.field input,.field select,.field textarea{border-color:#E9DFC1;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #FFC900}
+.choice{background:#fff;border-color:var(--alegn-soft-yellow);color:var(--alegn-charcoal)}
+.choice:hover,.choice:active{background:#FFF5CC;border-color:var(--alegn-yellow)}
+.toast{background:var(--alegn-charcoal)}
+#food{background:var(--alegn-cream)!important;color:var(--alegn-charcoal)}
+#food .back{background:var(--alegn-yellow);color:var(--alegn-charcoal)}
+#food .food-greeting,#food .food-section-heading h2{color:var(--alegn-charcoal)}
+#food .food-location{color:#776333}
+#food .food-categories button{color:var(--alegn-charcoal)}
+#food .food-promo-banner{background:var(--alegn-yellow);color:var(--alegn-charcoal)}
+#food .food-promo-banner small,#food .food-promo-banner b{color:var(--alegn-charcoal)}
+#food .food-restaurant{background:#fff}
+#food .food-item,#food .food-cart{background:#fff}
+#food .food-filter-panel{background:#fff}
+#food .food-chip.active{background:var(--alegn-charcoal);color:var(--alegn-yellow);border-color:var(--alegn-charcoal)}
+@media(prefers-reduced-motion:reduce){.cat,.product-card{transition:none}}
+</style>
+
+</head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
 <main class="wrap">
