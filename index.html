@@ -1580,3 +1580,36 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #home .section.product-section:has(#offersList){margin-top:0!important;padding-top:8px!important}
 #home .section:has(#railViewport) .heading{margin-bottom:10px!important}
 </style>
+
+
+<style id="alegn-glassy-home-search">
+#home .search-area{padding-top:17px!important;padding-bottom:18px!important}
+#home .search{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.56))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important;
+  backdrop-filter:blur(18px) saturate(170%)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 32px rgba(35,30,10,.12),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  padding:7px 8px 7px 18px!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+#home .search:focus-within{
+  border-color:rgba(255,196,0,.8)!important;
+  box-shadow:0 0 0 3px rgba(255,196,0,.16),0 15px 36px rgba(35,30,10,.16),inset 0 1px 0 #fff!important;
+  transform:translateY(-1px);
+}
+#home .search .glass{color:#6e6754!important;font-size:23px!important;margin-right:12px!important}
+#home .search input{background:transparent!important;color:#171714!important;font-weight:600!important}
+#home .search input::placeholder{color:#777366!important}
+#home .search button{
+  background:linear-gradient(135deg,#ffd84d,#ffc400)!important;
+  color:#171714!important;border:1px solid rgba(255,255,255,.55)!important;
+  border-radius:15px!important;box-shadow:0 5px 13px rgba(184,139,0,.24),inset 0 1px 0 rgba(255,255,255,.65)!important;
+}
+@media(max-width:700px){
+  #home .search{border-radius:19px!important;padding-left:14px!important}
+  #home .search button{border-radius:13px!important}
+}
+</style>
