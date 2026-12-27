@@ -369,7 +369,7 @@ arrivals:[
  {n:'Ceramic Coffee Set',p:'850',loc:'Lideta, Addis Ababa',e:'☕',c:'green',b:'NEW',i:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=85'},
  {n:'Sports Water Bottle',p:'420',loc:'Gerji, Addis Ababa',e:'🧴',c:'dark',b:'NEW',i:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=85'},
  {n:'Wireless Keyboard',p:'1,450',loc:'Kazanchis, Addis Ababa',e:'⌨️',c:'blue',b:'NEW',i:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85'},
- {n:'Running Shoes',p:'2,650',loc:'Piazza, Addis Ababa',e:'👟',c:'pink',b:'NEW',i:'https://images.unsplash.com/photo-151?auto=format&fit=crop&w=700&q=85'},
+ {n:'Running Shoes',p:'2,650',loc:'Piazza, Addis Ababa',e:'👟',c:'pink',b:'NEW',i:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85'},
  {n:'Tabletop Plant Pot',p:'560',loc:'Bole, Addis Ababa',e:'🪴',c:'green',b:'NEW',i:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=85'},
  {n:'Portable Power Bank',p:'1,900',loc:'Megenagna, Addis Ababa',e:'🔋',c:'dark',b:'NEW',i:'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=85'},
  {n:'Reading Glasses',p:'750',loc:'Lideta, Addis Ababa',e:'👓',c:'',b:'NEW',i:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85'}
@@ -379,12 +379,12 @@ all:[
  {n:'Leather Office Chair',p:'6,800',loc:'CMC, Addis Ababa',e:'🪑',c:'dark',b:'FURNITURE',i:'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=85'},
  {n:'Women’s Casual Dress',p:'1,350',loc:'Piazza, Addis Ababa',e:'👗',c:'pink',b:'FASHION',i:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85'},
  {n:'Mountain Bicycle',p:'12,000',loc:'Sar Bet, Addis Ababa',e:'🚲',c:'green',b:'SPORTS',i:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=85'},
- {n:'Kitchen Cookware Set',p:'3,400',loc:'Megenagna, Addis Ababa',e:'🍳',c:'',b:'HOME',i:'https://images.unsplash.com/photo-?auto=format&fit=crop&w=700&q=85'},
+ {n:'Kitchen Cookware Set',p:'3,400',loc:'Megenagna, Addis Ababa',e:'🍳',c:'',b:'HOME',i:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=700&q=85'},
  {n:'Laptop Computer',p:'42,000',loc:'Bole, Addis Ababa',e:'💻',c:'blue',b:'DEVICES',i:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85'},
  {n:'Men’s Casual Jacket',p:'2,300',loc:'Piazza, Addis Ababa',e:'🧥',c:'dark',b:'FASHION',i:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85'},
  {n:'Dining Table Set',p:'16,500',loc:'CMC, Addis Ababa',e:'🪵',c:'green',b:'FURNITURE',i:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=85'},
  {n:'Digital Camera',p:'28,000',loc:'Megenagna, Addis Ababa',e:'📷',c:'blue',b:'DEVICES',i:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=85'},
- {n:'Travel Suitcase',p:'3,750',loc:'Sar Bet, Addis Ababa',e:'🧳',c:'pink',b:'ACCESSORIES',i:'https://images.unsplash.com/photo-?auto=format&fit=crop&w=700&q=85'}
+ {n:'Travel Suitcase',p:'3,750',loc:'Sar Bet, Addis Ababa',e:'🧳',c:'pink',b:'ACCESSORIES',i:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85'}
 ]
 };
 function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img class="product-photo" src="'+p.i+'" alt="'+p.n+'" loading="lazy" onerror="this.style.display='none'"><span class="product-emoji">'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
