@@ -765,21 +765,20 @@ rail.style.removeProperty('animation');
 rail.style.removeProperty('transform');
 document.getElementById('searchForm').addEventListener('submit',e=>{
  e.preventDefault();
- const q=document.getElementById('query').value.trim().toLowerCase();
+ const q=document.getElementById('query').value.trim().toLowerCase().replace(/\\s+/g,' ');
  if(!q){notify('Enter a product or category to search.');return}
  const categoryAliases=[
   {name:'Devices',terms:['device','devices','electronics','electronic','phone','phones','mobile','mobiles','laptop','computer','tablet']},
   {name:'Jobs',terms:['job','jobs','career','careers','vacancy','vacancies','employment']},
   {name:'Foods',terms:['food','foods','restaurant','restaurants','meal','meals']},
-  {name:'Hotels',terms:['hotel','hotels','stay','stays','accommodation']},
+  {name:'Hotels',terms:['hotel','hotels','hotel room','hotel rooms','guesthouse','guest house','resort','lodging','stay','stays','accommodation','book a hotel','book hotel']},
   {name:'Fashion',terms:['fashion','clothes','clothing','shoes','dress','dresses','bag','bags']},
   {name:'Rent',terms:['rent','rental','rentals','house rent','car rent','apartment rent']},
   {name:'Groceries',terms:['grocery','groceries','vegetable','vegetables','fruit','fruits']}
  ];
  const matchedCategory=categoryAliases.find(c=>c.terms.some(t=>q===t||q.includes(t)));
  if(matchedCategory){
-  const tile=document.querySelector('.cat[data-name="'+matchedCategory.name+'"]:not([aria-hidden="true"])');
-  if(tile){tile.click();return}
+  if(matchedCategory.name==='Hotels'){openCategory('Hotels');return}
   if(matchedCategory.name==='Foods'){openFoodCategory();return}
   if(matchedCategory.name==='Jobs'){showPage('jobs');return}
   if(typeof openCategory==='function'){openCategory(matchedCategory.name);return}
