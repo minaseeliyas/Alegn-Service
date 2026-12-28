@@ -2325,3 +2325,13 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  #marketplace #marketHero:has(.fashion-premium-window){height:155px!important;border-radius:16px!important}
 }
 </style>
+
+
+<style id="alegn-category-autoplay-final">
+/* Categories auto-slide continuously; touching the rail pauses it briefly so users can swipe or tap. */
+#home #railViewport{overflow:hidden!important;overflow-x:hidden!important;touch-action:pan-y!important}
+#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;animation:alegnCategoryMarquee 26s linear infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0);will-change:transform!important}
+#home #rail.paused{animation-play-state:paused!important}
+#home #rail .cat[aria-hidden="true"]{display:flex!important}
+@media(prefers-reduced-motion:reduce){#home #rail{animation-duration:60s!important}}
+</style>
