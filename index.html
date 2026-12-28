@@ -1636,7 +1636,6 @@ if(get()?.access_token)profile();
  const page=document.getElementById('marketplace');
  if(page){new MutationObserver(render).observe(page,{attributes:true,attributeFilter:['data-category']});}
  document.addEventListener('DOMContentLoaded',render);
- setInterval(render,900);
  render();
 })();
 </script>
@@ -1674,15 +1673,14 @@ body.al-scroll-locked{overflow:hidden!important}
   const observer=new MutationObserver(syncScroll);
   function start(){
     document.querySelectorAll('.market-modal').forEach(m=>observer.observe(m,{attributes:true,attributeFilter:['class','style','hidden']}));
-    observer.observe(body,{attributes:true,attributeFilter:['style','class']});
     syncScroll();
-    window.addEventListener('pageshow',syncScroll);
-    window.addEventListener('popstate',()=>setTimeout(syncScroll,0));
+    window.addEventListener('pageshow',syncScroll,{passive:true});
+    window.addEventListener('popstate',()=>requestAnimationFrame(syncScroll),{passive:true});
+    window.addEventListener('resize',syncScroll,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncScroll()});
     document.addEventListener('click',e=>{
-      if(e.target.closest('[onclick*="closeMarket"],[data-close-modal],.market-modal-close'))setTimeout(syncScroll,0);
+      if(e.target.closest('[onclick*="closeMarket"],[data-close-modal],.market-modal-close'))requestAnimationFrame(syncScroll);
     },true);
-    setInterval(()=>{if(!openModal()&&(body.style.overflow==='hidden'||body.classList.contains('al-scroll-locked')))syncScroll()},700);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
