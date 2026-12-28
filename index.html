@@ -2083,3 +2083,71 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 @media(max-width:600px){#profile .al-profile-section{padding-left:14px;padding-right:14px}.al-profile-hero{padding:18px}.al-profile-card{padding:15px}}
 </style>
 <style id="al-profile-hidden-state-fix">#alProfileGuest[hidden],#alProfileInfo[hidden]{display:none!important}</style>
+
+
+<!-- ALEGN CATEGORY PHOTO GALLERIES v1 -->
+<style id="alegn-category-photo-galleries-style">
+/* Make every banner image stay neatly inside its rounded banner box. */
+#home #premiumWindow,#marketplace .market-hero,.fashion-premium-window,#food #foodPremiumWindow{width:100%;max-width:100%;overflow:hidden;box-sizing:border-box}
+#home #premiumWindow .premium-track{height:100%}
+#home #premiumWindow .premium-slide{height:100%;min-width:100%;padding:0;overflow:hidden}
+#home #premiumWindow .premium-slide img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center}
+#marketplace .market-hero{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border-radius:20px}
+.fashion-premium-window{height:100%;min-height:180px;border-radius:inherit}
+.fashion-premium-track{height:100%;align-items:stretch}
+.fashion-premium-card{height:100%;min-height:180px}
+.fashion-premium-card img{display:block;width:100%;height:100%;object-fit:cover}
+.al-category-gallery{width:100%;margin:15px 0 20px;overflow:hidden;border-radius:17px}
+.al-category-gallery-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}
+.al-category-gallery-head b{font:700 13px 'Space Grotesk';color:#171714}
+.al-category-gallery-head span{font-size:10px;color:#777}
+.al-category-gallery-track{display:flex;gap:10px;width:max-content;animation:al-gallery-scroll 38s linear infinite;padding:2px 2px 8px}
+.al-category-gallery:hover .al-category-gallery-track{animation-play-state:paused}
+.al-category-gallery-card{position:relative;flex:0 0 178px;width:178px;height:116px;overflow:hidden;border-radius:13px;background:#eee;box-shadow:0 4px 12px #17171412}
+.al-category-gallery-card img{display:block;width:100%;height:100%;object-fit:cover}
+.al-category-gallery-card span{position:absolute;left:8px;bottom:8px;padding:5px 8px;border-radius:20px;background:#171714d9;color:#fff;font-size:10px;font-weight:800}
+@keyframes al-gallery-scroll{to{transform:translateX(-50%)}}
+#jobs .al-category-gallery{margin:17px 0}
+#food .al-category-gallery{margin:12px 0 18px}
+@media(max-width:600px){.al-category-gallery-card{flex-basis:150px;width:150px;height:100px}.al-category-gallery-track{gap:8px}.al-category-gallery-head b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.al-category-gallery-track{animation:none}}
+</style>
+<script id="alegn-category-photo-galleries">
+(function(){
+ const sets={
+  Devices:[['Smartphones','photo-151170 au?'.replace(' au?','')],['Laptops','photo-1496181133206-80ce9b88a853'],['Audio','photo-1507643179773-3e975d7ac515'],['Smart devices','photo-1519389950473-47ba0277781c'],['Accessories','photo-1583394838336-acd977736f90']],
+  Jobs:[['Office team','photo-1521737711867-e3b97375f902'],['Creative work','photo-1522071820081-009f0129c71c'],['Technology','photo-1516321318423-f06f85e504b3'],['Workspace','photo-1497366754035-f200968a6e72'],['Career growth','photo-1552664730-d307ca884978']],
+  Foods:[['Fresh meals','photo-1546069901-ba9599a7e63c'],['Pizza','photo-1513104890138-7c749659a591'],['Burger','photo-1568901346375-23c9450c58cd'],['Coffee','photo-1509042239860-f550ce710b93'],['Bakery','photo-1509440159596-0249088772ff']],
+  Hotels:[['Luxury stay','photo-1566073771259-6a8506099945'],['Hotel room','photo-1611892440504-42a792e24d32'],['Resort','photo-1571896349842-33c89424de2d'],['Modern lobby','photo-1564501049412-61c2a3083791'],['Poolside','photo-1582719508461-905c673771fd']],
+  Fashion:[['Women’s style','photo-1483985988355-763728e1935b'],['Streetwear','photo-1523398002811-999ca8dec234'],['Sneakers','photo-1542291026-7eec264c27ff'],['Bags','photo-1584917865442-de89df76afd3'],['Beauty','photo-1596462502278-27bfdc403348']],
+  Rent:[['Modern homes','photo-1600585154340-be6161a56a0c'],['Apartments','photo-1600607687939-ce8a6c25118c'],['Cars','photo-1492144534655-ae79c964c9d7'],['Camera gear','photo-1516035069371-29a1b244cc32'],['Event space','photo-1519167758481-83f550bb49b3']],
+  Groceries:[['Fresh produce','photo-1542838132-92c53300491e'],['Vegetables','photo- овощ'.replace(' овощ','')],['Fruit','photo- fruta'.replace(' fruta','')],['Bakery','photo-1509440159596-0249088772ff'],['Market','photo-1543087903-1ac2ec7aa8c5']]
+ };
+ // Replace the two intentionally generic produce placeholders with known Unsplash photo IDs.
+ sets.Groceries[1][1]='photo-1566385101042-1a0aa0c1268c';
+ sets.Groceries[2][1]='photo-1610832958506-aa56368176cf';
+ function gallery(cat){
+  const data=sets[cat];if(!data)return '';
+  const cards=data.map(([label,id])=>'<article class="al-category-gallery-card"><img loading="lazy" decoding="async" alt="'+label+'" src="https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=620&q=82"><span>'+label+'</span></article>').join('');
+  return '<section class="al-category-gallery" data-gallery="'+cat+'"><div class="al-category-gallery-head"><b>Explore '+cat+'</b><span>5 photo ideas</span></div><div class="al-category-gallery-track">'+cards+cards+'</div></section>';
+ }
+ function mountMarket(){
+  const hero=document.getElementById('marketHero'),kicker=document.getElementById('marketKicker');if(!hero||!kicker)return;
+  const cat=(kicker.textContent||'').replace(/^ALEGN\s*/i,'').trim();if(!sets[cat])return;
+  let next=hero.nextElementSibling;
+  if(next&&next.classList.contains('al-category-gallery')){if(next.dataset.gallery===cat)return;next.remove();}
+  hero.insertAdjacentHTML('afterend',gallery(cat));
+ }
+ const market=document.getElementById('marketplace');
+ if(market){new MutationObserver(mountMarket).observe(market,{subtree:true,childList:true,characterData:true});}
+ function mountStatic(){
+  const jobs=document.getElementById('jobs');
+  if(jobs&&!jobs.querySelector('.al-category-gallery')){const p=jobs.querySelector('.muted');if(p)p.insertAdjacentHTML('afterend',gallery('Jobs'));}
+  const food=document.getElementById('food');
+  if(food&&!food.querySelector('.al-category-gallery')){const target=food.querySelector('.food-appbar')||food.querySelector('#foodStart');if(target)target.insertAdjacentHTML('afterend',gallery('Foods'));}
+  mountMarket();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountStatic);else mountStatic();
+ setTimeout(mountStatic,900);
+})();
+</script>
