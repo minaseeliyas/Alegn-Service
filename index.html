@@ -1554,7 +1554,7 @@ if(get()?.access_token)profile();
   const page=document.getElementById('marketplace'),hero=document.getElementById('marketHero');
   if(!page||!hero)return;
   const kicker=document.getElementById('marketKicker');
-  const category=(kicker&&kicker.textContent||'').replace(/^ALEGN\\s*/i,'').trim()||page.dataset.category||'';
+  const category=(kicker&&kicker.textContent||'').replace(/^ALEGN\s*/i,'').trim()||page.dataset.category||'';
   page.dataset.category=category;
   const active=!!imageSets[category];
   let media=hero.querySelector('.market-category-hero-media');
