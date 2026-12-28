@@ -1853,27 +1853,11 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   }
   if(cat==='Rent'){
    marketHero.dataset.rentBanner='1';
-   const rentPhotos=[
-    ['Modern houses','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=85'],
-    ['Stylish apartments','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&auto=format&fit=crop&q=85'],
-    ['City living','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&auto=format&fit=crop&q=85'],
-    ['Cars for rent','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&auto=format&fit=crop&q=85'],
-    ['Premium vehicles','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85'],
-    ['Event spaces','https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900&auto=format&fit=crop&q=85'],
-    ['Furnished stays','https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&auto=format&fit=crop&q=85']
-   ];
-   const rentCards=rentPhotos.map(([label,src])=>'<article class="rent-premium-card"><img src="'+src+'" alt="'+label+'" loading="lazy" decoding="async"><span>'+label+'</span></article>').join('');
-   marketHero.innerHTML='<div class="rent-premium-window" aria-label="ALEGN Rent premium photo banner"><div class="rent-premium-track">'+rentCards+rentCards+'</div></div>';
-   /* Apply the mobile banner frame directly for Safari; no :has() dependency. */
-   marketHero.style.setProperty('display','block','important');
-   marketHero.style.setProperty('position','relative','important');
-   marketHero.style.setProperty('height','155px','important');
-   marketHero.style.setProperty('min-height','155px','important');
-   marketHero.style.setProperty('padding','0','important');
-   marketHero.style.setProperty('overflow','hidden','important');
-   marketHero.style.setProperty('border-radius','16px','important');
-   marketHero.style.setProperty('background-image','none','important');
-   marketHero.style.setProperty('background-color','#171714','important');
+   marketHero.innerHTML='<div class="rent-hero-copy"><span class="rent-hero-eyebrow"><span class="rent-live-dot"></span> ALEGN RENTAL MARKET</span><h1>Find a place.<br><em>Make it yours.</em></h1><p>Discover homes, apartments, cars and spaces available to rent across Ethiopia.</p><div class="rent-hero-tags"><span>⌂ Homes</span><span>▣ Apartments</span><span>↗ Vehicles</span></div></div><div class="rent-hero-visual" aria-hidden="true"><div class="rent-hero-orbit"></div><div class="rent-hero-building"><svg viewBox="0 0 120 120" role="img" aria-hidden="true"><path d="M15 55 60 18l45 37v49H15z" fill="#ffc400"/><path d="M48 104V68h25v36M27 61h17v17H27zM77 61h17v17H77z" fill="#171714"/><path d="M8 55 60 12l52 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 37h14" stroke="#171714" stroke-width="4" stroke-linecap="round"/></svg></div><span class="rent-float-chip rent-float-one">⌂ Homes</span><span class="rent-float-chip rent-float-two">✦ Great finds</span></div>';
+   marketHero.style.removeProperty('height');
+   marketHero.style.removeProperty('min-height');
+   marketHero.style.removeProperty('padding');
+   marketHero.style.removeProperty('display');
   }
   $('marketSubcategory').innerHTML='<option value="">All categories</option>'+cfg.cats.map(x=>'<option>'+esc(x)+'</option>').join('');
   const fashionQuick=$('marketFashionQuick');fashionQuick.hidden=cat!=='Fashion'&&cat!=='Rent';
@@ -2334,4 +2318,76 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #home #rail.paused{animation-play-state:paused!important}
 #home #rail .cat[aria-hidden="true"]{display:flex!important}
 @media(prefers-reduced-motion:reduce){#home #rail{animation-duration:60s!important}}
+</style>
+
+
+<style id="alegn-rent-page-premium-ux">
+/* ALEGN Rent: lightweight editorial hero and polished rental discovery UI. */
+#marketplace[data-category="Rent"] .market-hero,
+#marketplace #marketHero[data-rent-banner="1"]{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;width:100%!important;min-height:255px!important;height:auto!important;padding:clamp(22px,4vw,38px)!important;
+ margin:14px 0 18px!important;overflow:hidden!important;border:1px solid #39372d!important;border-radius:25px!important;
+ background:radial-gradient(ellipse at 82% 35%,#4a3c12 0%,#242117 36%,#171714 76%)!important;
+ box-shadow:0 18px 38px #17171424!important;box-sizing:border-box!important;
+}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy{position:relative!important;z-index:2!important;max-width:560px!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-eyebrow{display:inline-flex!important;align-items:center!important;gap:8px!important;color:#ffd64d!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.6px!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-live-dot{width:7px!important;height:7px!important;border-radius:50%!important;background:#ffc400!important;box-shadow:0 0 0 4px #ffc40022!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy h1{margin:14px 0 9px!important;color:#fff!important;font-size:clamp(30px,5vw,49px)!important;line-height:.99!important;letter-spacing:-1.8px!important;font-weight:900!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy h1 em{color:#ffc400!important;font-style:normal!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy p{max-width:440px!important;margin:0!important;color:#d6d2c5!important;font-size:12px!important;line-height:1.65!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-tags{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:18px!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-tags span{padding:7px 10px!important;border:1px solid #ffffff24!important;border-radius:30px!important;background:#ffffff0d!important;color:#fff!important;font-size:9px!important;font-weight:800!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-visual{position:relative!important;z-index:1!important;display:grid!important;place-items:center!important;flex:0 0 clamp(125px,24vw,230px)!important;aspect-ratio:1!important;border:1px solid #ffc40030!important;border-radius:38% 62% 52% 48%/45% 40% 60% 55%!important;background:linear-gradient(145deg,#ffc40024,#ffc40008)!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-orbit{position:absolute!important;inset:12%!important;border:1px dashed #ffc40066!important;border-radius:50%!important;transform:rotate(-22deg)!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-building{display:grid!important;place-items:center!important;width:72%!important;aspect-ratio:1!important;border-radius:28px!important;background:linear-gradient(145deg,#ffe58a,#ffc400)!important;box-shadow:0 15px 35px #0005!important;transform:rotate(-5deg)!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-hero-building svg{width:82%!important;height:82%!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-float-chip{position:absolute!important;padding:8px 11px!important;border:1px solid #ffffff24!important;border-radius:30px!important;background:#fff!important;color:#242117!important;font-size:9px!important;font-weight:900!important;box-shadow:0 7px 18px #0003!important;white-space:nowrap!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-float-one{top:15%!important;right:-5%!important}
+#marketplace #marketHero[data-rent-banner="1"] .rent-float-two{bottom:13%!important;left:-8%!important}
+#marketplace #marketFashionQuick{display:flex!important;gap:8px!important;overflow-x:auto!important;padding:3px 1px 12px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+#marketplace #marketFashionQuick::-webkit-scrollbar{display:none!important}
+#marketplace #marketFashionQuick .fashion-chip{flex:0 0 auto!important;padding:10px 15px!important;border:1px solid #e9e2d1!important;border-radius:13px!important;background:#fff!important;color:#38352b!important;font-size:10px!important;font-weight:800!important;box-shadow:0 4px 12px #17171408!important}
+#marketplace #marketFashionQuick .fashion-chip.active{background:#171714!important;border-color:#171714!important;color:#ffc400!important;box-shadow:0 7px 16px #17171420!important}
+#marketplace .market-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:12px 0 18px!important}
+#marketplace .market-action{min-height:68px!important;padding:12px!important;border-radius:17px!important;border:1px solid #eee7d6!important;background:#fff!important}
+#marketplace .market-action.primary{background:#ffc400!important;border-color:#e6b000!important;color:#171714!important}
+#marketplace .market-search{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important;padding:12px!important;border:1px solid #eee8d9!important;border-radius:19px!important;background:#fff!important;box-shadow:0 8px 24px #1717140a!important}
+#marketplace .market-search input,#marketplace .market-search select{min-width:0!important;min-height:44px!important;padding:10px 12px!important;border:1px solid #eee9dc!important;border-radius:12px!important;background:#faf9f5!important;color:#24231e!important;font-size:11px!important}
+#marketplace .market-filters{gap:9px!important;margin:10px 0 17px!important}
+#marketplace .market-filters label{border:1px solid #eee8d8!important;border-radius:13px!important;background:#fff!important;padding:10px 12px!important}
+#marketplace .market-heading{display:flex!important;align-items:end!important;justify-content:space-between!important;margin:22px 2px 13px!important}
+#marketplace .market-heading h2{font-size:19px!important;letter-spacing:-.5px!important}
+#marketplace .market-grid{gap:13px!important}
+#marketplace .market-card{overflow:hidden!important;border:1px solid #eee8d8!important;border-radius:19px!important;background:#fff!important;box-shadow:0 7px 22px #1717140b!important}
+#marketplace .market-card img,#marketplace .market-card-art{height:clamp(135px,22vw,195px)!important}
+#marketplace .market-card-info{padding:13px!important}
+#marketplace .market-card-info h3{font-size:13px!important;font-weight:850!important}
+#marketplace .market-card-price{font-size:16px!important;color:#715400!important}
+#marketplace .market-card-foot button{border-radius:11px!important;background:#171714!important;color:#ffc400!important}
+#marketplace .market-note{border:1px solid #f0df9f!important;border-radius:14px!important;background:#fff9e6!important;color:#6c5712!important}
+@media(max-width:600px){
+ #marketplace #marketHero[data-rent-banner="1"]{min-height:235px!important;padding:21px 18px!important;border-radius:21px!important;gap:4px!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy{max-width:68%!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy h1{font-size:clamp(27px,8vw,36px)!important;letter-spacing:-1.2px!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-hero-copy p{font-size:10px!important;line-height:1.5!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-hero-visual{flex-basis:112px!important;margin-right:-14px!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-float-chip{font-size:8px!important;padding:7px 8px!important}
+ #marketplace #marketHero[data-rent-banner="1"] .rent-float-two{left:-18%!important}
+ #marketplace .market-actions{gap:8px!important}
+ #marketplace .market-action{grid-template-columns:30px 1fr!important;min-height:62px!important;padding:9px!important;column-gap:7px!important}
+ #marketplace .market-action>span{width:30px!important;height:30px!important;font-size:17px!important}
+ #marketplace .market-action b{font-size:10px!important}
+ #marketplace .market-action small{font-size:8px!important}
+ #marketplace .market-search{grid-template-columns:1fr 1fr!important;padding:10px!important;gap:8px!important}
+ #marketplace .market-search input{grid-column:1/-1!important}
+ #marketplace .market-search input,#marketplace .market-search select{font-size:10px!important}
+ #marketplace .market-grid{gap:9px!important}
+ #marketplace .market-card img,#marketplace .market-card-art{height:125px!important}
+ #marketplace .market-card-info{padding:10px!important}
+ #marketplace .market-card-info h3{font-size:11px!important}
+ #marketplace .market-card-price{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){#marketplace #marketHero[data-rent-banner="1"] *{transition:none!important}}
 </style>
