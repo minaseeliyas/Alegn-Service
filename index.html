@@ -1416,7 +1416,7 @@ if(get()?.access_token)profile();
   Devices:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=85",
   Hotels:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1500&q=85",
   Fashion:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85",
-  Rent:"https://images.unsplash.com/photo-160059 dunkel?auto=format&fit=crop&w=1500&q=85",
+  Rent:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=85",
   Groceries:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1500&q=85"
  };
  const cleanRent="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=85";
@@ -1476,6 +1476,117 @@ if(get()?.access_token)profile();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages);
   else setupHeroImages();
+})();
+</script>
+
+
+<!-- ALEGN Rent + Hotels premium category experience -->
+<style id="alegn-rent-hotels-premium-layout">
+#marketplace .market-hero{position:relative!important;isolation:isolate!important;min-height:clamp(220px,31vw,310px)!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;padding:clamp(20px,4vw,34px)!important;border-radius:24px!important;background:#171714!important;box-shadow:0 14px 34px #17171420!important}
+#marketplace .market-hero>div:first-child{position:relative!important;z-index:3!important;max-width:620px!important}
+#marketplace .market-hero .market-kicker{display:inline-flex!important;align-items:center!important;padding:7px 11px!important;border:1px solid #ffffff55!important;border-radius:30px!important;background:#17171466!important;color:#ffc400!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.2px!important}
+#marketplace .market-hero h1{color:#fff!important;font-size:clamp(28px,4.5vw,44px)!important;line-height:1.02!important;letter-spacing:-1.2px!important;text-shadow:0 3px 18px #0008!important;margin:12px 0 9px!important}
+#marketplace .market-hero p{color:#fff!important;max-width:500px!important;font-size:clamp(12px,1.5vw,15px)!important;line-height:1.55!important;text-shadow:0 2px 12px #0009!important}
+#marketplace .market-hero .market-hero-art{display:none!important}
+#marketplace .market-category-hero-media{position:absolute!important;z-index:-1!important;inset:0!important;display:block!important;overflow:hidden!important;border-radius:inherit!important;background:#27251f!important}
+#marketplace .market-category-hero-track{display:flex!important;width:400%!important;height:100%!important;animation:alMarketHeroDrift 24s ease-in-out infinite!important}
+#marketplace .market-category-hero-slide{position:relative!important;flex:0 0 25%!important;width:25%!important;height:100%!important;overflow:hidden!important}
+#marketplace .market-category-hero-slide img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 52%!important;filter:saturate(.94)!important}
+#marketplace .market-category-hero-shade{position:absolute!important;z-index:1!important;inset:0!important;background:linear-gradient(90deg,#090a08d9 0%,#090a08a6 42%,#090a0830 100%),linear-gradient(0deg,#090a0870,transparent 70%)!important;pointer-events:none!important}
+@keyframes alMarketHeroDrift{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(-25%)}50%,70%{transform:translateX(-50%)}75%,95%{transform:translateX(-75%)}100%{transform:translateX(0)}}
+#marketplace .market-category-chips{display:flex!important;gap:9px!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;padding:3px 1px 12px!important;margin:13px 0 7px!important;-webkit-overflow-scrolling:touch!important}
+#marketplace .market-category-chips::-webkit-scrollbar{display:none!important}
+#marketplace .market-category-chip{flex:0 0 auto!important;border:1px solid #e8dfc5!important;border-radius:999px!important;background:#fff!important;color:#24231e!important;padding:10px 15px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 3px 10px #1717140a!important;transition:transform .2s ease,background .2s ease,border-color .2s ease!important}
+#marketplace .market-category-chip:active{transform:scale(.96)!important}
+#marketplace .market-category-chip.active{background:#171714!important;border-color:#171714!important;color:#ffc400!important;box-shadow:0 6px 16px #17171420!important}
+#marketplace .market-actions{margin-top:13px!important}
+#marketplace .market-action{border-radius:17px!important;box-shadow:0 7px 20px #1717140d!important}
+#marketplace .market-search{border-radius:17px!important;padding:10px!important;background:#fff!important;box-shadow:0 7px 22px #1717140c!important}
+#marketplace .market-search input,#marketplace .market-search select{min-height:44px!important;border-radius:11px!important;background:#faf9f5!important;border:1px solid #eee9dc!important}
+#marketplace .market-filters{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin:10px 0 16px!important}
+#marketplace .market-filters label{flex:1 1 130px!important;background:#fff!important;border:1px solid #eee8d8!important;border-radius:12px!important;padding:10px!important;font-size:10px!important}
+#marketplace .market-grid{gap:14px!important}
+#marketplace .market-card{border-radius:18px!important;border:1px solid #eee8d8!important;box-shadow:0 7px 20px #1717140d!important;transition:transform .22s ease,box-shadow .22s ease!important}
+#marketplace .market-card:active{transform:scale(.985)!important}
+#marketplace .market-card img,#marketplace .market-card-art{height:clamp(132px,19vw,190px)!important}
+#marketplace .market-card-info{padding:13px!important}
+#marketplace .market-card-info h3{font-size:14px!important;line-height:1.3!important}
+#marketplace .market-card-price{font-size:16px!important;color:#755800!important}
+#marketplace .market-card-foot button{border-radius:10px!important;padding:10px 13px!important;font-size:10px!important}
+#marketplace .market-heading{margin:22px 2px 13px!important}
+#marketplace[data-category="Rent"] .market-hero{background-image:none!important}
+#marketplace[data-category="Hotels"] .market-hero{background-image:none!important}
+@media(max-width:600px){
+ #marketplace .market-hero{min-height:220px!important;height:220px!important;border-radius:20px!important;padding:19px!important;margin:13px 0 12px!important}
+ #marketplace .market-hero h1{font-size:29px!important;max-width:290px!important}
+ #marketplace .market-hero p{font-size:11px!important;max-width:290px!important}
+ #marketplace .market-category-hero-slide img{object-position:center!important}
+ #marketplace .market-category-chips{margin:10px 0 5px!important;gap:8px!important}
+ #marketplace .market-category-chip{padding:9px 13px!important;font-size:10px!important}
+ #marketplace .market-grid{gap:10px!important}
+ #marketplace .market-card img,#marketplace .market-card-art{height:132px!important}
+ #marketplace .market-card-info{padding:10px!important}
+ #marketplace .market-card-info h3{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#marketplace .market-category-hero-track{animation:none!important}#marketplace .market-card,#marketplace .market-category-chip{transition:none!important}}
+</style>
+<script id="alegn-rent-hotels-premium-layout-script">
+(function(){
+ const imageSets={
+  Rent:[
+   ['Modern house exterior','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85'],
+   ['Contemporary living room','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85'],
+   ['Luxury car rental','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85'],
+   ['Modern apartment interior','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85']
+  ],
+  Hotels:[
+   ['Luxury hotel exterior and pool','https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85'],
+   ['Elegant hotel guest room','https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85'],
+   ['Resort swimming pool','https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85'],
+   ['Modern hotel lobby','https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=85']
+  ]
+ };
+ const chipSets={
+  Rent:['All rentals','House rent','Car rent','Apartment rent','Other rent'],
+  Hotels:['All stays','Hotel','Guest house','Resort','Lodge','Room / Apartment']
+ };
+ function render(){
+  const page=document.getElementById('marketplace'),hero=document.getElementById('marketHero');
+  if(!page||!hero)return;
+  const category=page.dataset.category||'';
+  const active=!!imageSets[category];
+  let media=hero.querySelector('.market-category-hero-media');
+  if(!media){media=document.createElement('div');media.className='market-category-hero-media';media.setAttribute('aria-hidden','true');hero.prepend(media);}
+  media.hidden=!active;
+  if(active&&media.dataset.category!==category){
+   media.dataset.category=category;
+   media.innerHTML='<div class="market-category-hero-track">'+imageSets[category].map((item,i)=>'<div class="market-category-hero-slide"><img src="'+item[1]+'" alt="" '+(i===0?'loading="eager" fetchpriority="high"':'loading="lazy"')+'></div>').join('')+'</div><div class="market-category-hero-shade"></div>';
+   media.querySelectorAll('img').forEach(function(img){img.addEventListener('error',function(){console.warn('[ALEGN '+category+' hero] Image failed:',img.src);},{once:true});});
+  }
+  hero.dataset.heroCategory=category;
+  let chips=page.querySelector('.market-category-chips');
+  if(!chips){chips=document.createElement('div');chips.className='market-category-chips';chips.setAttribute('aria-label','Category filters');hero.insertAdjacentElement('afterend',chips);}
+  chips.hidden=!chipSets[category];
+  if(chipSets[category]){
+   const values=chipSets[category];
+   const select=document.getElementById('marketSubcategory');
+   const current=select?select.value:'';
+   const desired=values.map(v=>'<button type="button" class="market-category-chip '+((v==='All rentals'||v==='All stays')&&!current||v===current?'active':'')+'" data-market-filter="'+(v==='All rentals'||v==='All stays'?'':v)+'">'+v+'</button>').join('');
+   if(chips.dataset.category!==category||chips.innerHTML!==desired){chips.dataset.category=category;chips.innerHTML=desired;}
+  }
+ }
+ document.addEventListener('click',function(e){
+  const btn=e.target.closest('.market-category-chip');if(!btn)return;
+  const select=document.getElementById('marketSubcategory');if(!select)return;
+  select.value=btn.dataset.marketFilter||'';
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+  document.querySelectorAll('.market-category-chip').forEach(x=>x.classList.toggle('active',x===btn));
+ });
+ const page=document.getElementById('marketplace');
+ if(page){new MutationObserver(render).observe(page,{attributes:true,attributeFilter:['data-category']});}
+ document.addEventListener('DOMContentLoaded',render);
+ setInterval(render,900);
+ render();
 })();
 </script>
 
