@@ -1710,9 +1710,9 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  function openCategory(cat){
   if(!configs[cat])return;
   const marketHero=$('marketHero');
-  if(cat!=='Fashion'&&marketHero.dataset.fashionBanner==='1'){
+  if(cat!=='Fashion'&&cat!=='Rent'&&(marketHero.dataset.fashionBanner==='1'||marketHero.dataset.rentBanner==='1')){
    marketHero.innerHTML='<div><span class="market-kicker" id="marketKicker">ALEGN MARKETPLACE</span><h1 id="marketTitle">Explore the marketplace</h1><p id="marketIntro">Browse listings from local sellers and service providers.</p></div><div class="market-hero-art" id="marketArt">🛍️</div>';
-   delete marketHero.dataset.fashionBanner;
+   delete marketHero.dataset.fashionBanner;delete marketHero.dataset.rentBanner;
   }
   current=cat;const cfg=configs[cat];showPage('marketplace');
   $('marketTitle').textContent=cfg.title;$('marketIntro').textContent=cfg.intro;$('marketArt').textContent=cfg.art;$('marketPostText').textContent=cfg.post;$('marketExploreText').textContent=cfg.explore;
@@ -1744,6 +1744,20 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
    ];
    const cards=fashionPhotos.map(([label,src])=>'<article class="fashion-premium-card"><img src="'+src+'" alt="'+label+'" loading="lazy"><span>'+label+'</span></article>').join('');
    marketHero.innerHTML='<div class="fashion-premium-window" aria-label="ALEGN Fashion premium photo banner"><div class="fashion-premium-track">'+cards+cards+'</div></div>';
+  }
+  if(cat==='Rent'){
+   marketHero.dataset.rentBanner='1';
+   const rentPhotos=[
+    ['Modern houses','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=85'],
+    ['Stylish apartments','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&auto=format&fit=crop&q=85'],
+    ['City living','https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&auto=format&fit=crop&q=85'],
+    ['Cars for rent','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&auto=format&fit=crop&q=85'],
+    ['Premium vehicles','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop&q=85'],
+    ['Event spaces','https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900&auto=format&fit=crop&q=85'],
+    ['Furnished stays','https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&auto=format&fit=crop&q=85']
+   ];
+   const rentCards=rentPhotos.map(([label,src])=>'<article class="fashion-premium-card"><img src="'+src+'" alt="'+label+'" loading="lazy" decoding="async"><span>'+label+'</span></article>').join('');
+   marketHero.innerHTML='<div class="fashion-premium-window rent-premium-window" aria-label="ALEGN Rent premium photo banner"><div class="fashion-premium-track">'+rentCards+rentCards+'</div></div>';
   }
   $('marketSubcategory').innerHTML='<option value="">All categories</option>'+cfg.cats.map(x=>'<option>'+esc(x)+'</option>').join('');
   const fashionQuick=$('marketFashionQuick');fashionQuick.hidden=cat!=='Fashion'&&cat!=='Rent';
@@ -2206,6 +2220,30 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 
 <style id="alegn-fashion-banner-matched-corners">
 /* Match the outer Fashion banner frame to the photo window corners. */
+<style id="alegn-rent-premium-banner-ui">
+#marketplace #marketHero:has(.rent-premium-window){
+  display:block!important;width:100%!important;min-height:0!important;height:190px!important;
+  padding:0!important;margin:14px 0 18px!important;overflow:hidden!important;
+  border-radius:20px!important;background:#171714!important;
+  box-shadow:0 10px 25px #17171420!important;
+}
+#marketplace #marketHero:has(.rent-premium-window) .rent-premium-window{
+  display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+  overflow:hidden!important;border-radius:inherit!important;background:#171714!important;
+}
+#marketplace #marketHero:has(.rent-premium-window) .fashion-premium-track{
+  height:100%!important;align-items:stretch!important;
+}
+#marketplace #marketHero:has(.rent-premium-window) .fashion-premium-card{
+  height:100%!important;min-height:0!important;border-radius:0!important;
+}
+#marketplace #marketHero:has(.rent-premium-window) .fashion-premium-card img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+@media(max-width:600px){
+ #marketplace #marketHero:has(.rent-premium-window){height:155px!important;border-radius:16px!important}
+}
+</style>
 #marketplace #marketHero:has(.fashion-premium-window){
   display:block!important;width:100%!important;min-height:0!important;
   height:190px!important;padding:0!important;margin:14px 0 18px!important;
