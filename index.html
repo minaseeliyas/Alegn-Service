@@ -2452,3 +2452,45 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 }
 @media(min-width:700px){#home #rail{animation-duration:28s!important}}
 </style>
+
+
+<!-- ALEGN category autoplay: Web Animations API avoids conflicting legacy CSS rules. -->
+<style id="alegn-category-waapi-layout">
+#home #railViewport{overflow:hidden!important;overflow-x:hidden!important;touch-action:pan-y!important}
+#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;gap:8px!important;will-change:transform!important}
+#home #rail .cat{flex:0 0 76px!important;width:76px!important;min-width:76px!important}
+#home #rail .cat[aria-hidden="true"]{display:flex!important;pointer-events:none!important}
+</style>
+<script id="alegn-category-waapi-autoplay">
+(function(){
+ function start(){
+  const rail=document.getElementById('rail'), viewport=document.getElementById('railViewport');
+  if(!rail||!viewport||rail.dataset.waapiReady==='1')return;
+  rail.dataset.waapiReady='1';
+  let motion=null,resumeTimer=0;
+  function build(){
+   if(motion){motion.cancel();motion=null}
+   const originals=Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
+   if(!originals.length)return;
+   Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')==='true').forEach(el=>el.remove());
+   originals.forEach(el=>{const clone=el.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.removeAttribute('id');rail.appendChild(clone)});
+   rail.style.setProperty('animation','none','important');
+   rail.style.setProperty('transform','translate3d(0,0,0)');
+   requestAnimationFrame(()=>{
+    const second=rail.children[originals.length];
+    if(!second)return;
+    const distance=second.offsetLeft-rail.children[0].offsetLeft;
+    if(distance<20)return;
+    motion=rail.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-'+distance+'px,0,0)'}],{duration:Math.max(18000,distance*32),iterations:Infinity,easing:'linear'});
+    motion.play();
+   });
+  }
+  viewport.addEventListener('pointerdown',()=>{if(motion)motion.pause();clearTimeout(resumeTimer)},{passive:true});
+  ['pointerup','pointercancel','touchend','touchcancel','pointerleave','mouseleave'].forEach(type=>viewport.addEventListener(type,()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{if(motion)motion.play()},450),{passive:true}));
+  window.addEventListener('resize',()=>{clearTimeout(resumeTimer);setTimeout(build,180)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!motion)return;if(document.hidden)motion.pause();else motion.play()});
+  build();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
