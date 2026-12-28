@@ -1592,6 +1592,53 @@ if(get()?.access_token)profile();
 })();
 </script>
 
+
+<style id="alegn-page-scroll-recovery">
+html,body{min-height:100%!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+body.al-scroll-locked{overflow:hidden!important}
+</style>
+<script id="alegn-page-scroll-recovery-script">
+(function(){
+  const body=document.body,root=document.documentElement;
+  function openModal(){
+    return Array.from(document.querySelectorAll('.market-modal.open')).some(m=>{
+      const cs=getComputedStyle(m);
+      return cs.display!=='none'&&cs.visibility!=='hidden';
+    });
+  }
+  function syncScroll(){
+    if(openModal()){
+      body.classList.add('al-scroll-locked');
+      body.style.overflow='hidden';
+      return;
+    }
+    body.classList.remove('al-scroll-locked');
+    body.style.removeProperty('overflow');
+    body.style.removeProperty('position');
+    body.style.removeProperty('top');
+    body.style.removeProperty('width');
+    root.style.removeProperty('overflow');
+    root.style.overflowY='auto';
+    body.style.overflowY='auto';
+  }
+  const observer=new MutationObserver(syncScroll);
+  function start(){
+    document.querySelectorAll('.market-modal').forEach(m=>observer.observe(m,{attributes:true,attributeFilter:['class','style','hidden']}));
+    observer.observe(body,{attributes:true,attributeFilter:['style','class']});
+    syncScroll();
+    window.addEventListener('pageshow',syncScroll);
+    window.addEventListener('popstate',()=>setTimeout(syncScroll,0));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncScroll()});
+    document.addEventListener('click',e=>{
+      if(e.target.closest('[onclick*="closeMarket"],[data-close-modal],.market-modal-close'))setTimeout(syncScroll,0);
+    },true);
+    setInterval(()=>{if(!openModal()&&(body.style.overflow==='hidden'||body.classList.contains('al-scroll-locked')))syncScroll()},700);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
