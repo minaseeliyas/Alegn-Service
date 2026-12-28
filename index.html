@@ -723,8 +723,23 @@ rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
   activateCategory(card);
  });
 });
-function animateCategoryRail(now){if(!lastCategoryFrame)lastCategoryFrame=now;const elapsed=Math.min(now-lastCategoryFrame,40);lastCategoryFrame=now;const half=rail.scrollWidth/2;if(half>0&&!window.categoryRailStarted){vp.scrollLeft=0;window.categoryRailStarted=true;}if(!categoryPaused&&half>0){vp.scrollLeft+=elapsed*0.045;if(vp.scrollLeft>=half)vp.scrollLeft-=half;}requestAnimationFrame(animateCategoryRail)}
-requestAnimationFrame(animateCategoryRail);
+// Reliable touch-friendly auto-scroll: use a small interval rather than RAF.
+vp.style.setProperty('overflow-x','auto','important');
+vp.style.setProperty('overflow-y','hidden','important');
+vp.style.setProperty('scroll-behavior','auto','important');
+rail.style.setProperty('display','flex','important');
+rail.style.setProperty('width','max-content','important');
+rail.style.setProperty('flex-wrap','nowrap','important');
+rail.style.setProperty('animation','none','important');
+let categoryAutoScrollTimer=setInterval(()=>{
+ try{
+  if(!document.getElementById('home')?.classList.contains('active')||categoryPaused)return;
+  const half=rail.scrollWidth/2;
+  if(half<=vp.clientWidth)return;
+  const next=vp.scrollLeft+1;
+  vp.scrollLeft=next>=half?0:next;
+ }catch(error){}
+},28);
 document.getElementById('searchForm').addEventListener('submit',e=>{
  e.preventDefault();
  const q=document.getElementById('query').value.trim().toLowerCase();
