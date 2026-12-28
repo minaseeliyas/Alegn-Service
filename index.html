@@ -2158,3 +2158,28 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  setTimeout(mountStatic,900);
 })();
 </script>
+
+<style id="alegn-fashion-banner-matched-corners">
+/* Match the outer Fashion banner frame to the photo window corners. */
+#marketplace #marketHero:has(.fashion-premium-window){
+  display:block!important;width:100%!important;min-height:0!important;
+  height:190px!important;padding:0!important;margin:14px 0 18px!important;
+  overflow:hidden!important;border-radius:20px!important;
+  background:#171714!important;box-shadow:0 10px 25px #17171420!important;
+}
+#marketplace #marketHero:has(.fashion-premium-window) .fashion-premium-window{
+  display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+  overflow:hidden!important;border-radius:inherit!important;box-shadow:none!important;
+}
+#marketplace #marketHero:has(.fashion-premium-window) .fashion-premium-track,
+#marketplace #marketHero:has(.fashion-premium-window) .fashion-premium-card{
+  height:100%!important;min-height:0!important;
+}
+#marketplace #marketHero:has(.fashion-premium-window) .fashion-premium-card{border-radius:0!important;overflow:hidden!important}
+#marketplace #marketHero:has(.fashion-premium-window) .fashion-premium-card img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;
+}
+@media(max-width:600px){
+ #marketplace #marketHero:has(.fashion-premium-window){height:155px!important;border-radius:16px!important}
+}
+</style>
