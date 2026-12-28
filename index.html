@@ -431,11 +431,11 @@ main.wrap{background:transparent}
    <div><span class="market-kicker" id="marketKicker">ALEGN MARKETPLACE</span><h1 id="marketTitle">Explore the marketplace</h1><p id="marketIntro">Browse listings from local sellers and service providers.</p></div>
    <div class="market-hero-art" id="marketArt">🛍️</div>
   </div>
-  <div id="marketFashionQuick" class="fashion-quick" hidden aria-label="Fashion categories"></div>
   <div class="market-actions">
    <button class="market-action primary" id="marketPostBtn" type="button" onclick="openMarketListing()"><span>＋</span><b id="marketPostText">Post a listing</b><small>Share your product or service</small></button>
    <button class="market-action" type="button" onclick="document.getElementById('marketBrowse').scrollIntoView({behavior:'smooth'})"><span>⌕</span><b id="marketExploreText">Explore listings</b><small>Search and filter available listings</small></button>
   </div>
+  <div id="marketFashionQuick" class="fashion-quick" hidden aria-label="Fashion categories"></div>
   <div class="market-search" id="marketBrowse">
    <input id="marketSearch" type="search" placeholder="Search listings..." oninput="renderMarketplace()">
    <select id="marketSubcategory" onchange="renderMarketplace()"><option value="">All categories</option></select>
