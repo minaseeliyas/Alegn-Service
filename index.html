@@ -308,48 +308,12 @@ main.wrap{background:transparent}
 #home #rail .cat .emoji{display:grid!important;width:44px!important;height:44px!important;min-height:44px!important;place-items:center!important;border-radius:13px!important;background:#fff4c8!important;font-size:24px!important}
 #home #rail .cat .cat-label{display:block!important;padding:0!important;font-size:11px!important;text-align:center!important}
 </style>
-<style id="alegn-home-premium-image-visibility-fix">
-#home #premiumWindow.home-premium-carousel{display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#171714!important}
-#home #premiumWindow .home-premium-track{position:relative!important;z-index:1!important;display:flex!important;align-items:stretch!important;height:100%!important}
-#home #premiumWindow .home-premium-slide{position:relative!important;display:block!important;flex-shrink:0!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;background:#171714!important}
-#home #premiumWindow .home-premium-slide::before,#home #premiumWindow .home-premium-slide::after{content:none!important;display:none!important}
-#home #premiumWindow .home-premium-slide>img{position:absolute!important;z-index:2!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important}
-</style>
-<style id="alegn-home-premium-no-crop-fit">
-/* Show each complete banner photo without aggressive cropping or zoom. */
-#home #premiumWindow.home-premium-carousel{
- width:100%!important;height:clamp(180px,42vw,230px)!important;
- aspect-ratio:16/9!important;overflow:hidden!important;background:#f1eee6!important;
-}
-#home #premiumWindow .home-premium-track{height:100%!important;align-items:center!important}
-#home #premiumWindow .home-premium-slide{
- flex:0 0 calc(100vw - 28px)!important;width:calc(100vw - 28px)!important;
- height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;
- background:#f1eee6!important;
-}
-#home #premiumWindow .home-premium-slide>img{
- position:relative!important;inset:auto!important;display:block!important;
- width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;
- object-fit:contain!important;object-position:center!important;background:#f1eee6!important;
-}
-@media(min-width:700px){
- #home #premiumWindow .home-premium-slide{flex-basis:min(1080px,calc(100vw - 32px))!important;width:min(1080px,calc(100vw - 32px))!important}
-}
-</style>
-<style id="alegn-home-banner-final-fit-override">
-/* Final homepage banner override: show the entire photo inside the banner frame. */
-#home #premiumWindow.home-premium-carousel{overflow:hidden!important;box-sizing:border-box!important;background:#eeeae1!important}
-#home #premiumWindow .home-premium-track{height:100%!important;align-items:center!important}
-#home #premiumWindow .home-premium-slide{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;height:100%!important;min-height:0!important;background:#eeeae1!important}
-#home #premiumWindow .home-premium-slide>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important}
-</style>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
 <main class="wrap">
 <section id="home" class="page active">
 <div class="search-area"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form></div>
-<section class="premium-window home-premium-carousel" id="premiumWindow" aria-label="ALEGN marketplace highlights"><div class="premium-track home-premium-track" id="premiumTrack"><article class="premium-slide home-premium-slide" ><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=960&q=72" alt="ALEGN Marketplace" loading="eager"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=960&q=72" alt="Devices & Technology" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=960&q=72" alt="Fashion & Style" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=960&q=72" alt="Home & Living" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=960&q=72" alt="Groceries & Fresh Finds" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=72" alt="Cars & Rentals" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=960&q=72" alt="Business Opportunities" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article></div></section>
 <section class="section"><div class="heading"><h2>Explore categories</h2></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" data-name="Devices"><span class="emoji">📱</span><span class="cat-label">Devices</span></button><button class="cat" data-name="Jobs"><span class="emoji">💼</span><span class="cat-label">Jobs</span></button><button class="cat" data-name="Foods" type="button"><span class="emoji">🍲</span><span class="cat-label">Foods</span></button><button class="cat" data-name="Hotels"><span class="emoji">🏨</span><span class="cat-label">Hotels</span></button><button class="cat" data-name="Fashion"><span class="emoji">👗</span><span class="cat-label">Fashion</span></button><button class="cat" data-name="Rent"><span class="emoji">🏠</span><span class="cat-label">Rent</span></button><button class="cat" data-name="Groceries"><span class="emoji">🛒</span><span class="cat-label">Groceries</span></button><button class="cat" data-name="Devices" aria-hidden="true" tabindex="-1"><span class="emoji">📱</span>Devices</button><button class="cat" data-name="Jobs" aria-hidden="true" tabindex="-1"><span class="emoji">💼</span>Jobs</button><button class="cat" data-name="Foods" aria-hidden="true" tabindex="-1"><span class="emoji">🍲</span>Foods</button><button class="cat" data-name="Hotels" aria-hidden="true" tabindex="-1"><span class="emoji">🏨</span>Hotels</button><button class="cat" data-name="Fashion" aria-hidden="true" tabindex="-1"><span class="emoji">👕</span>Fashion</button><button class="cat" data-name="Rent" aria-hidden="true" tabindex="-1"><span class="emoji">🔑</span>Rent</button><button class="cat" data-name="Groceries" aria-hidden="true" tabindex="-1"><span class="emoji">🛒</span>Groceries</button></div></div></section>
 
 <section class="section product-section"><div class="heading"><div><h2>Special Offers</h2></div><span class="deal-label">LIMITED DEALS</span></div><div class="product-rail" id="offersList"></div></section>
@@ -1231,19 +1195,6 @@ window.applyFoodFilters=function(){
 </style>
 
 
-<style id="alegn-home-seven-image-carousel">
-#home #premiumWindow.home-premium-carousel{display:block!important;width:100%!important;height:clamp(180px,22vw,230px)!important;overflow:hidden!important;border-radius:21px!important;background:#171714!important;position:relative!important}
-#home #premiumWindow .home-premium-track{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;height:100%!important;animation:alegnHomeSevenScroll 42s linear infinite!important;will-change:transform}
-#home #premiumWindow .home-premium-slide{display:block!important;position:relative!important;flex:0 0 min(1080px,calc(100vw - 32px))!important;width:min(1080px,calc(100vw - 32px))!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;background:#171714!important}
-#home #premiumWindow .home-premium-slide::before,#home #premiumWindow .home-premium-slide::after{display:none!important;content:none!important}
-#home #premiumWindow .home-premium-slide>img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;min-width:100%!important;object-fit:cover!important;object-position:center center!important}
-#home #premiumWindow .home-premium-slide .premium-copy,#home #premiumWindow .home-premium-slide button{display:none!important}
-#home #premiumWindow:hover .home-premium-track{animation-play-state:paused!important}
-@keyframes alegnHomeSevenScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:600px){#home #premiumWindow.home-premium-carousel{height:165px!important;border-radius:17px!important}#home #premiumWindow .home-premium-slide{flex-basis:calc(100vw - 28px)!important;width:calc(100vw - 28px)!important}}
-@media(prefers-reduced-motion:reduce){#home #premiumWindow .home-premium-track{animation:none!important}}
-</style>
-
 <script id="alegn-food-entry-single-handler">
 (function(){
  function activateFood(){
@@ -1488,47 +1439,6 @@ if(get()?.access_token)profile();
 <style id="alegn-hide-market-count-labels">#marketplace #marketCount,#marketplace #marketPendingCount{display:none!important}</style>
 
 <!-- ALEGN homepage hero image reliability fix -->
-<style id="alegn-home-hero-image-reliability">
-  #home #premiumWindow .home-premium-slide::before,
-  #home #premiumWindow .home-premium-slide::after{content:none!important;display:none!important;background:none!important}
-  #home #premiumWindow .home-premium-slide{background:#171714!important}
-  #home #premiumWindow .home-premium-slide>img{
-    display:block!important;position:absolute!important;inset:0!important;
-    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-    max-width:100%!important;max-height:100%!important;
-    object-fit:cover!important;object-position:center!important;
-    opacity:1!important;visibility:visible!important;
-  }
-</style>
-<script id="alegn-home-hero-image-fallback">
-(function(){
-  function setupHeroImages(){
-    const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
-    images.forEach(function(img,index){
-      if(img.dataset.heroFallbackBound==='1')return;
-      img.dataset.heroFallbackBound='1';
-      img.addEventListener('error',function(){
-        if(img.dataset.heroFallbackUsed==='1'){
-          console.error('[ALEGN hero] Image and fallback both failed:',img.currentSrc||img.src);
-          return;
-        }
-        img.dataset.heroFallbackUsed='1';
-        const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1600';
-        console.warn('[ALEGN hero] Primary image failed; loading fallback image:',img.currentSrc||img.src);
-        img.src=fallback;
-      });
-      img.addEventListener('load',function(){
-        if(img.naturalWidth>0)console.info('[ALEGN hero] Image loaded:',img.currentSrc||img.src,img.naturalWidth+'x'+img.naturalHeight);
-      },{once:true});
-      if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
-    });
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages);
-  else setupHeroImages();
-})();
-</script>
-
-
 <!-- ALEGN Rent + Hotels premium category experience -->
 <style id="alegn-rent-hotels-premium-layout">
 #marketplace .market-hero{position:relative!important;isolation:isolate!important;min-height:clamp(220px,31vw,310px)!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;padding:clamp(20px,4vw,34px)!important;border-radius:24px!important;background:#171714!important;box-shadow:0 14px 34px #17171420!important}
@@ -1803,68 +1713,6 @@ body.al-scroll-locked{overflow:hidden!important}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('foodOwnerDashboard')?.style.display!=='none'&&session())loadTables()});
 })();
 </script>
-
-
-
-
-<style id="alegn-home-carousel-manual-auto-v2">
-#home #premiumWindow.home-premium-carousel{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important}
-#home #premiumWindow.home-premium-carousel::-webkit-scrollbar{display:none!important}
-#home #premiumWindow .home-premium-track{animation:none!important;transform:none!important;gap:0!important;width:max-content!important;will-change:scroll-position!important;cursor:grab!important}
-#home #premiumWindow .home-premium-track.is-dragging{cursor:grabbing!important}
-#home #premiumWindow .home-premium-slide{scroll-snap-align:start!important;scroll-snap-stop:always!important;flex:0 0 min(1080px,calc(100vw - 32px))!important;width:min(1080px,calc(100vw - 32px))!important}
-@media(max-width:600px){#home #premiumWindow .home-premium-slide{flex-basis:calc(100vw - 28px)!important;width:calc(100vw - 28px)!important}}
-</style>
-<script id="alegn-home-carousel-manual-auto-v2-script">
-(function(){
- const win=document.getElementById('premiumWindow'),track=document.getElementById('premiumTrack');
- if(!win||!track||win.dataset.manualAutoReady)return;
- win.dataset.manualAutoReady='1';
- const originalSlides=Array.from(track.children).slice(0,7);
- if(originalSlides.length!==7)return;
- // Keep a clean seven-image loop; the second set is the seamless wraparound.
- track.innerHTML='';
- originalSlides.forEach((slide)=>track.appendChild(slide));
- originalSlides.forEach((slide)=>{const copy=slide.cloneNode(true);copy.setAttribute('aria-hidden','true');const img=copy.querySelector('img');if(img)img.loading='lazy';track.appendChild(copy)});
- let index=0,timer=null,resumeTimer=null,manual=false;
- const gap=()=>0;
- function width(){return win.clientWidth+gap()}
- function goTo(n,smooth=true){
-  index=n;
-  win.scrollTo({left:n*width(),behavior:smooth?'smooth':'auto'});
- }
- function schedule(){
-  clearTimeout(timer);
-  if(manual)return;
-  timer=setTimeout(()=>{
-   if(index>=6){goTo(7,true);setTimeout(()=>{if(index===7){win.scrollTo({left:0,behavior:'auto'});index=0;schedule()}},650)}
-   else {goTo(index+1,true);schedule()}
-  },3000);
- }
- function userActivity(){
-  manual=true;clearTimeout(timer);clearTimeout(resumeTimer);
-  resumeTimer=setTimeout(()=>{manual=false;const w=width();index=Math.max(0,Math.min(13,Math.round(win.scrollLeft/w)));if(index>=7){win.scrollTo({left:(index-7)*w,behavior:'auto'});index-=7;}schedule()},3000);
- }
- let scrollEnd;
- win.addEventListener('scroll',()=>{
-  clearTimeout(scrollEnd);
-  scrollEnd=setTimeout(()=>{
-   const w=width();let n=Math.round(win.scrollLeft/w);
-   if(n>=7){win.scrollTo({left:(n-7)*w,behavior:'auto'});n-=7;}
-   index=Math.max(0,Math.min(6,n));
-  },120);
- },{passive:true});
- win.addEventListener('touchstart',userActivity,{passive:true});
- win.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){userActivity();track.classList.add('is-dragging');win.dataset.dragX=e.clientX;win.dataset.dragScroll=win.scrollLeft}}, {passive:true});
- win.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&win.dataset.dragX!==undefined){const dx=Number(win.dataset.dragX)-e.clientX;if(Math.abs(dx)>2)win.scrollLeft=Number(win.dataset.dragScroll)+dx}}, {passive:true});
- function endDrag(){delete win.dataset.dragX;delete win.dataset.dragScroll;track.classList.remove('is-dragging')}
- win.addEventListener('pointerup',endDrag);win.addEventListener('pointercancel',endDrag);win.addEventListener('pointerleave',endDrag);
- win.addEventListener('wheel',userActivity,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else{manual=false;schedule()}});
- schedule();
-})();
-</script>
-
 
 
 
@@ -2182,8 +2030,6 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #home .search input::placeholder{color:#89877f}
 #home .search button{min-width:104px;border-radius:13px;box-shadow:0 4px 10px #17171418;transition:transform .18s,box-shadow .18s}
 #home .search button:hover{transform:translateY(-1px);box-shadow:0 7px 15px #17171420}
-#home #premiumWindow.home-premium-carousel{height:205px;margin:0 0 25px;border-radius:23px;box-shadow:0 12px 30px #17171420;outline:1px solid #ffffff70;outline-offset:-1px}
-#home #premiumWindow .home-premium-slide{height:205px!important;min-height:205px!important}
 #home .section{margin:0 0 20px;padding:20px 20px 15px;border:1px solid #fff;border-radius:22px;background:#fffefa;box-shadow:0 8px 24px #1717140b}
 #home .heading{margin:0 0 17px;gap:12px;align-items:center}
 #home .heading h2{font:700 21px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.65px;color:#171714}
@@ -2218,8 +2064,6 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  #home .search-area{padding:14px 0 16px}
  #home .search{height:56px;padding-left:14px;border-radius:16px}
  #home .search button{min-width:78px;padding:0 13px}
- #home #premiumWindow.home-premium-carousel{height:166px;margin-bottom:18px;border-radius:18px}
- #home #premiumWindow .home-premium-slide{height:166px!important;min-height:166px!important}
  #home .section{padding:16px 13px 12px;margin-bottom:15px;border-radius:18px}
  #home .section.product-section{padding:16px 13px 12px;margin-bottom:15px}
  #home .heading{margin-bottom:13px}
@@ -2443,10 +2287,6 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 <!-- ALEGN CATEGORY PHOTO GALLERIES v1 -->
 <style id="alegn-category-photo-galleries-style">
 /* Make every banner image stay neatly inside its rounded banner box. */
-#home #premiumWindow,#marketplace .market-hero,.fashion-premium-window,#food #foodPremiumWindow{width:100%;max-width:100%;overflow:hidden;box-sizing:border-box}
-#home #premiumWindow .premium-track{height:100%}
-#home #premiumWindow .premium-slide{height:100%;min-width:100%;padding:0;overflow:hidden}
-#home #premiumWindow .premium-slide img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center}
 #marketplace .market-hero{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border-radius:20px}
 .fashion-premium-window{height:100%;min-height:180px;border-radius:inherit}
 .fashion-premium-track{height:100%;align-items:stretch}
