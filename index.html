@@ -2465,39 +2465,65 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 (function(){
  function start(){
   const rail=document.getElementById('rail'),viewport=document.getElementById('railViewport');
-  if(!rail||!viewport||rail.dataset.waapiReady==='2')return;
-  rail.dataset.waapiReady='2';
-  let animation=null,resumeTimer=null,resizeTimer=null;
+  if(!rail||!viewport||rail.dataset.waapiReady==='3')return;
+  rail.dataset.waapiReady='3';
+  let animation=null,resumeTimer=null,resizeTimer=null,distance=0,drag=null,dragged=false,currentLeft=0;
+  function readLeft(){return parseFloat(getComputedStyle(rail).left)||0}
+  function cancelAtCurrent(){currentLeft=readLeft();if(animation){animation.cancel();animation=null}rail.style.left=currentLeft+'px'}
+  function runFrom(position){
+   if(!distance)return;
+   if(animation){animation.cancel();animation=null}
+   const remaining=Math.max(0,position+distance);
+   if(remaining<=1){position=0}
+   rail.style.left=position+'px';
+   const duration=Math.max(18000,distance*35)*(Math.max(1,distance+position)/distance);
+   animation=rail.animate([{left:position+'px'},{left:(-distance)+'px'}],{duration,iterations:1,easing:'linear'});
+   animation.onfinish=()=>{rail.style.left='0px';runFrom(0)};
+  }
   function build(){
    if(animation){animation.cancel();animation=null}
    rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(el=>el.remove());
    const originals=[...rail.children].filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
    if(originals.length<2)return;
-   originals.forEach(el=>{
-    const clone=el.cloneNode(true);
-    clone.setAttribute('aria-hidden','true');clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-    rail.appendChild(clone);
-   });
+   originals.forEach(el=>{const clone=el.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));rail.appendChild(clone)});
    rail.style.setProperty('position','relative','important');
-   rail.style.removeProperty('left');
+   rail.style.setProperty('left','0px','important');
    rail.style.setProperty('animation','none','important');
    requestAnimationFrame(()=>{
     const first=rail.children[0],second=rail.children[originals.length];
     if(!first||!second)return;
-    const distance=second.offsetLeft-first.offsetLeft;
+    distance=second.offsetLeft-first.offsetLeft;
     if(!Number.isFinite(distance)||distance<30)return;
-    animation=rail.animate(
-     [{left:'0px'},{left:(-distance)+'px'}],
-     {duration:Math.max(18000,distance*35),iterations:Infinity,easing:'linear'}
-    );
-    animation.play();
+    runFrom(0);
    });
   }
-  const pause=()=>{if(animation)animation.pause();clearTimeout(resumeTimer)};
-  const resume=()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{if(animation&&!document.hidden)animation.play()},450)};
-  viewport.addEventListener('pointerdown',pause,{passive:true});
-  ['pointerup','pointercancel','touchend','touchcancel','pointerleave','mouseleave'].forEach(t=>viewport.addEventListener(t,resume,{passive:true}));
+  function onDown(e){
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   clearTimeout(resumeTimer);dragged=false;
+   drag={x:e.clientX,y:e.clientY,left:readLeft(),id:e.pointerId};
+  }
+  function onMove(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!dragged&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){
+    dragged=true;cancelAtCurrent();drag.left=currentLeft;
+    try{viewport.setPointerCapture(e.pointerId)}catch(_){}
+   }
+   if(dragged){
+    const next=drag.left+dx;
+    rail.style.left=Math.max(-distance,Math.min(0,next))+'px';
+   }
+  }
+  function onUp(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   if(dragged){currentLeft=readLeft();runFrom(currentLeft)}
+   else {clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{if(animation&&!document.hidden)animation.play()},300)}
+   drag=null;
+  }
+  viewport.style.touchAction='pan-y';
+  viewport.addEventListener('pointerdown',onDown,{passive:true});
+  viewport.addEventListener('pointermove',onMove,{passive:true});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>viewport.addEventListener(t,onUp,{passive:true}));
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,250)},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!animation)return;document.hidden?animation.pause():animation.play()});
   build();
