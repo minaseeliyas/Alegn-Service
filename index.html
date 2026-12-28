@@ -1488,7 +1488,7 @@ if(get()?.access_token)profile();
 #marketplace .market-hero h1{color:#fff!important;font-size:clamp(28px,4.5vw,44px)!important;line-height:1.02!important;letter-spacing:-1.2px!important;text-shadow:0 3px 18px #0008!important;margin:12px 0 9px!important}
 #marketplace .market-hero p{color:#fff!important;max-width:500px!important;font-size:clamp(12px,1.5vw,15px)!important;line-height:1.55!important;text-shadow:0 2px 12px #0009!important}
 #marketplace .market-hero .market-hero-art{display:none!important}
-#marketplace .market-category-hero-media{position:absolute!important;z-index:-1!important;inset:0!important;display:block!important;overflow:hidden!important;border-radius:inherit!important;background:#27251f!important}
+#marketplace .market-category-hero-media[hidden]{display:none!important}\n#marketplace .market-category-hero-media{position:absolute!important;z-index:0!important;inset:0!important;display:block!important;overflow:hidden!important;border-radius:inherit!important;background:#27251f!important}
 #marketplace .market-category-hero-track{display:flex!important;width:400%!important;height:100%!important;animation:alMarketHeroDrift 24s ease-in-out infinite!important}
 #marketplace .market-category-hero-slide{position:relative!important;flex:0 0 25%!important;width:25%!important;height:100%!important;overflow:hidden!important}
 #marketplace .market-category-hero-slide img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 52%!important;filter:saturate(.94)!important}
@@ -1553,7 +1553,9 @@ if(get()?.access_token)profile();
  function render(){
   const page=document.getElementById('marketplace'),hero=document.getElementById('marketHero');
   if(!page||!hero)return;
-  const category=page.dataset.category||'';
+  const kicker=document.getElementById('marketKicker');
+  const category=(kicker&&kicker.textContent||'').replace(/^ALEGN\\s*/i,'').trim()||page.dataset.category||'';
+  page.dataset.category=category;
   const active=!!imageSets[category];
   let media=hero.querySelector('.market-category-hero-media');
   if(!media){media=document.createElement('div');media.className='market-category-hero-media';media.setAttribute('aria-hidden','true');hero.prepend(media);}
