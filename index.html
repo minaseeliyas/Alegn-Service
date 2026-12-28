@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFC900"><meta name="description" content="ALEGN — Ethiopia's marketplace.">
 <title>ALEGN — Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preconnect" href="https://images.pexels.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preconnect" href="https://images.pexels.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--y:#ffc400;--ink:#171714;--muted:#77766f;--line:#eae9e3;--paper:#ffc400;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;padding-bottom:86px}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}.top{height:68px;width:100%;padding:0 max(16px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;background:#171714}.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 24px 'Space Grotesk';letter-spacing:-1px}.mark{width:36px;height:36px;border-radius:11px;background:var(--y);display:grid;place-items:center;font-size:21px}.account,.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 15px;font-weight:700;font-size:13px}.account{background:var(--y);border-color:var(--y);color:#171714}.page{display:none}.page.active{display:block}.search-area{padding:13px 0 18px}.search{height:59px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;padding:7px 8px 7px 17px;box-shadow:0 8px 26px #17171408}.search .glass{font-size:22px;color:#777;margin-right:11px}.search input{flex:1;min-width:0;border:0;outline:0;font-size:14px}.primary{background:var(--y);border:0;border-radius:11px;padding:13px 18px;font-weight:800}.search button{height:44px;padding:0 20px}.premium-window{overflow:hidden;border-radius:21px;background:#171714}.premium-track{display:flex;width:max-content;animation:premium-left 26s linear infinite reverse}.premium-slide{position:relative;width:min(1080px,calc(100vw - 32px));height:180px;min-height:0;padding:0;display:block;overflow:hidden;background:#171714;isolation:isolate}.premium-slide::after{content:'';position:absolute;z-index:0;inset:0;width:100%;height:100%;border-radius:0;background:url('https://www.habeshabiz.com/assets/start-amazon-business-habesha-CUmfgVm2.jpg') center/cover no-repeat;box-shadow:none}.premium-copy,.premium-slide button{display:none!important}.premium-copy{position:relative;z-index:1;max-width:520px}.premium-copy{max-width:520px}.premium-slide button{flex-shrink:0;background:#171714;color:#ffc400}.premium-track:hover{animation-play-state:paused}@keyframes premium-left{to{transform:translateX(-50%)}}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#171714;font-weight:800}.premium-slide h1{font:700 clamp(20px,2.6vw,27px)/1.08 'Space Grotesk';letter-spacing:-1px;margin:5px 0 4px}.premium-slide p{color:#403600;font-size:12px;margin:0;max-width:440px;line-height:1.35}.premium button{position:relative;z-index:1;flex-shrink:0}.section{padding:28px 0 45px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.heading h2,.page-title{font:700 23px 'Space Grotesk';letter-spacing:-.6px;margin:0}.heading span,.muted{font-size:12px;color:var(--muted)}.rail-viewport{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}.rail-viewport::-webkit-scrollbar{display:none}.rail{display:flex;gap:12px;width:max-content;animation:none;padding:4px 2px 12px;will-change:auto;touch-action:pan-x;user-select:none;-webkit-user-select:none}.rail.paused{animation:none}.cat{width:118px;min-height:108px;border:1px solid var(--line);background:#fff;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-size:12px;font-weight:800;transition:.2s}.cat:hover,.cat.selected{border:2px solid var(--y);background:#fff9df;transform:translateY(-2px)}.emoji{width:46px;height:46px;border-radius:14px;background:#fff4c8;display:grid;place-items:center;font-size:23px}.hint{font-size:11px;color:#92918a;margin:7px 2px}
 .product-section{padding-top:7px;padding-bottom:28px}.deal-label{background:#171714;color:#ffc400;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.7px}.product-rail{display:flex;gap:13px;overflow-x:auto;padding:3px 2px 13px;scroll-snap-type:x mandatory;scrollbar-width:none}.product-rail::-webkit-scrollbar{display:none}.product-card{flex:0 0 205px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-snap-align:start;cursor:pointer;transition:transform .18s,border-color .18s}.product-card:hover{transform:translateY(-3px);border-color:#e4c34d}.product-art{height:145px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#fff1b5,#f8d95e);font-size:58px}.product-art.blue{background:linear-gradient(145deg,#dcecff,#a9cafa)}.product-art.pink{background:linear-gradient(145deg,#ffe1e8,#f7b6c6)}.product-art.green{background:linear-gradient(145deg,#e0f3dc,#a9d6a2)}.product-art.dark{background:linear-gradient(145deg,#e5e3df,#bdbab2)}.product-badge{position:absolute;top:10px;left:10px;background:#171714;color:#ffc400;padding:6px 8px;border-radius:7px;font-size:9px;font-weight:800}.product-heart{position:absolute;top:8px;right:8px;width:31px;height:31px;border:0;border-radius:50%;background:#ffffffdf;font-size:17px}.product-info{padding:11px 12px 13px}.product-info h3{font-size:13px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-price{font:700 15px 'Space Grotesk';color:#171714}.product-old{font-size:10px;color:#96948c;text-decoration:line-through;margin-left:6px}.product-location{font-size:10px;color:var(--muted);margin-top:6px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product-grid .product-card{width:100%;flex:auto}.product-grid .product-art{height:155px}.product-grid .product-card{cursor:pointer}
@@ -1526,29 +1526,25 @@ if(get()?.access_token)profile();
 </style>
 <script id="alegn-home-hero-image-fallback">
 (function(){
-  function setupHeroImages(){
-    const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
-    images.forEach(function(img,index){
-      if(img.dataset.heroFallbackBound==='1')return;
-      img.dataset.heroFallbackBound='1';
-      img.addEventListener('error',function(){
-        if(img.dataset.heroFallbackUsed==='1'){
-          console.error('[ALEGN hero] Image and fallback both failed:',img.currentSrc||img.src);
-          return;
-        }
-        img.dataset.heroFallbackUsed='1';
-        const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1600';
-        console.warn('[ALEGN hero] Primary image failed; loading fallback image:',img.currentSrc||img.src);
-        img.src=fallback;
-      });
-      img.addEventListener('load',function(){
-        if(img.naturalWidth>0)console.info('[ALEGN hero] Image loaded:',img.currentSrc||img.src,img.naturalWidth+'x'+img.naturalHeight);
-      },{once:true});
-      if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
-    });
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages);
-  else setupHeroImages();
+ function setupHeroImages(){
+  const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
+  images.forEach(function(img,index){
+   if(img.dataset.heroFallbackBound==='1')return;
+   img.dataset.heroFallbackBound='1';
+   function useFallback(){
+    if(img.dataset.heroFallbackUsed==='1')return;
+    img.dataset.heroFallbackUsed='1';
+    const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1200';
+    img.src=fallback;
+   }
+   img.addEventListener('error',useFallback);
+   if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
+   // The first image can fail before this late inline script attaches its listener.
+   if(img.complete&&img.naturalWidth===0)useFallback();
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages,{once:true});
+ else setupHeroImages();
 })();
 </script>
 
