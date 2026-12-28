@@ -306,6 +306,28 @@ main.wrap{background:transparent}
 #home #premiumWindow .home-premium-slide::before,#home #premiumWindow .home-premium-slide::after{content:none!important;display:none!important}
 #home #premiumWindow .home-premium-slide>img{position:absolute!important;z-index:2!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important}
 </style>
+
+<style id="alegn-home-premium-no-crop-fit">
+/* Show each complete banner photo without aggressive cropping or zoom. */
+#home #premiumWindow.home-premium-carousel{
+ width:100%!important;height:clamp(180px,42vw,230px)!important;
+ aspect-ratio:16/9!important;overflow:hidden!important;background:#f1eee6!important;
+}
+#home #premiumWindow .home-premium-track{height:100%!important;align-items:center!important}
+#home #premiumWindow .home-premium-slide{
+ flex:0 0 calc(100vw - 28px)!important;width:calc(100vw - 28px)!important;
+ height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ background:#f1eee6!important;
+}
+#home #premiumWindow .home-premium-slide>img{
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;
+ object-fit:contain!important;object-position:center!important;background:#f1eee6!important;
+}
+@media(min-width:700px){
+ #home #premiumWindow .home-premium-slide{flex-basis:min(1080px,calc(100vw - 32px))!important;width:min(1080px,calc(100vw - 32px))!important}
+}
+</style>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
