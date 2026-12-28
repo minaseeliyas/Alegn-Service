@@ -245,6 +245,20 @@ main.wrap{background:transparent}
 .page.active{background:transparent}
 .section,.product-section{background:transparent}
 </style>
+<style id="alegn-fashion-premium-banner">
+#marketHero:has(.fashion-premium-window){display:block!important;padding:0!important;margin:14px 0 18px!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.fashion-premium-window{width:100%;overflow:hidden;border-radius:20px;background:#171714;box-shadow:0 10px 25px #17171420}
+.fashion-premium-track{display:flex;gap:12px;width:max-content;padding:0;animation:fashion-premium-scroll 42s linear infinite}
+.fashion-premium-window:hover .fashion-premium-track{animation-play-state:paused}
+.fashion-premium-card{position:relative;flex:0 0 clamp(210px,27vw,290px);height:190px;overflow:hidden;border-radius:0;background:#eee}
+.fashion-premium-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.fashion-premium-card:hover img{transform:scale(1.06)}
+.fashion-premium-card:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0009)}
+.fashion-premium-card span{position:absolute;z-index:1;left:13px;bottom:12px;color:#fff;font-size:12px;font-weight:800;text-shadow:0 1px 4px #0008}
+@keyframes fashion-premium-scroll{to{transform:translateX(-50%)}}
+@media(max-width:600px){.fashion-premium-window{border-radius:16px}.fashion-premium-track{gap:9px;animation-duration:36s}.fashion-premium-card{flex-basis:190px;height:155px}}
+@media(prefers-reduced-motion:reduce){.fashion-premium-track{animation:none}}
+</style>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
@@ -1624,10 +1638,29 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  }
  function openCategory(cat){
   if(!configs[cat])return;
+  const marketHero=$('marketHero');
+  if(cat!=='Fashion'&&marketHero.dataset.fashionBanner==='1'){
+   marketHero.innerHTML='<div><span class="market-kicker" id="marketKicker">ALEGN MARKETPLACE</span><h1 id="marketTitle">Explore the marketplace</h1><p id="marketIntro">Browse listings from local sellers and service providers.</p></div><div class="market-hero-art" id="marketArt">🛍️</div>';
+   delete marketHero.dataset.fashionBanner;
+  }
   current=cat;const cfg=configs[cat];showPage('marketplace');
   $('marketTitle').textContent=cfg.title;$('marketIntro').textContent=cfg.intro;$('marketArt').textContent=cfg.art;$('marketPostText').textContent=cfg.post;$('marketExploreText').textContent=cfg.explore;
   $('marketListingsHeading').textContent=cat==='Hotels'?'Featured stays':cat==='Rent'?'Available rentals':cat==='Groceries'?'Fresh essentials':'Available '+cat.toLowerCase();
   $('marketKicker').textContent='ALEGN '+cat.toUpperCase();
+  if(cat==='Fashion'){
+   marketHero.dataset.fashionBanner='1';
+   const fashionPhotos=[
+    ['Women’s style','https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&auto=format&fit=crop&q=85'],
+    ['Streetwear','https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900&auto=format&fit=crop&q=85'],
+    ['Shoes','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=85'],
+    ['Modern outfits','https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=900&auto=format&fit=crop&q=85'],
+    ['Bags & style','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&auto=format&fit=crop&q=85'],
+    ['Beauty','https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&auto=format&fit=crop&q=85'],
+    ['Menswear','https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=900&auto=format&fit=crop&q=85']
+   ];
+   const cards=fashionPhotos.map(([label,src])=>'<article class="fashion-premium-card"><img src="'+src+'" alt="'+label+'" loading="lazy"><span>'+label+'</span></article>').join('');
+   marketHero.innerHTML='<div class="fashion-premium-window" aria-label="ALEGN Fashion premium photo banner"><div class="fashion-premium-track">'+cards+cards+'</div></div>';
+  }
   $('marketSubcategory').innerHTML='<option value="">All categories</option>'+cfg.cats.map(x=>'<option>'+esc(x)+'</option>').join('');
   const fashionQuick=$('marketFashionQuick');fashionQuick.hidden=cat!=='Fashion';
   if(cat==='Fashion'){fashionQuick.innerHTML=['All','Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'].map(x=>'<button type="button" class="fashion-chip'+(x==='All'?' active':'')+'" data-fashion="'+esc(x)+'">'+(x==='All'?'All':x)+'</button>').join('');fashionQuick.querySelectorAll('.fashion-chip').forEach(btn=>btn.addEventListener('click',()=>{fashionQuick.querySelectorAll('.fashion-chip').forEach(b=>b.classList.toggle('active',b===btn));$('marketSubcategory').value=btn.dataset.fashion==='All'?'':btn.dataset.fashion;renderMarketplace()}));}
