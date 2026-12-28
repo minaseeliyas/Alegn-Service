@@ -1693,11 +1693,24 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
    const fashionPhotos=[
     ['Women’s style','https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&auto=format&fit=crop&q=85'],
     ['Streetwear','https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900&auto=format&fit=crop&q=85'],
-    ['Shoes','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=85'],
+    ['Sneakers','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=85'],
     ['Modern outfits','https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=900&auto=format&fit=crop&q=85'],
     ['Bags & style','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&auto=format&fit=crop&q=85'],
     ['Beauty','https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&auto=format&fit=crop&q=85'],
-    ['Menswear','https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=900&auto=format&fit=crop&q=85']
+    ['Menswear','https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=900&auto=format&fit=crop&q=85'],
+    ['Runway looks','https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&auto=format&fit=crop&q=85'],
+    ['Everyday fashion','https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&auto=format&fit=crop&q=85'],
+    ['Fashion portraits','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&auto=format&fit=crop&q=85'],
+    ['Dresses','https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=900&auto=format&fit=crop&q=85'],
+    ['New arrivals','https://images.unsplash.com/photo-1551232864-1efff7d5b7b2?w=900&auto=format&fit=crop&q=85'],
+    ['Jackets','https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=900&auto=format&fit=crop&q=85'],
+    ['Outerwear','https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900&auto=format&fit=crop&q=85'],
+    ['Accessories','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&auto=format&fit=crop&q=85'],
+    ['Footwear','https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=900&auto=format&fit=crop&q=85'],
+    ['Casual looks','https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&auto=format&fit=crop&q=85'],
+    ['Seasonal style','https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&auto=format&fit=crop&q=85'],
+    ['Urban fashion','https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&auto=format&fit=crop&q=85'],
+    ['Chic outfits','https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=900&auto=format&fit=crop&q=85']
    ];
    const cards=fashionPhotos.map(([label,src])=>'<article class="fashion-premium-card"><img src="'+src+'" alt="'+label+'" loading="lazy"><span>'+label+'</span></article>').join('');
    marketHero.innerHTML='<div class="fashion-premium-window" aria-label="ALEGN Fashion premium photo banner"><div class="fashion-premium-track">'+cards+cards+'</div></div>';
