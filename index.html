@@ -378,6 +378,7 @@ main.wrap{background:transparent}
    <div><span class="market-kicker" id="marketKicker">ALEGN MARKETPLACE</span><h1 id="marketTitle">Explore the marketplace</h1><p id="marketIntro">Browse listings from local sellers and service providers.</p></div>
    <div class="market-hero-art" id="marketArt">🛍️</div>
   </div>
+  <div id="marketFashionQuick" class="fashion-quick" hidden aria-label="Fashion categories"></div>
   <div class="market-actions">
    <button class="market-action primary" id="marketPostBtn" type="button" onclick="openMarketListing()"><span>＋</span><b id="marketPostText">Post a listing</b><small>Share your product or service</small></button>
    <button class="market-action" type="button" onclick="document.getElementById('marketBrowse').scrollIntoView({behavior:'smooth'})"><span>⌕</span><b id="marketExploreText">Explore listings</b><small>Search and filter available listings</small></button>
@@ -411,6 +412,12 @@ main.wrap{background:transparent}
 </div>
 <style id="alegn-marketplace-categories-v1">
 #marketplace{background:#ffc400;min-height:100vh;padding-bottom:100px}
+#marketFashionQuick{display:flex;gap:9px;overflow-x:auto;padding:14px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#marketFashionQuick::-webkit-scrollbar{display:none}
+#marketFashionQuick[hidden]{display:none!important}
+#marketFashionQuick .fashion-chip{flex:0 0 auto;border:1px solid #17171430;background:#fff8dc;color:#171714;border-radius:999px;padding:10px 17px;font-weight:700;font-size:13px;white-space:nowrap;transition:background .18s,transform .18s}
+#marketFashionQuick .fashion-chip:active{transform:scale(.96)}
+#marketFashionQuick .fashion-chip.active{background:#171714;color:#ffc900;border-color:#171714}
 #marketplace .market-shell{max-width:1040px;padding-top:16px}
 .market-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#171714;color:#fff;border-radius:23px;padding:26px;margin:16px 0}
 .market-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#ffc400}
@@ -1597,7 +1604,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   Hotels:{title:'Hotels & Stays',intro:'Discover hotels, guest houses, resorts, lodges and rooms. Compare locations, amenities and nightly rates.',art:'🏨',post:'List your hotel',explore:'Explore hotels',cats:['Hotel','Guest house','Resort','Lodge','Room / Apartment'],unit:['Per night','Per room','Per person'],samples:[
    ['Capital View Hotel','Hotel','4,500','Bole, Addis Ababa','🏨'],['Sunrise Boutique Hotel','Hotel','3,800','Kazanchis, Addis Ababa','🛎️'],['Lakeside Resort','Resort','5,200','Hawassa, Ethiopia','🌴']
   ]},
-  Fashion:{title:'Fashion & Beauty',intro:'Find clothing, shoes, bags, accessories and beauty products from local sellers.',art:'👗',post:'Sell fashion items',explore:'Explore fashion',cats:['Women','Men','Shoes','Bags','Accessories','Beauty'],unit:['Per item','Per set'],samples:[
+  Fashion:{title:'Fashion & Beauty',intro:'Find clothing, shoes, bags, accessories and beauty products from local sellers.',art:'👗',post:'Sell fashion items',explore:'Explore fashion',cats:['Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'],unit:['Per item','Per set'],samples:[
    ['Women’s casual dress','Women','1,350','Piazza, Addis Ababa','👗'],['Classic sneakers','Shoes','2,100','Piazza, Addis Ababa','👟'],['Minimalist handbag','Bags','1,750','Kazanchis, Addis Ababa','👜']
   ]},
   Rent:{title:'Rent spaces, vehicles & equipment',intro:'Find homes, rooms, cars, cameras, microphones, speakers and event equipment to rent.',art:'🔑',post:'List an item for rent',explore:'Explore rentals',cats:['House / Apartment','Car','Camera','Microphone','Speaker','Event equipment','Other'],unit:['Per hour','Per day','Per week','Per month'],samples:[
@@ -1622,6 +1629,8 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   $('marketListingsHeading').textContent=cat==='Hotels'?'Featured stays':cat==='Rent'?'Available rentals':cat==='Groceries'?'Fresh essentials':'Available '+cat.toLowerCase();
   $('marketKicker').textContent='ALEGN '+cat.toUpperCase();
   $('marketSubcategory').innerHTML='<option value="">All categories</option>'+cfg.cats.map(x=>'<option>'+esc(x)+'</option>').join('');
+  const fashionQuick=$('marketFashionQuick');fashionQuick.hidden=cat!=='Fashion';
+  if(cat==='Fashion'){fashionQuick.innerHTML=['All','Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'].map(x=>'<button type="button" class="fashion-chip'+(x==='All'?' active':'')+'" data-fashion="'+esc(x)+'">'+(x==='All'?'All':x)+'</button>').join('');fashionQuick.querySelectorAll('.fashion-chip').forEach(btn=>btn.addEventListener('click',()=>{fashionQuick.querySelectorAll('.fashion-chip').forEach(b=>b.classList.toggle('active',b===btn));$('marketSubcategory').value=btn.dataset.fashion==='All'?'':btn.dataset.fashion;renderMarketplace()}));}
   $('marketSearch').value='';$('marketExtraFilters').innerHTML=cat==='Hotels'?'<label>Check-in <input id="marketDateIn" type="date"></label><label>Check-out <input id="marketDateOut" type="date"></label><label>Guests <select id="marketGuests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></label>':cat==='Rent'?'<label>From ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>To ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':cat==='Devices'||cat==='Fashion'||cat==='Groceries'?'<label>Min price ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>Max price ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':'';
   $('marketOwnerPanel').hidden=!userListings.some(x=>x.cat===cat);renderMarketplace();
  }
