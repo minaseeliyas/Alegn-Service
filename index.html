@@ -379,7 +379,7 @@ main.wrap{background:transparent}
 
 <section class="section product-section"><div class="heading"><div><h2>Special Offers</h2></div><span class="deal-label">LIMITED DEALS</span></div><div class="product-rail" id="offersList"></div></section>
 <section class="section product-section"><div class="heading"><div><h2>New Arrivals</h2><span>Fresh finds just added</span></div><span>See what's new ↗</span></div><div class="product-rail" id="arrivalsList"></div></section>
-<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>30 demo items</span></div><div class="product-grid" id="allProductsList"></div></section>
+<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>8 featured items</span></div><div class="product-grid" id="allProductsList"></div></section>
 </section>
 
 <section id="food" class="page">
@@ -657,7 +657,7 @@ all:[
 ]
 };
 function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img decoding="async" class="product-photo" src="'+p.i+'" alt="'+p.n+'" loading="lazy" onerror="this.remove()"><span class="product-emoji">'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
-function renderProducts(){document.getElementById('offersList').innerHTML=productSets.offers.map(productCard).join('');document.getElementById('arrivalsList').innerHTML=productSets.arrivals.map(productCard).join('');document.getElementById('allProductsList').innerHTML=productSets.all.map(productCard).join('')}
+function renderProducts(){document.getElementById('offersList').innerHTML=productSets.offers.map(productCard).join('');document.getElementById('arrivalsList').innerHTML=productSets.arrivals.map(productCard).join('');document.getElementById('allProductsList').innerHTML=productSets.all.slice(0,8).map(productCard).join('')}
 function openProduct(name){notify(name+' · Demo product preview. Seller details and checkout will be connected later.')}
 
 const demoJobs=[['Social Media Manager','Brightpath','Addis Ababa · Full-time','Marketing'],['Junior Web Developer','TechBridge','Remote · Full-time','Technology'],['Sales Representative','Ethio Trade','Addis Ababa · Contract','Sales'],['Graphic Designer','Creative Hub','Hybrid · Part-time','Design'],['Customer Support Officer','Unity Services','Addis Ababa · Full-time','Customer Service']];
