@@ -332,6 +332,23 @@ main.wrap{background:transparent}
 #marketplace .market-hero{min-height:150px!important;height:auto!important}
 @media(max-width:600px){#marketplace .market-hero{min-height:135px!important;height:auto!important}}
 </style>
+<style id="alegn-banner-loop-and-premium-category-icons">
+/* Seamless, continuous hero-card motion with native horizontal swipe. */
+#home .home-feature-cards{overflow:hidden!important;scroll-snap-type:none!important;touch-action:pan-x!important}
+#home .home-feature-track{display:flex!important;gap:12px!important;width:max-content!important;animation:alegnHeroLoop 27s linear infinite!important;will-change:transform}
+#home .home-feature-card{flex:0 0 min(82vw,520px)!important;width:min(82vw,520px)!important;scroll-snap-align:none!important}
+#home .home-feature-cards:hover .home-feature-track{animation-play-state:paused!important}
+@keyframes alegnHeroLoop{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 6px))}}
+@media(max-width:600px){#home .home-feature-card{flex-basis:82vw!important;width:82vw!important;height:158px!important}}
+@media(prefers-reduced-motion:reduce){#home .home-feature-track{animation:none!important}}
+/* Refined icon tiles: crisp line icons, consistent scale and warm premium surface. */
+#home #rail .cat{flex:0 0 88px!important;width:88px!important;min-width:88px!important;min-height:88px!important;height:88px!important;padding:9px 5px!important;gap:7px!important;align-items:center!important;justify-content:center!important;border:1px solid #eee6d3!important;border-radius:16px!important;background:linear-gradient(155deg,#fff 0%,#fffaf0 100%)!important;box-shadow:0 5px 14px rgba(35,29,8,.07)!important}
+#home #rail .cat .emoji.cat-icon{display:grid!important;place-items:center!important;width:43px!important;height:43px!important;flex:0 0 43px!important;border-radius:14px!important;background:#fff0b8!important;color:#171714!important;box-shadow:inset 0 0 0 1px rgba(180,132,0,.12)!important}
+#home #rail .cat .emoji.cat-icon svg{display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#home #rail .cat .cat-label{padding:0!important;margin:0!important;font-size:10px!important;line-height:1.1!important;font-weight:800!important;color:#28251d!important}
+#home #rail .cat:hover,#home #rail .cat:focus-visible{transform:translateY(-2px)!important;border-color:#e2b500!important;box-shadow:0 8px 18px rgba(35,29,8,.12)!important;outline:none!important}
+@media(max-width:600px){#home #rail .cat{flex-basis:82px!important;width:82px!important;min-width:82px!important;height:84px!important;min-height:84px!important}#home #rail .cat .emoji.cat-icon{width:40px!important;height:40px!important;flex-basis:40px!important}#home #rail .cat .emoji.cat-icon svg{width:23px!important;height:23px!important}}
+</style>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
@@ -343,6 +360,9 @@ main.wrap{background:transparent}
   <article class="home-feature-card"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=480&q=50" alt="ALEGN Marketplace" loading="eager" fetchpriority="high" decoding="async"></article>
   <article class="home-feature-card"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=480&q=50" alt="Devices and technology" loading="lazy" decoding="async"></article>
   <article class="home-feature-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=480&q=50" alt="Fashion" loading="lazy" decoding="async"></article>
+  <article class="home-feature-card" aria-hidden="true"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=480&q=50" alt="" loading="lazy" decoding="async"></article>
+  <article class="home-feature-card" aria-hidden="true"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=480&q=50" alt="" loading="lazy" decoding="async"></article>
+  <article class="home-feature-card" aria-hidden="true"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=480&q=50" alt="" loading="lazy" decoding="async"></article>
  </div>
 </section>
 <style id="alegn-home-feature-cards">
@@ -353,9 +373,7 @@ main.wrap{background:transparent}
 #home .home-feature-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(min-width:700px){#home .home-feature-card{flex-basis:min(520px,65vw);width:min(520px,65vw);height:205px}}
 </style>
-<script id="alegn-home-feature-card-scroll">
-(()=>{const rail=document.getElementById('premiumWindow');if(!rail||rail.dataset.cardScrollReady)return;rail.dataset.cardScrollReady='1';let timer,paused=false;const cards=()=>Array.from(rail.querySelectorAll('.home-feature-card'));function advance(){if(paused)return;const list=cards();if(!list.length)return;const next=list.findIndex(c=>c.offsetLeft>rail.scrollLeft+8);rail.scrollTo({left:next<0?0:list[next].offsetLeft-rail.offsetLeft,behavior:'smooth'});}function start(){clearInterval(timer);timer=setInterval(advance,4500)}rail.addEventListener('touchstart',()=>{paused=true;clearInterval(timer)},{passive:true});rail.addEventListener('touchend',()=>{paused=false;start()},{passive:true});rail.addEventListener('pointerdown',()=>{paused=true;clearInterval(timer)});rail.addEventListener('pointerup',()=>{paused=false;start()});rail.addEventListener('mouseenter',()=>{paused=true;clearInterval(timer)});rail.addEventListener('mouseleave',()=>{paused=false;start()});start();})();
-</script>
+<script id="alegn-home-feature-card-scroll">/* CSS animation handles seamless autoplay; native swipe remains enabled. */</script>
 <section class="section"><div class="heading"><h2>Explore categories</h2></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" data-name="Devices"><span class="emoji">📱</span><span class="cat-label">Devices</span></button><button class="cat" data-name="Jobs"><span class="emoji">💼</span><span class="cat-label">Jobs</span></button><button class="cat" data-name="Foods" type="button"><span class="emoji">🍲</span><span class="cat-label">Foods</span></button><button class="cat" data-name="Hotels"><span class="emoji">🏨</span><span class="cat-label">Hotels</span></button><button class="cat" data-name="Fashion"><span class="emoji">👗</span><span class="cat-label">Fashion</span></button><button class="cat" data-name="Rent"><span class="emoji">🏠</span><span class="cat-label">Rent</span></button><button class="cat" data-name="Groceries"><span class="emoji">🛒</span><span class="cat-label">Groceries</span></button><button class="cat" data-name="Devices" aria-hidden="true" tabindex="-1"><span class="emoji">📱</span>Devices</button><button class="cat" data-name="Jobs" aria-hidden="true" tabindex="-1"><span class="emoji">💼</span>Jobs</button><button class="cat" data-name="Foods" aria-hidden="true" tabindex="-1"><span class="emoji">🍲</span>Foods</button><button class="cat" data-name="Hotels" aria-hidden="true" tabindex="-1"><span class="emoji">🏨</span>Hotels</button><button class="cat" data-name="Fashion" aria-hidden="true" tabindex="-1"><span class="emoji">👕</span>Fashion</button><button class="cat" data-name="Rent" aria-hidden="true" tabindex="-1"><span class="emoji">🔑</span>Rent</button><button class="cat" data-name="Groceries" aria-hidden="true" tabindex="-1"><span class="emoji">🛒</span>Groceries</button></div></div></section>
 
 <section class="section product-section"><div class="heading"><div><h2>Special Offers</h2></div><span class="deal-label">LIMITED DEALS</span></div><div class="product-rail" id="offersList"></div></section>
