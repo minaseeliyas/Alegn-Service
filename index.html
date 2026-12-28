@@ -328,6 +328,14 @@ main.wrap{background:transparent}
  #home #premiumWindow .home-premium-slide{flex-basis:min(1080px,calc(100vw - 32px))!important;width:min(1080px,calc(100vw - 32px))!important}
 }
 </style>
+
+<style id="alegn-home-banner-final-fit-override">
+/* Final homepage banner override: show the entire photo inside the banner frame. */
+#home #premiumWindow.home-premium-carousel{overflow:hidden!important;box-sizing:border-box!important;background:#eeeae1!important}
+#home #premiumWindow .home-premium-track{height:100%!important;align-items:center!important}
+#home #premiumWindow .home-premium-slide{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;height:100%!important;min-height:0!important;background:#eeeae1!important}
+#home #premiumWindow .home-premium-slide>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important}
+</style>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
