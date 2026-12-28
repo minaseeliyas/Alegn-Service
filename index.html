@@ -308,6 +308,21 @@ main.wrap{background:transparent}
 #home #rail .cat .emoji{display:grid!important;width:44px!important;height:44px!important;min-height:44px!important;place-items:center!important;border-radius:13px!important;background:#fff4c8!important;font-size:24px!important}
 #home #rail .cat .cat-label{display:block!important;padding:0!important;font-size:11px!important;text-align:center!important}
 </style>
+
+<style id="alegn-lightweight-category-images">
+/* Lightweight category navigation: icons instead of decorative category photos. */
+#home .cat{min-height:78px!important;height:auto!important}
+#home .cat .emoji{
+ display:grid!important;place-items:center!important;
+ width:38px!important;height:38px!important;flex:0 0 38px!important;
+ border-radius:11px!important;background:#fff4c8!important;
+ box-shadow:none!important;overflow:hidden!important;font-size:21px!important;
+}
+#home .cat .emoji img{display:none!important}
+#home .cat .cat-photo{display:none!important}
+.al-category-gallery{display:none!important}
+</style>
+
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
@@ -1806,23 +1821,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 @media(max-width:600px){#home .cat .emoji{width:68px!important;height:68px!important}#home .cat{min-height:130px!important}}
 </style>
 <script id="alegn-real-category-photos-v3-script">
-(function(){
- const photos={
-  Devices:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=240&q=85',
-  Jobs:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=240&q=85',
-  Foods:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=240&q=85',
-  Hotels:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=240&q=85',
-  Fashion:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=240&q=85',
-  Rent:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=240&q=85',
-  Groceries:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=240&q=85'
- };
- document.querySelectorAll('#home .cat').forEach(card=>{
-  const name=card.dataset.name,host=card.querySelector('.emoji');
-  if(!host||!photos[name])return;
-  const img=document.createElement('img');img.src=photos[name];img.alt=name+' category';img.loading='lazy';img.decoding='async';
-  host.replaceChildren(img);host.setAttribute('aria-hidden','true');
- });
-})();
+/* Category tiles use built-in emoji icons to avoid downloading decorative photos. */
 </script>
 
 <script id="alegn-marketplace-categories-v1-script">
@@ -2326,43 +2325,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 @media(prefers-reduced-motion:reduce){.al-category-gallery-track{animation:none}}
 </style>
 <script id="alegn-category-photo-galleries">
-(function(){
- const sets={
-  Devices:[['Smartphones','photo-1512499617640-c74ae3a79d37],['Laptops','photo-1496181133206-80ce9b88a853'],['Audio','photo-1507643179773-3e975d7ac515'],['Smart devices','photo-1519389950473-47ba0277781c'],['Accessories','photo-1583394838336-acd977736f90']],
-  Jobs:[['Office team','photo-1521737711867-e3b97375f902'],['Creative work','photo-1522071820081-009f0129c71c'],['Technology','photo-1516321318423-f06f85e504b3'],['Workspace','photo-1497366754035-f200968a6e72'],['Career growth','photo-1552664730-d307ca884978']],
-  Foods:[['Fresh meals','photo-1546069901-ba9599a7e63c'],['Pizza','photo-1513104890138-7c749659a591'],['Burger','photo-1568901346375-23c9450c58cd'],['Coffee','photo-1509042239860-f550ce710b93'],['Bakery','photo-1509440159596-0249088772ff']],
-  Hotels:[['Luxury stay','photo-1566073771259-6a8506099945'],['Hotel room','photo-1611892440504-42a792e24d32'],['Resort','photo-1571896349842-33c89424de2d'],['Modern lobby','photo-1564501049412-61c2a3083791'],['Poolside','photo-1582719508461-905c673771fd']],
-  Fashion:[['Women’s style','photo-1483985988355-763728e1935b'],['Streetwear','photo-1523398002811-999ca8dec234'],['Sneakers','photo-1542291026-7eec264c27ff'],['Bags','photo-1584917865442-de89df76afd3'],['Beauty','photo-1596462502278-27bfdc403348']],
-  Rent:[['Modern homes','photo-1600585154340-be6161a56a0c'],['Apartments','photo-1600607687939-ce8a6c25118c'],['Cars','photo-1492144534655-ae79c964c9d7'],['Camera gear','photo-1516035069371-29a1b244cc32'],['Event space','photo-1519167758481-83f550bb49b3']],
-  Groceries:[['Fresh produce','photo-1542838132-92c53300491e'],['Vegetables','photo- овощ'.replace(' овощ','')],['Fruit','photo- fruta'.replace(' fruta','')],['Bakery','photo-1509440159596-0249088772ff'],['Market','photo-1543087903-1ac2ec7aa8c5']]
- };
- // Replace the two intentionally generic produce placeholders with known Unsplash photo IDs.
- sets.Groceries[1][1]='photo-1566385101042-1a0aa0c1268c';
- sets.Groceries[2][1]='photo-1610832958506-aa56368176cf';
- function gallery(cat){
-  const data=sets[cat];if(!data)return '';
-  const cards=data.map(([label,id])=>'<article class="al-category-gallery-card"><img loading="lazy" decoding="async" alt="'+label+'" src="https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=620&q=82"><span>'+label+'</span></article>').join('');
-  return '<section class="al-category-gallery" data-gallery="'+cat+'"><div class="al-category-gallery-head"><b>Explore '+cat+'</b><span>5 photo ideas</span></div><div class="al-category-gallery-track">'+cards+cards+'</div></section>';
- }
- function mountMarket(){
-  const hero=document.getElementById('marketHero'),kicker=document.getElementById('marketKicker');if(!hero||!kicker)return;
-  const cat=(kicker.textContent||'').replace(/^ALEGN\s*/i,'').trim();if(!sets[cat])return;
-  let next=hero.nextElementSibling;
-  if(next&&next.classList.contains('al-category-gallery')){if(next.dataset.gallery===cat)return;next.remove();}
-  hero.insertAdjacentHTML('afterend',gallery(cat));
- }
- const market=document.getElementById('marketplace');
- if(market){new MutationObserver(mountMarket).observe(market,{subtree:true,childList:true,characterData:true});}
- function mountStatic(){
-  const jobs=document.getElementById('jobs');
-  if(jobs&&!jobs.querySelector('.al-category-gallery')){const p=jobs.querySelector('.muted');if(p)p.insertAdjacentHTML('afterend',gallery('Jobs'));}
-  const food=document.getElementById('food');
-  if(food&&!food.querySelector('.al-category-gallery')){const target=food.querySelector('.food-appbar')||food.querySelector('#foodStart');if(target)target.insertAdjacentHTML('afterend',gallery('Foods'));}
-  mountMarket();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountStatic);else mountStatic();
- setTimeout(mountStatic,900);
-})();
+/* Disabled: category photo galleries were removed to keep the mobile app lightweight. */
 </script>
 
 <style id="alegn-rent-premium-banner-ui">
