@@ -2464,55 +2464,45 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 <script id="alegn-category-waapi-autoplay">
 (function(){
  function start(){
-  const rail=document.getElementById('rail');
-  const viewport=document.getElementById('railViewport');
-  if(!rail||!viewport||rail.dataset.waapiReady==='1')return;
-  rail.dataset.waapiReady='1';
-  let motion=null,resumeTimer=null,resizeTimer=null;
+  const rail=document.getElementById('rail'),viewport=document.getElementById('railViewport');
+  if(!rail||!viewport||rail.dataset.waapiReady==='2')return;
+  rail.dataset.waapiReady='2';
+  let animation=null,resumeTimer=null,resizeTimer=null;
   function build(){
-   if(motion){motion.cancel();motion=null}
+   if(animation){animation.cancel();animation=null}
    rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(el=>el.remove());
-   const originals=Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
+   const originals=[...rail.children].filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
    if(originals.length<2)return;
    originals.forEach(el=>{
     const clone=el.cloneNode(true);
-    clone.setAttribute('aria-hidden','true');
-    clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+    clone.setAttribute('aria-hidden','true');clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
     rail.appendChild(clone);
    });
+   rail.style.setProperty('position','relative','important');
+   rail.style.removeProperty('left');
    rail.style.setProperty('animation','none','important');
-   rail.style.setProperty('transform','translate3d(0,0,0)','important');
    requestAnimationFrame(()=>{
-    const second=rail.children[originals.length];
-    if(!second)return;
-    const distance=second.offsetLeft-rail.children[0].offsetLeft;
-    if(distance<=0)return;
-    motion=rail.animate(
-     [{transform:'translate3d(0,0,0)'},{transform:'translate3d(-'+distance+'px,0,0)'}],
-     {duration:Math.max(16000,distance*28),iterations:Infinity,easing:'linear'}
+    const first=rail.children[0],second=rail.children[originals.length];
+    if(!first||!second)return;
+    const distance=second.offsetLeft-first.offsetLeft;
+    if(!Number.isFinite(distance)||distance<30)return;
+    animation=rail.animate(
+     [{left:'0px'},{left:(-distance)+'px'}],
+     {duration:Math.max(18000,distance*35),iterations:Infinity,easing:'linear'}
     );
-    motion.play();
+    animation.play();
    });
   }
-  function pause(){if(motion)motion.pause();clearTimeout(resumeTimer)}
-  function resume(){clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{if(motion&&!document.hidden)motion.play()},500)}
+  const pause=()=>{if(animation)animation.pause();clearTimeout(resumeTimer)};
+  const resume=()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{if(animation&&!document.hidden)animation.play()},450)};
   viewport.addEventListener('pointerdown',pause,{passive:true});
-  ['pointerup','pointercancel','touchend','touchcancel','pointerleave','mouseleave'].forEach(type=>{
-   viewport.addEventListener(type,resume,{passive:true});
-  });
-  window.addEventListener('resize',()=>{
-   clearTimeout(resizeTimer);
-   resizeTimer=setTimeout(build,250);
-  },{passive:true});
-  document.addEventListener('visibilitychange',()=>{
-   if(!motion)return;
-   if(document.hidden)motion.pause();else motion.play();
-  });
+  ['pointerup','pointercancel','touchend','touchcancel','pointerleave','mouseleave'].forEach(t=>viewport.addEventListener(t,resume,{passive:true}));
+  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,250)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!animation)return;document.hidden?animation.pause():animation.play()});
   build();
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else start();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
  window.addEventListener('load',start,{once:true});
 })();
 </script>
