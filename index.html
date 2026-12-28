@@ -259,7 +259,39 @@ main.wrap{background:transparent}
 @media(max-width:600px){.fashion-premium-window{border-radius:16px}.fashion-premium-track{gap:9px;animation-duration:36s}.fashion-premium-card{flex-basis:190px;height:155px}}
 @media(prefers-reduced-motion:reduce){.fashion-premium-track{animation:none}}
 </style>
-</head>
+<style id="alegn-fashion-filter-ux-v2">
+#marketplace .fashion-market-mode .market-search{display:none!important}
+#marketplace .fashion-market-mode .market-filters{display:none!important}
+.fashion-filter-toolbar{margin:16px 0 8px}
+.fashion-searchline{display:flex;gap:10px;align-items:center}
+.fashion-searchbox{display:flex;align-items:center;gap:9px;flex:1;min-width:0;background:#fff;border:1px solid #17171420;border-radius:16px;padding:5px 9px 5px 14px;box-shadow:0 7px 20px #1717140c}
+.fashion-searchbox>span{font-size:23px;color:#6c6759}
+.fashion-searchbox input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;padding:11px 0!important;font-size:13px!important}
+.fashion-searchbox button{border:0;background:#f5f1e5;color:#555;border-radius:50%;width:29px;height:29px;font-size:19px;flex:none}
+.fashion-filter-toggle{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 15px;border:1px solid #171714;background:#171714;color:#ffc400;border-radius:15px;font-weight:800;font-size:12px;box-shadow:0 6px 15px #17171420;transition:transform .18s,box-shadow .18s}
+.fashion-filter-toggle:active,.fashion-apply:active{transform:scale(.97)}
+.fashion-filter-toggle b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ffc400;color:#171714;font-size:10px}
+.fashion-filter-panel{margin-top:10px;padding:16px;background:#fff;border:1px solid #17171418;border-radius:18px;box-shadow:0 12px 28px #17171418;animation:fashion-panel-in .2s ease-out}
+.fashion-filter-panel[hidden]{display:none!important}
+@keyframes fashion-panel-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.fashion-filter-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.fashion-filter-head div{display:grid;gap:3px}.fashion-filter-head b{font:700 15px 'Space Grotesk'}.fashion-filter-head small{font-size:11px;color:#777}
+.fashion-filter-head button{border:0;background:#fff4c5;color:#6d5100;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
+.fashion-filter-fields{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+.fashion-filter-fields label{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:11px;font-weight:800;color:#3c3a34}
+.fashion-filter-fields label span{color:#8b8575;font-size:10px}
+.fashion-filter-fields input,.fashion-filter-fields select{grid-column:1/-1;width:100%;min-width:0;border:1px solid #e8e3d7;border-radius:11px;padding:12px;background:#fff;font-size:12px;outline:none}
+.fashion-filter-fields input:focus,.fashion-filter-fields select:focus{border-color:#d5a900;box-shadow:0 0 0 3px #ffc40030}
+.fashion-apply{width:100%;margin-top:13px;border:0;border-radius:12px;padding:13px;background:#171714;color:#ffc400;font-weight:800;font-size:12px}
+#marketFashionQuick{padding:10px 2px 14px;gap:8px}
+#marketFashionQuick .fashion-chip{padding:10px 16px;background:#fff;border:1px solid #17171418;box-shadow:0 3px 10px #1717140b;font-size:12px;transition:all .2s cubic-bezier(.2,.8,.2,1)}
+#marketFashionQuick .fashion-chip.active{background:#171714;color:#ffc400;border-color:#171714;box-shadow:0 5px 13px #17171422;transform:translateY(-1px)}
+#marketFashionQuick .fashion-chip:active{transform:scale(.94)}
+#marketplace .market-heading{margin-top:20px}
+#marketplace .market-card{transition:transform .22s,box-shadow .22s;cursor:pointer}
+#marketplace .market-card:active{transform:scale(.98)}
+@media(max-width:600px){.fashion-searchline{gap:7px}.fashion-filter-toggle{padding:0 12px;min-height:46px}.fashion-filter-fields{grid-template-columns:1fr 1fr}.fashion-sort-field{grid-column:1/-1}.fashion-filter-panel{padding:13px}.fashion-searchbox input{font-size:12px!important}}
+</style></head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
 <main class="wrap">
@@ -1665,7 +1697,30 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   const fashionQuick=$('marketFashionQuick');fashionQuick.hidden=cat!=='Fashion';
   if(cat==='Fashion'){fashionQuick.innerHTML=['All','Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'].map(x=>'<button type="button" class="fashion-chip'+(x==='All'?' active':'')+'" data-fashion="'+esc(x)+'">'+(x==='All'?'All':x)+'</button>').join('');fashionQuick.querySelectorAll('.fashion-chip').forEach(btn=>btn.addEventListener('click',()=>{fashionQuick.querySelectorAll('.fashion-chip').forEach(b=>b.classList.toggle('active',b===btn));$('marketSubcategory').value=btn.dataset.fashion==='All'?'':btn.dataset.fashion;renderMarketplace()}));}
   $('marketSearch').value='';$('marketExtraFilters').innerHTML=cat==='Hotels'?'<label>Check-in <input id="marketDateIn" type="date"></label><label>Check-out <input id="marketDateOut" type="date"></label><label>Guests <select id="marketGuests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select></label>':cat==='Rent'?'<label>From ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>To ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':cat==='Devices'||cat==='Fashion'||cat==='Groceries'?'<label>Min price ETB <input id="marketMin" type="number" min="0" placeholder="Min"></label><label>Max price ETB <input id="marketMax" type="number" min="0" placeholder="Max"></label>':'';
+  const marketShell=$('marketBrowse').parentElement;
+  marketShell.classList.toggle('fashion-market-mode',cat==='Fashion');
+  const oldToolbar=$('fashionFilterToolbar');if(oldToolbar)oldToolbar.remove();
+  if(cat==='Fashion'){
+   const toolbar=document.createElement('div');toolbar.id='fashionFilterToolbar';toolbar.className='fashion-filter-toolbar';
+   toolbar.innerHTML='<div class="fashion-searchline"><div class="fashion-searchbox"><span>⌕</span><input id="fashionSearchInput" type="search" placeholder="Search fashion items..."><button type="button" id="fashionClearSearch" aria-label="Clear search">×</button></div><button type="button" id="fashionFilterToggle" class="fashion-filter-toggle"><span>☷</span> Filters <b id="fashionActiveCount" hidden>0</b></button></div><div id="fashionFilterPanel" class="fashion-filter-panel" hidden><div class="fashion-filter-head"><div><b>Refine your search</b><small>Choose your price range and sorting</small></div><button type="button" id="fashionResetFilters">Reset</button></div><div class="fashion-filter-fields"><label>Minimum price <span>ETB</span><input id="fashionMinInput" type="number" min="0" placeholder="0"></label><label>Maximum price <span>ETB</span><input id="fashionMaxInput" type="number" min="0" placeholder="Any"></label><label class="fashion-sort-field">Sort by<select id="fashionSortSelect"><option value="recent">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div><button type="button" id="fashionApplyFilters" class="fashion-apply">Show results</button></div>';
+   $('marketHero').after(toolbar);
+   const legacySearch=$('marketSearch');legacySearch.value='';
+   $('fashionSearchInput').addEventListener('input',e=>{legacySearch.value=e.target.value;renderMarketplace();});
+   $('fashionFilterToggle').addEventListener('click',()=>{const panel=$('fashionFilterPanel');panel.hidden=!panel.hidden;});
+   $('fashionMinInput').addEventListener('input',e=>{$('marketMin').value=e.target.value;updateFashionFilterCount();});
+   $('fashionMaxInput').addEventListener('input',e=>{$('marketMax').value=e.target.value;updateFashionFilterCount();});
+   $('fashionSortSelect').addEventListener('change',e=>{$('marketSort').value=e.target.value;renderMarketplace();});
+   $('fashionApplyFilters').addEventListener('click',()=>{renderMarketplace();$('fashionFilterPanel').hidden=true;});
+   $('fashionResetFilters').addEventListener('click',()=>{$('fashionMinInput').value='';$('fashionMaxInput').value='';$('marketMin').value='';$('marketMax').value='';$('fashionSortSelect').value='recent';$('marketSort').value='recent';$('marketSubcategory').value='';fashionQuick.querySelectorAll('.fashion-chip').forEach(b=>b.classList.toggle('active',b.dataset.fashion==='All'));renderMarketplace();updateFashionFilterCount();});
+   $('fashionClearSearch').addEventListener('click',()=>{$('fashionSearchInput').value='';legacySearch.value='';renderMarketplace();});
+   updateFashionFilterCount();
+  }
   $('marketOwnerPanel').hidden=!userListings.some(x=>x.cat===cat);renderMarketplace();
+ }
+ function updateFashionFilterCount(){
+  const min=$('fashionMinInput')?.value||'',max=$('fashionMaxInput')?.value||'',sort=$('fashionSortSelect')?.value||'recent';
+  const active=(min?1:0)+(max?1:0)+(sort!=='recent'?1:0);
+  const badge=$('fashionActiveCount');if(badge){badge.hidden=!active;badge.textContent=active;}
  }
  function parsePrice(s){const n=String(s||'').replace(/[^0-9.]/g,'');return Number(n)||0}
  window.renderMarketplace=function(){
