@@ -1437,6 +1437,48 @@ if(get()?.access_token)profile();
 
 
 <style id="alegn-hide-market-count-labels">#marketplace #marketCount,#marketplace #marketPendingCount{display:none!important}</style>
+
+<!-- ALEGN homepage hero image reliability fix -->
+<style id="alegn-home-hero-image-reliability">
+  #home #premiumWindow .home-premium-slide::before,
+  #home #premiumWindow .home-premium-slide::after{content:none!important;display:none!important;background:none!important}
+  #home #premiumWindow .home-premium-slide{background:#171714!important}
+  #home #premiumWindow .home-premium-slide>img{
+    display:block!important;position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+    max-width:100%!important;max-height:100%!important;
+    object-fit:cover!important;object-position:center!important;
+    opacity:1!important;visibility:visible!important;
+  }
+</style>
+<script id="alegn-home-hero-image-fallback">
+(function(){
+  function setupHeroImages(){
+    const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
+    images.forEach(function(img,index){
+      if(img.dataset.heroFallbackBound==='1')return;
+      img.dataset.heroFallbackBound='1';
+      img.addEventListener('error',function(){
+        if(img.dataset.heroFallbackUsed==='1'){
+          console.error('[ALEGN hero] Image and fallback both failed:',img.currentSrc||img.src);
+          return;
+        }
+        img.dataset.heroFallbackUsed='1';
+        const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1600';
+        console.warn('[ALEGN hero] Primary image failed; loading fallback image:',img.currentSrc||img.src);
+        img.src=fallback;
+      });
+      img.addEventListener('load',function(){
+        if(img.naturalWidth>0)console.info('[ALEGN hero] Image loaded:',img.currentSrc||img.src,img.naturalWidth+'x'+img.naturalHeight);
+      },{once:true});
+      if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages);
+  else setupHeroImages();
+})();
+</script>
+
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
