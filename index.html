@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFC900"><meta name="description" content="ALEGN — Ethiopia's marketplace.">
 <title>ALEGN — Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preconnect" href="https://images.pexels.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preconnect" href="https://images.pexels.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffc400;--ink:#171714;--muted:#77766f;--line:#eae9e3;--paper:#ffc400;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;padding-bottom:86px}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}.top{height:68px;width:100%;padding:0 max(16px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;background:#171714}.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 24px 'Space Grotesk';letter-spacing:-1px}.mark{width:36px;height:36px;border-radius:11px;background:var(--y);display:grid;place-items:center;font-size:21px}.account,.secondary{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 15px;font-weight:700;font-size:13px}.account{background:var(--y);border-color:var(--y);color:#171714}.page{display:none}.page.active{display:block}.search-area{padding:13px 0 18px}.search{height:59px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;padding:7px 8px 7px 17px;box-shadow:0 8px 26px #17171408}.search .glass{font-size:22px;color:#777;margin-right:11px}.search input{flex:1;min-width:0;border:0;outline:0;font-size:14px}.primary{background:var(--y);border:0;border-radius:11px;padding:13px 18px;font-weight:800}.search button{height:44px;padding:0 20px}.premium-window{overflow:hidden;border-radius:21px;background:#171714}.premium-track{display:flex;width:max-content;animation:premium-left 26s linear infinite reverse}.premium-slide{position:relative;width:min(1080px,calc(100vw - 32px));height:180px;min-height:0;padding:0;display:block;overflow:hidden;background:#171714;isolation:isolate}.premium-slide::after{content:'';position:absolute;z-index:0;inset:0;width:100%;height:100%;border-radius:0;background:url('https://www.habeshabiz.com/assets/start-amazon-business-habesha-CUmfgVm2.jpg') center/cover no-repeat;box-shadow:none}.premium-copy,.premium-slide button{display:none!important}.premium-copy{position:relative;z-index:1;max-width:520px}.premium-copy{max-width:520px}.premium-slide button{flex-shrink:0;background:#171714;color:#ffc400}.premium-track:hover{animation-play-state:paused}@keyframes premium-left{to{transform:translateX(-50%)}}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#171714;font-weight:800}.premium-slide h1{font:700 clamp(20px,2.6vw,27px)/1.08 'Space Grotesk';letter-spacing:-1px;margin:5px 0 4px}.premium-slide p{color:#403600;font-size:12px;margin:0;max-width:440px;line-height:1.35}.premium button{position:relative;z-index:1;flex-shrink:0}.section{padding:28px 0 45px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.heading h2,.page-title{font:700 23px 'Space Grotesk';letter-spacing:-.6px;margin:0}.heading span,.muted{font-size:12px;color:var(--muted)}.rail-viewport{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent)}.rail-viewport::-webkit-scrollbar{display:none}.rail{display:flex;gap:12px;width:max-content;animation:none;padding:4px 2px 12px;will-change:auto;touch-action:pan-x;user-select:none;-webkit-user-select:none}.rail.paused{animation:none}.cat{width:118px;min-height:108px;border:1px solid var(--line);background:#fff;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-size:12px;font-weight:800;transition:.2s}.cat:hover,.cat.selected{border:2px solid var(--y);background:#fff9df;transform:translateY(-2px)}.emoji{width:46px;height:46px;border-radius:14px;background:#fff4c8;display:grid;place-items:center;font-size:23px}.hint{font-size:11px;color:#92918a;margin:7px 2px}
 .product-section{padding-top:7px;padding-bottom:28px}.deal-label{background:#171714;color:#ffc400;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.7px}.product-rail{display:flex;gap:13px;overflow-x:auto;padding:3px 2px 13px;scroll-snap-type:x mandatory;scrollbar-width:none}.product-rail::-webkit-scrollbar{display:none}.product-card{flex:0 0 205px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-snap-align:start;cursor:pointer;transition:transform .18s,border-color .18s}.product-card:hover{transform:translateY(-3px);border-color:#e4c34d}.product-art{height:145px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#fff1b5,#f8d95e);font-size:58px}.product-art.blue{background:linear-gradient(145deg,#dcecff,#a9cafa)}.product-art.pink{background:linear-gradient(145deg,#ffe1e8,#f7b6c6)}.product-art.green{background:linear-gradient(145deg,#e0f3dc,#a9d6a2)}.product-art.dark{background:linear-gradient(145deg,#e5e3df,#bdbab2)}.product-badge{position:absolute;top:10px;left:10px;background:#171714;color:#ffc400;padding:6px 8px;border-radius:7px;font-size:9px;font-weight:800}.product-heart{position:absolute;top:8px;right:8px;width:31px;height:31px;border:0;border-radius:50%;background:#ffffffdf;font-size:17px}.product-info{padding:11px 12px 13px}.product-info h3{font-size:13px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-price{font:700 15px 'Space Grotesk';color:#171714}.product-old{font-size:10px;color:#96948c;text-decoration:line-through;margin-left:6px}.product-location{font-size:10px;color:var(--muted);margin-top:6px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.product-grid .product-card{width:100%;flex:auto}.product-grid .product-art{height:155px}.product-grid .product-card{cursor:pointer}
@@ -82,12 +82,6 @@
 #food .food-item,#food .food-cart{border:0;border-radius:15px;box-shadow:0 3px 10px #9b710033}
 @media(min-width:760px){#food>.section{max-width:900px;margin:auto}#food .food-restaurants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#food .food-rest-image{height:190px}}
 [hidden]{display:none!important}
-
-/* Lightweight icon-based homepage category cards */
-#home .cat-photo{display:none!important}
-#home .cat{min-height:104px!important;height:auto!important;justify-content:center!important;gap:9px!important}
-#home .cat-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:58px!important;height:58px!important;border-radius:16px!important;background:#fff4c2!important;border:1px solid #ffe28a!important;font-size:30px!important;line-height:1!important;box-shadow:0 4px 12px #1717140d!important}
-#home .cat-label{padding:0!important;margin:0!important;font-weight:800!important}
 </style><style id="alegn-food-filter-system">#food .food-filter-panel{background:#fff;border-radius:15px;padding:13px;margin:5px 0 15px;box-shadow:0 3px 12px #9b710033}#food .food-filter-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px}#food .food-filter-heading button{border:0;background:#fff2c8;color:#5c4100;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800}#food .food-filter-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#food .food-filter-fields label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#5e4a10}#food .food-filter-fields input,#food .food-filter-fields select{width:100%;min-width:0;border:1px solid #e8dfc3;border-radius:9px;padding:10px 8px;background:#fff;font-size:12px;color:#171714}#food .food-categories button.active span{background:#171714;color:#ffc400;outline:2px solid #fff;box-shadow:0 0 0 3px #171714}#food .food-categories button.active{font-weight:900}@media(max-width:480px){#food .food-filter-fields{grid-template-columns:1fr 1fr}#food .food-filter-fields label:first-child{grid-column:1/-1}}</style><style id="alegn-food-modern-search-filter">
 #food .food-searchbar{height:54px;padding:5px 6px 5px 15px;border:1px solid #f0e5c7;border-radius:18px;gap:9px}
 #food .food-searchbar .food-search-icon{font-size:23px;flex:0 0 auto}
@@ -342,50 +336,18 @@ main.wrap{background:transparent}
 #home #premiumWindow .home-premium-slide{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;height:100%!important;min-height:0!important;background:#eeeae1!important}
 #home #premiumWindow .home-premium-slide>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;transform:none!important}
 </style>
-<style id="alegn-home-banner-performance-fix">
-/* Homepage carousel: make the image track genuinely scrollable and avoid the old
-   CSS animation/scrollTo conflict that left the banner stationary or blank. */
-#home #premiumWindow.home-premium-carousel{
- display:block!important;position:relative!important;width:100%!important;
- height:clamp(180px,42vw,230px)!important;aspect-ratio:16/9!important;
- overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
- -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
- overscroll-behavior-x:contain;touch-action:pan-x;background:#eeeae1!important;
-}
-#home #premiumWindow.home-premium-carousel::-webkit-scrollbar{display:none!important}
-#home #premiumWindow .home-premium-track{
- display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
- width:max-content!important;height:100%!important;gap:0!important;
- animation:none!important;transform:none!important;will-change:auto!important;
-}
-#home #premiumWindow .home-premium-slide{
- position:relative!important;display:block!important;flex:0 0 100%!important;
- width:100%!important;height:100%!important;min-height:0!important;padding:0!important;
- overflow:hidden!important;scroll-snap-align:start;scroll-snap-stop:always;
- background:#eeeae1!important;
-}
-#home #premiumWindow .home-premium-slide::before,
-#home #premiumWindow .home-premium-slide::after{content:none!important;display:none!important}
-#home #premiumWindow .home-premium-slide>img{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
- max-width:100%!important;max-height:100%!important;object-fit:contain!important;
- object-position:center!important;transform:none!important;background:#eeeae1!important;
-}
-#home .section,#home .product-section{content-visibility:auto;contain-intrinsic-size:auto 360px}
-</style>
-<style id="alegn-home-render-performance">#home .product-section{content-visibility:auto;contain-intrinsic-size:auto 420px}#home .product-section .product-rail,#home .product-section .product-grid{contain:layout paint}</style></head>
+</head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
 <main class="wrap">
 <section id="home" class="page active">
 <div class="search-area"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form></div>
-<section class="premium-window home-premium-carousel" id="premiumWindow" aria-label="ALEGN marketplace highlights"><div class="premium-track home-premium-track" id="premiumTrack"><article class="premium-slide home-premium-slide" ><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=320&q=40" alt="ALEGN Marketplace" loading="eager"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=320&q=40" alt="Devices & Technology" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=320&q=40" alt="Fashion & Style" loading="lazy"></article></div></section>
-<section class="section"><div class="heading"><h2>Explore categories</h2></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" data-name="Devices"><span class="cat-icon" aria-hidden="true">📱</span><span class="cat-label">Devices</span></button><button class="cat" data-name="Jobs"><span class="cat-icon" aria-hidden="true">💼</span><span class="cat-label">Jobs</span></button><button class="cat" data-name="Foods" type="button"><span class="cat-icon" aria-hidden="true">🍲</span><span class="cat-label">Foods</span></button><button class="cat" data-name="Hotels"><span class="cat-icon" aria-hidden="true">🏨</span><span class="cat-label">Hotels</span></button><button class="cat" data-name="Fashion"><span class="cat-icon" aria-hidden="true">👕</span><span class="cat-label">Fashion</span></button><button class="cat" data-name="Rent"><span class="cat-icon" aria-hidden="true">🔑</span><span class="cat-label">Rent</span></button><button class="cat" data-name="Groceries"><span class="cat-icon" aria-hidden="true">🛒</span><span class="cat-label">Groceries</span></button><button class="cat" data-name="Devices" aria-hidden="true" tabindex="-1"><span class="emoji">📱</span>Devices</button><button class="cat" data-name="Jobs" aria-hidden="true" tabindex="-1"><span class="emoji">💼</span>Jobs</button><button class="cat" data-name="Foods" aria-hidden="true" tabindex="-1"><span class="emoji">🍲</span>Foods</button><button class="cat" data-name="Hotels" aria-hidden="true" tabindex="-1"><span class="emoji">🏨</span>Hotels</button><button class="cat" data-name="Fashion" aria-hidden="true" tabindex="-1"><span class="emoji">👕</span>Fashion</button><button class="cat" data-name="Rent" aria-hidden="true" tabindex="-1"><span class="emoji">🔑</span>Rent</button><button class="cat" data-name="Groceries" aria-hidden="true" tabindex="-1"><span class="emoji">🛒</span>Groceries</button></div></div></section>
+<section class="premium-window home-premium-carousel" id="premiumWindow" aria-label="ALEGN marketplace highlights"><div class="premium-track home-premium-track" id="premiumTrack"><article class="premium-slide home-premium-slide" ><img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=960&q=72" alt="ALEGN Marketplace" loading="eager"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=960&q=72" alt="Devices & Technology" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=960&q=72" alt="Fashion & Style" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=960&q=72" alt="Home & Living" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=960&q=72" alt="Groceries & Fresh Finds" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=72" alt="Cars & Rentals" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=960&q=72" alt="Business Opportunities" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article><article class="premium-slide home-premium-slide" aria-hidden="true"><img decoding="async" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=960&q=72" alt="" loading="lazy"></article></div></section>
+<section class="section"><div class="heading"><h2>Explore categories</h2></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" data-name="Devices"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=85" alt="Devices" loading="lazy"></span><span class="cat-label">Devices</span></button><button class="cat" data-name="Jobs"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=85" alt="Jobs" loading="lazy"></span><span class="cat-label">Jobs</span></button><button class="cat" data-name="Foods" type="button"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=85" alt="Foods" loading="lazy"></span><span class="cat-label">Foods</span></button><button class="cat" data-name="Hotels"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=85" alt="Hotels" loading="lazy"></span><span class="cat-label">Hotels</span></button><button class="cat" data-name="Fashion"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=85" alt="Fashion" loading="lazy"></span><span class="cat-label">Fashion</span></button><button class="cat" data-name="Rent"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=85" alt="Rent" loading="lazy"></span><span class="cat-label">Rent</span></button><button class="cat" data-name="Groceries"><span class="cat-photo"><img decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=85" alt="Groceries" loading="lazy"></span><span class="cat-label">Groceries</span></button><button class="cat" data-name="Devices" aria-hidden="true" tabindex="-1"><span class="emoji">📱</span>Devices</button><button class="cat" data-name="Jobs" aria-hidden="true" tabindex="-1"><span class="emoji">💼</span>Jobs</button><button class="cat" data-name="Foods" aria-hidden="true" tabindex="-1"><span class="emoji">🍲</span>Foods</button><button class="cat" data-name="Hotels" aria-hidden="true" tabindex="-1"><span class="emoji">🏨</span>Hotels</button><button class="cat" data-name="Fashion" aria-hidden="true" tabindex="-1"><span class="emoji">👕</span>Fashion</button><button class="cat" data-name="Rent" aria-hidden="true" tabindex="-1"><span class="emoji">🔑</span>Rent</button><button class="cat" data-name="Groceries" aria-hidden="true" tabindex="-1"><span class="emoji">🛒</span>Groceries</button></div></div></section>
 
 <section class="section product-section"><div class="heading"><div><h2>Special Offers</h2></div><span class="deal-label">LIMITED DEALS</span></div><div class="product-rail" id="offersList"></div></section>
 <section class="section product-section"><div class="heading"><div><h2>New Arrivals</h2><span>Fresh finds just added</span></div><span>See what's new ↗</span></div><div class="product-rail" id="arrivalsList"></div></section>
-<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>8 featured items</span></div><div class="product-grid" id="allProductsList"></div></section>
+<section class="section product-section"><div class="heading"><div><h2>All Products</h2><span>Explore products from ALEGN sellers</span></div><span>30 demo items</span></div><div class="product-grid" id="allProductsList"></div></section>
 </section>
 
 <section id="food" class="page">
@@ -401,16 +363,16 @@ main.wrap{background:transparent}
 
 <section class="premium-window food-feature-carousel" id="foodPremiumWindow" aria-label="ALEGN Food premium offers">
  <div class="premium-track food-feature-track" id="foodPremiumTrack">
-  <article class="premium-slide food-feature-slide" data-slide="burger"><img decoding="async" src="https://images.pexels.com/photos/20185767/pexels-photo-20185767.jpeg?auto=compress&cs=tinysrgb&w=420" alt="Fresh grilled beef burger with fries" loading="lazy"><div class="food-feature-copy"><small>ALEGN FOOD SPECIAL</small><h2>Delicious deals for every day</h2><p>Your favourites, at prices you'll love.</p><b>UP TO 20% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" data-slide="grill"><img decoding="async" src="https://images.pexels.com/photos/27819676/pexels-photo-27819676.jpeg?auto=compress&cs=tinysrgb&w=420" alt="Grilled food platter with pizza and vegetables" loading="lazy"><div class="food-feature-copy"><small>GRILL & GATHER</small><h2>Make every meal special</h2><p>Bring everyone together over great food.</p><b>15% OFF SELECTED MEALS</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" data-slide="pizza"><img decoding="async" src="https://images.pexels.com/photos/27960109/pexels-photo-27960109.jpeg?auto=compress&cs=tinysrgb&w=420" alt="Fresh pizza and colourful salad" loading="lazy"><div class="food-feature-copy"><small>PIZZA LOVERS</small><h2>A slice of something amazing</h2><p>Find your next favourite slice.</p><b>UP TO 15% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" data-slide="fresh"><img decoding="async" src="https://images.pexels.com/photos/27909227/pexels-photo-27909227.jpeg?auto=compress&cs=tinysrgb&w=420" alt="Fresh grilled chicken and vegetable platter" loading="lazy"><div class="food-feature-copy"><small>FRESH CHOICES</small><h2>Fresh flavour, feel-good value</h2><p>Discover delicious meals made for you.</p><b>10% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" data-slide="feast"><img decoding="async" src="https://images.pexels.com/photos/20321807/pexels-photo-20321807.jpeg?auto=compress&cs=tinysrgb&w=420" alt="Gourmet spread of meals, pasta and desserts" loading="lazy"><div class="food-feature-copy"><small>SOMETHING FOR EVERYONE</small><h2>Explore more. Taste more.</h2><p>Great food and new discoveries await.</p><b>SPECIAL DEALS EVERY DAY</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="burger"><img decoding="async" src="https://images.pexels.com/photos/20185767/pexels-photo-20185767.jpeg?auto=compress&cs=tinysrgb&w=420" alt="" loading="lazy"><div class="food-feature-copy"><small>ALEGN FOOD SPECIAL</small><h2>Delicious deals for every day</h2><p>Your favourites, at prices you'll love.</p><b>UP TO 20% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="grill"><img decoding="async" src="https://images.pexels.com/photos/27819676/pexels-photo-27819676.jpeg?auto=compress&cs=tinysrgb&w=420" alt="" loading="lazy"><div class="food-feature-copy"><small>GRILL & GATHER</small><h2>Make every meal special</h2><p>Bring everyone together over great food.</p><b>15% OFF SELECTED MEALS</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="pizza"><img decoding="async" src="https://images.pexels.com/photos/27960109/pexels-photo-27960109.jpeg?auto=compress&cs=tinysrgb&w=420" alt="" loading="lazy"><div class="food-feature-copy"><small>PIZZA LOVERS</small><h2>A slice of something amazing</h2><p>Find your next favourite slice.</p><b>UP TO 15% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="fresh"><img decoding="async" src="https://images.pexels.com/photos/27909227/pexels-photo-27909227.jpeg?auto=compress&cs=tinysrgb&w=420" alt="" loading="lazy"><div class="food-feature-copy"><small>FRESH CHOICES</small><h2>Fresh flavour, feel-good value</h2><p>Discover delicious meals made for you.</p><b>10% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
-  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="feast"><img decoding="async" src="https://images.pexels.com/photos/20321807/pexels-photo-20321807.jpeg?auto=compress&cs=tinysrgb&w=420" alt="" loading="lazy"><div class="food-feature-copy"><small>SOMETHING FOR EVERYONE</small><h2>Explore more. Taste more.</h2><p>Great food and new discoveries await.</p><b>SPECIAL DEALS EVERY DAY</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" data-slide="burger"><img decoding="async" src="https://images.pexels.com/photos/20185767/pexels-photo-20185767.jpeg?auto=compress&cs=tinysrgb&w=850" alt="Fresh grilled beef burger with fries" loading="lazy"><div class="food-feature-copy"><small>ALEGN FOOD SPECIAL</small><h2>Delicious deals for every day</h2><p>Your favourites, at prices you'll love.</p><b>UP TO 20% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" data-slide="grill"><img decoding="async" src="https://images.pexels.com/photos/27819676/pexels-photo-27819676.jpeg?auto=compress&cs=tinysrgb&w=850" alt="Grilled food platter with pizza and vegetables" loading="lazy"><div class="food-feature-copy"><small>GRILL & GATHER</small><h2>Make every meal special</h2><p>Bring everyone together over great food.</p><b>15% OFF SELECTED MEALS</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" data-slide="pizza"><img decoding="async" src="https://images.pexels.com/photos/27960109/pexels-photo-27960109.jpeg?auto=compress&cs=tinysrgb&w=850" alt="Fresh pizza and colourful salad" loading="lazy"><div class="food-feature-copy"><small>PIZZA LOVERS</small><h2>A slice of something amazing</h2><p>Find your next favourite slice.</p><b>UP TO 15% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" data-slide="fresh"><img decoding="async" src="https://images.pexels.com/photos/27909227/pexels-photo-27909227.jpeg?auto=compress&cs=tinysrgb&w=850" alt="Fresh grilled chicken and vegetable platter" loading="lazy"><div class="food-feature-copy"><small>FRESH CHOICES</small><h2>Fresh flavour, feel-good value</h2><p>Discover delicious meals made for you.</p><b>10% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" data-slide="feast"><img decoding="async" src="https://images.pexels.com/photos/20321807/pexels-photo-20321807.jpeg?auto=compress&cs=tinysrgb&w=850" alt="Gourmet spread of meals, pasta and desserts" loading="lazy"><div class="food-feature-copy"><small>SOMETHING FOR EVERYONE</small><h2>Explore more. Taste more.</h2><p>Great food and new discoveries await.</p><b>SPECIAL DEALS EVERY DAY</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="burger"><img decoding="async" src="https://images.pexels.com/photos/20185767/pexels-photo-20185767.jpeg?auto=compress&cs=tinysrgb&w=850" alt="" loading="lazy"><div class="food-feature-copy"><small>ALEGN FOOD SPECIAL</small><h2>Delicious deals for every day</h2><p>Your favourites, at prices you'll love.</p><b>UP TO 20% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="grill"><img decoding="async" src="https://images.pexels.com/photos/27819676/pexels-photo-27819676.jpeg?auto=compress&cs=tinysrgb&w=850" alt="" loading="lazy"><div class="food-feature-copy"><small>GRILL & GATHER</small><h2>Make every meal special</h2><p>Bring everyone together over great food.</p><b>15% OFF SELECTED MEALS</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="pizza"><img decoding="async" src="https://images.pexels.com/photos/27960109/pexels-photo-27960109.jpeg?auto=compress&cs=tinysrgb&w=850" alt="" loading="lazy"><div class="food-feature-copy"><small>PIZZA LOVERS</small><h2>A slice of something amazing</h2><p>Find your next favourite slice.</p><b>UP TO 15% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="fresh"><img decoding="async" src="https://images.pexels.com/photos/27909227/pexels-photo-27909227.jpeg?auto=compress&cs=tinysrgb&w=850" alt="" loading="lazy"><div class="food-feature-copy"><small>FRESH CHOICES</small><h2>Fresh flavour, feel-good value</h2><p>Discover delicious meals made for you.</p><b>10% OFF</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
+  <article class="premium-slide food-feature-slide" aria-hidden="true" data-slide="feast"><img decoding="async" src="https://images.pexels.com/photos/20321807/pexels-photo-20321807.jpeg?auto=compress&cs=tinysrgb&w=850" alt="" loading="lazy"><div class="food-feature-copy"><small>SOMETHING FOR EVERYONE</small><h2>Explore more. Taste more.</h2><p>Great food and new discoveries await.</p><b>SPECIAL DEALS EVERY DAY</b><span class="food-feature-cta">Explore offers <span aria-hidden="true">→</span></span></div></article>
  </div>
  <div class="food-feature-count" aria-hidden="true"><span>5 CURATED DEALS</span><span class="food-feature-progress"><i></i></span><span>SCROLLING OFFERS</span></div>
 </section>
@@ -428,11 +390,11 @@ main.wrap{background:transparent}
 
 <div class="food-section-heading"><h2>Special Offers</h2><button onclick="document.getElementById('foodMenu').scrollIntoView({behavior:'smooth'})">FILTER</button></div>
 <div class="food-offers">
-<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=360&q=55" alt="Pizza offer"><span>10% OFF</span><b>Pizza favourites</b><small>From ETB 280</small></article>
-<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=360&q=55" alt="Burger offer"><span>15% OFF</span><b>Classic burger</b><small>From ETB 390</small></article>
-<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=360&q=55" alt="Grilled food offer"><span>12% OFF</span><b>Grilled delights</b><small>From ETB 420</small></article>
-<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=360&q=55" alt="Fresh salad offer"><span>10% OFF</span><b>Fresh & healthy</b><small>From ETB 250</small></article>
-<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=360&q=55" alt="Vegetable bowl offer"><span>8% OFF</span><b>Healthy bowls</b><small>From ETB 300</small></article>
+<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=85" alt="Pizza offer"><span>10% OFF</span><b>Pizza favourites</b><small>From ETB 280</small></article>
+<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=85" alt="Burger offer"><span>15% OFF</span><b>Classic burger</b><small>From ETB 390</small></article>
+<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=85" alt="Grilled food offer"><span>12% OFF</span><b>Grilled delights</b><small>From ETB 420</small></article>
+<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=85" alt="Fresh salad offer"><span>10% OFF</span><b>Fresh & healthy</b><small>From ETB 250</small></article>
+<article><img decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=85" alt="Vegetable bowl offer"><span>8% OFF</span><b>Healthy bowls</b><small>From ETB 300</small></article>
 </div>
 <div class="food-section-heading"><h2>Nearby Restaurants</h2><button onclick="document.getElementById('foodRestaurants').scrollIntoView({behavior:'smooth'})">FILTER</button></div>
 <div class="food-restaurants" id="foodRestaurants">
@@ -662,8 +624,8 @@ all:[
 {n:'Travel Carry-on',p:'4,100',loc:'Bole, Addis Ababa',e:'🧳',c:'pink',b:'TRAVEL',i:'https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=700&q=85'}
 ]
 };
-function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img decoding="async" class="product-photo" src="'+p.i.replace(/w=\d+/,"w=180").replace(/q=\d+/,"q=38")+'" alt="'+p.n+'" loading="lazy" fetchpriority="low" onerror="this.remove()"><span class="product-emoji">'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
-function renderProducts(){document.getElementById('offersList').innerHTML=productSets.offers.slice(0,3).map(productCard).join('');document.getElementById('arrivalsList').innerHTML=productSets.arrivals.slice(0,3).map(productCard).join('');document.getElementById('allProductsList').innerHTML=productSets.all.slice(0,8).map(productCard).join('')}
+function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img decoding="async" class="product-photo" src="'+p.i+'" alt="'+p.n+'" loading="lazy" onerror="this.remove()"><span class="product-emoji">'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
+function renderProducts(){document.getElementById('offersList').innerHTML=productSets.offers.map(productCard).join('');document.getElementById('arrivalsList').innerHTML=productSets.arrivals.map(productCard).join('');document.getElementById('allProductsList').innerHTML=productSets.all.map(productCard).join('')}
 function openProduct(name){notify(name+' · Demo product preview. Seller details and checkout will be connected later.')}
 
 const demoJobs=[['Social Media Manager','Brightpath','Addis Ababa · Full-time','Marketing'],['Junior Web Developer','TechBridge','Remote · Full-time','Technology'],['Sales Representative','Ethio Trade','Addis Ababa · Contract','Sales'],['Graphic Designer','Creative Hub','Hybrid · Part-time','Design'],['Customer Support Officer','Unity Services','Addis Ababa · Full-time','Customer Service']];
@@ -1532,25 +1494,29 @@ if(get()?.access_token)profile();
 </style>
 <script id="alegn-home-hero-image-fallback">
 (function(){
- function setupHeroImages(){
-  const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
-  images.forEach(function(img,index){
-   if(img.dataset.heroFallbackBound==='1')return;
-   img.dataset.heroFallbackBound='1';
-   function useFallback(){
-    if(img.dataset.heroFallbackUsed==='1')return;
-    img.dataset.heroFallbackUsed='1';
-    const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1200';
-    img.src=fallback;
-   }
-   img.addEventListener('error',useFallback);
-   if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
-   // The first image can fail before this late inline script attaches its listener.
-   if(img.complete&&img.naturalWidth===0)useFallback();
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages,{once:true});
- else setupHeroImages();
+  function setupHeroImages(){
+    const images=document.querySelectorAll('#home #premiumWindow .home-premium-slide img');
+    images.forEach(function(img,index){
+      if(img.dataset.heroFallbackBound==='1')return;
+      img.dataset.heroFallbackBound='1';
+      img.addEventListener('error',function(){
+        if(img.dataset.heroFallbackUsed==='1'){
+          console.error('[ALEGN hero] Image and fallback both failed:',img.currentSrc||img.src);
+          return;
+        }
+        img.dataset.heroFallbackUsed='1';
+        const fallback='https://images.pexels.com/photos/2954405/pexels-photo-2954405.jpeg?auto=compress&cs=tinysrgb&w=1600';
+        console.warn('[ALEGN hero] Primary image failed; loading fallback image:',img.currentSrc||img.src);
+        img.src=fallback;
+      });
+      img.addEventListener('load',function(){
+        if(img.naturalWidth>0)console.info('[ALEGN hero] Image loaded:',img.currentSrc||img.src,img.naturalWidth+'x'+img.naturalHeight);
+      },{once:true});
+      if(index===0){img.loading='eager';img.fetchPriority='high';img.decoding='async';}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupHeroImages);
+  else setupHeroImages();
 })();
 </script>
 
@@ -1673,31 +1639,34 @@ html,body{min-height:100%!important;height:auto!important;overflow-x:hidden!impo
 body{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
 body.al-scroll-locked{overflow:hidden!important}
 </style>
-<script  id="alegn-page-scroll-recovery-script">
+<script id="alegn-page-scroll-recovery-script">
 (function(){
   const body=document.body,root=document.documentElement;
-  function hasOpenModal(){
+  function openModal(){
     return Array.from(document.querySelectorAll('.market-modal.open')).some(m=>{
       const cs=getComputedStyle(m);
       return cs.display!=='none'&&cs.visibility!=='hidden';
     });
   }
   function syncScroll(){
-    if(hasOpenModal()){
-      if(body.style.overflow!=='hidden')body.style.overflow='hidden';
-      if(!body.classList.contains('al-scroll-locked'))body.classList.add('al-scroll-locked');
+    if(openModal()){
+      body.classList.add('al-scroll-locked');
+      body.style.overflow='hidden';
       return;
     }
-    if(body.style.overflow==='hidden')body.style.removeProperty('overflow');
-    if(body.style.position==='fixed')body.style.removeProperty('position');
-    if(body.style.top)body.style.removeProperty('top');
-    if(body.style.width)body.style.removeProperty('width');
-    if(body.classList.contains('al-scroll-locked'))body.classList.remove('al-scroll-locked');
-    if(root.style.overflow==='hidden')root.style.removeProperty('overflow');
+    body.classList.remove('al-scroll-locked');
+    body.style.removeProperty('overflow');
+    body.style.removeProperty('position');
+    body.style.removeProperty('top');
+    body.style.removeProperty('width');
+    root.style.removeProperty('overflow');
+    root.style.overflowY='auto';
+    body.style.overflowY='auto';
   }
   const observer=new MutationObserver(syncScroll);
   function start(){
     document.querySelectorAll('.market-modal').forEach(m=>observer.observe(m,{attributes:true,attributeFilter:['class','style','hidden']}));
+    observer.observe(body,{attributes:true,attributeFilter:['style','class']});
     syncScroll();
     window.addEventListener('pageshow',syncScroll);
     window.addEventListener('popstate',()=>setTimeout(syncScroll,0));
@@ -1705,9 +1674,11 @@ body.al-scroll-locked{overflow:hidden!important}
     document.addEventListener('click',e=>{
       if(e.target.closest('[onclick*="closeMarket"],[data-close-modal],.market-modal-close'))setTimeout(syncScroll,0);
     },true);
+    setInterval(()=>{if(!openModal()&&(body.style.overflow==='hidden'||body.classList.contains('al-scroll-locked')))syncScroll()},700);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();</script>
+})();
+</script>
 
 </body></html>
 <style id="alegn-food-compact-back-button">
@@ -1818,60 +1789,51 @@ body.al-scroll-locked{overflow:hidden!important}
 </style>
 <script id="alegn-home-carousel-manual-auto-v2-script">
 (function(){
- const win=document.getElementById('premiumWindow');
- const track=document.getElementById('premiumTrack');
+ const win=document.getElementById('premiumWindow'),track=document.getElementById('premiumTrack');
  if(!win||!track||win.dataset.manualAutoReady)return;
- const slides=Array.from(track.children).slice(0,3);
- if(slides.length!==3)return;
  win.dataset.manualAutoReady='1';
- track.replaceChildren(...slides);
- const firstCopy=slides[0].cloneNode(true);
- firstCopy.setAttribute('aria-hidden','true');
- const copyImage=firstCopy.querySelector('img');
- if(copyImage){copyImage.loading='lazy';copyImage.fetchPriority='low';copyImage.alt='';}
- track.appendChild(firstCopy);
- slides.forEach((slide,index)=>{
-   const img=slide.querySelector('img');
-   if(img){img.loading=index===0?'eager':'lazy';img.decoding='async';if(index===0)img.fetchPriority='high';}
- });
- let index=0,timer=0,resumeTimer=0,manual=false,scrollEnd=0;
- const width=()=>Math.max(1,win.clientWidth);
- function goTo(next,smooth=true){index=next;win.scrollTo({left:next*width(),behavior:smooth?'smooth':'auto'});}
+ const originalSlides=Array.from(track.children).slice(0,7);
+ if(originalSlides.length!==7)return;
+ // Keep a clean seven-image loop; the second set is the seamless wraparound.
+ track.innerHTML='';
+ originalSlides.forEach((slide)=>track.appendChild(slide));
+ originalSlides.forEach((slide)=>{const copy=slide.cloneNode(true);copy.setAttribute('aria-hidden','true');const img=copy.querySelector('img');if(img)img.loading='lazy';track.appendChild(copy)});
+ let index=0,timer=null,resumeTimer=null,manual=false;
+ const gap=()=>0;
+ function width(){return win.clientWidth+gap()}
+ function goTo(n,smooth=true){
+  index=n;
+  win.scrollTo({left:n*width(),behavior:smooth?'smooth':'auto'});
+ }
  function schedule(){
-   clearTimeout(timer);
-   if(manual||document.hidden)return;
-   timer=setTimeout(()=>{
-     if(index>=2){
-       goTo(7,true);
-       setTimeout(()=>{if(index>=6){win.scrollTo({left:0,behavior:'auto'});index=0;schedule();}},700);
-     }else{goTo(index+1,true);schedule();}
-   },3800);
+  clearTimeout(timer);
+  if(manual)return;
+  timer=setTimeout(()=>{
+   if(index>=6){goTo(7,true);setTimeout(()=>{if(index===7){win.scrollTo({left:0,behavior:'auto'});index=0;schedule()}},650)}
+   else {goTo(index+1,true);schedule()}
+  },3000);
  }
- function pauseForUser(){
-   manual=true;clearTimeout(timer);clearTimeout(resumeTimer);
-   resumeTimer=setTimeout(()=>{
-     manual=false;
-     let n=Math.round(win.scrollLeft/width());
-     if(n>=7){win.scrollTo({left:0,behavior:'auto'});n=0;}
-     index=Math.max(0,Math.min(2,n));schedule();
-   },3500);
+ function userActivity(){
+  manual=true;clearTimeout(timer);clearTimeout(resumeTimer);
+  resumeTimer=setTimeout(()=>{manual=false;const w=width();index=Math.max(0,Math.min(13,Math.round(win.scrollLeft/w)));if(index>=7){win.scrollTo({left:(index-7)*w,behavior:'auto'});index-=7;}schedule()},3000);
  }
+ let scrollEnd;
  win.addEventListener('scroll',()=>{
-   clearTimeout(scrollEnd);
-   scrollEnd=setTimeout(()=>{
-     let n=Math.round(win.scrollLeft/width());
-     if(n>=7){win.scrollTo({left:0,behavior:'auto'});n=0;}
-     index=Math.max(0,Math.min(6,n));
-   },140);
+  clearTimeout(scrollEnd);
+  scrollEnd=setTimeout(()=>{
+   const w=width();let n=Math.round(win.scrollLeft/w);
+   if(n>=7){win.scrollTo({left:(n-7)*w,behavior:'auto'});n-=7;}
+   index=Math.max(0,Math.min(6,n));
+  },120);
  },{passive:true});
- win.addEventListener('touchstart',pauseForUser,{passive:true});
- win.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){pauseForUser();win.dataset.dragX=e.clientX;win.dataset.dragScroll=win.scrollLeft;}},{passive:true});
- win.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&win.dataset.dragX!==undefined){const dx=Number(win.dataset.dragX)-e.clientX;if(Math.abs(dx)>2)win.scrollLeft=Number(win.dataset.dragScroll)+dx;}},{passive:true});
- function endDrag(){delete win.dataset.dragX;delete win.dataset.dragScroll;}
+ win.addEventListener('touchstart',userActivity,{passive:true});
+ win.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){userActivity();track.classList.add('is-dragging');win.dataset.dragX=e.clientX;win.dataset.dragScroll=win.scrollLeft}}, {passive:true});
+ win.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&win.dataset.dragX!==undefined){const dx=Number(win.dataset.dragX)-e.clientX;if(Math.abs(dx)>2)win.scrollLeft=Number(win.dataset.dragScroll)+dx}}, {passive:true});
+ function endDrag(){delete win.dataset.dragX;delete win.dataset.dragScroll;track.classList.remove('is-dragging')}
  win.addEventListener('pointerup',endDrag);win.addEventListener('pointercancel',endDrag);win.addEventListener('pointerleave',endDrag);
- win.addEventListener('wheel',pauseForUser,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else{manual=false;schedule();}});
- setTimeout(schedule,900);
+ win.addEventListener('wheel',userActivity,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else{manual=false;schedule()}});
+ schedule();
 })();
 </script>
 
@@ -1949,7 +1911,25 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #home .cat{min-height:140px!important}
 @media(max-width:600px){#home .cat .emoji{width:68px!important;height:68px!important}#home .cat{min-height:130px!important}}
 </style>
-<script  id="alegn-real-category-photos-v3-script">/* Keep the lightweight inline category icons; do not load remote category photos. */</script>
+<script id="alegn-real-category-photos-v3-script">
+(function(){
+ const photos={
+  Devices:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=240&q=85',
+  Jobs:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=240&q=85',
+  Foods:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=240&q=85',
+  Hotels:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=240&q=85',
+  Fashion:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=240&q=85',
+  Rent:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=240&q=85',
+  Groceries:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=240&q=85'
+ };
+ document.querySelectorAll('#home .cat').forEach(card=>{
+  const name=card.dataset.name,host=card.querySelector('.emoji');
+  if(!host||!photos[name])return;
+  const img=document.createElement('img');img.src=photos[name];img.alt=name+' category';img.loading='lazy';img.decoding='async';
+  host.replaceChildren(img);host.setAttribute('aria-hidden','true');
+ });
+})();
+</script>
 
 <script id="alegn-marketplace-categories-v1-script">
 (function(){
