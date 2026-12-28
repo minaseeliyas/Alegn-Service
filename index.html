@@ -768,20 +768,19 @@ document.getElementById('searchForm').addEventListener('submit',e=>{
  const q=document.getElementById('query').value.trim().toLowerCase().replace(/\\s+/g,' ');
  if(!q){notify('Enter a product or category to search.');return}
  const categoryAliases=[
-  {name:'Devices',terms:['device','devices','electronics','electronic','phone','phones','mobile','mobiles','laptop','computer','tablet']},
-  {name:'Jobs',terms:['job','jobs','career','careers','vacancy','vacancies','employment']},
-  {name:'Foods',terms:['food','foods','restaurant','restaurants','meal','meals']},
-  {name:'Hotels',terms:['hotel','hotels','hotel room','hotel rooms','guesthouse','guest house','resort','lodging','stay','stays','accommodation','book a hotel','book hotel']},
-  {name:'Fashion',terms:['fashion','clothes','clothing','shoes','dress','dresses','bag','bags']},
-  {name:'Rent',terms:['rent','rental','rentals','house rent','car rent','apartment rent']},
-  {name:'Groceries',terms:['grocery','groceries','vegetable','vegetables','fruit','fruits']}
+  {name:'Devices',terms:['device','devices','electronics','electronic','phone','phones','mobile','mobiles','smartphone','smartphones','iphone','android','laptop','computer','computers','tablet','tablets','headphone','headphones','charger','camera','tv','television']},
+  {name:'Jobs',terms:['job','jobs','career','careers','vacancy','vacancies','employment','work','hiring','recruitment','internship','internships']},
+  {name:'Foods',terms:['food','foods','restaurant','restaurants','meal','meals','burger','burgers','pizza','chicken','breakfast','lunch','dinner','coffee','cafe','cafes','delivery food']},
+  {name:'Hotels',terms:['hotel','hotels','hotel room','hotel rooms','guesthouse','guest house','resort','lodging','stay','stays','accommodation','book a hotel','book hotel','room booking']},
+  {name:'Fashion',terms:['fashion','clothes','clothing','apparel','shirt','shirts','trousers','jeans','shoes','sneakers','dress','dresses','bag','bags','accessories']},
+  {name:'Rent',terms:['rent','rental','rentals','house rent','car rent','apartment rent','apartment','apartments','house for rent','homes for rent','vehicle rental','camera rental','equipment rental']},
+  {name:'Groceries',terms:['grocery','groceries','vegetable','vegetables','fruit','fruits','market items','supermarket','foodstuff','foodstuffs','grains','milk','eggs','bread']}
  ];
  const matchedCategory=categoryAliases.find(c=>c.terms.some(t=>q===t||q.includes(t)));
  if(matchedCategory){
-  if(matchedCategory.name==='Hotels'){openCategory('Hotels');return}
-  if(matchedCategory.name==='Foods'){openFoodCategory();return}
-  if(matchedCategory.name==='Jobs'){showPage('jobs');return}
-  if(typeof openCategory==='function'){openCategory(matchedCategory.name);return}
+  const routes={Devices:()=>openCategory('Devices'),Jobs:()=>showPage('jobs'),Foods:()=>openFoodCategory(),Hotels:()=>openCategory('Hotels'),Fashion:()=>openCategory('Fashion'),Rent:()=>openCategory('Rent'),Groceries:()=>openCategory('Groceries')};
+  routes[matchedCategory.name]();
+  return;
  }
  const results=productSets.all.filter(p=>(p.n+' '+p.loc+' '+p.b).toLowerCase().includes(q));
  showPage('home');
