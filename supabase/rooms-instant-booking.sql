@@ -1,6 +1,7 @@
 -- ALEGN Rooms: approved listings and instant reservations.
 -- Run this migration in the Supabase SQL Editor for the ALEGN project.
 
+create extension if not exists pgcrypto;
 create extension if not exists btree_gist;
 
 create table if not exists public.room_listings (
