@@ -291,6 +291,13 @@ main.wrap{background:transparent}
 #marketplace .market-card{transition:transform .22s,box-shadow .22s;cursor:pointer}
 #marketplace .market-card:active{transform:scale(.98)}
 @media(max-width:600px){.fashion-searchline{gap:7px}.fashion-filter-toggle{padding:0 12px;min-height:46px}.fashion-filter-fields{grid-template-columns:1fr 1fr}.fashion-sort-field{grid-column:1/-1}.fashion-filter-panel{padding:13px}.fashion-searchbox input{font-size:12px!important}}
+</style><style id="alegn-fashion-action-compact">
+#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-actions{display:flex;gap:9px;margin:10px 0 13px;align-items:center}
+#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-action{flex:0 1 auto;min-height:42px;padding:8px 13px;border-radius:12px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 7px #1717140d}
+#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-action>span{width:26px;height:26px;min-width:26px;border-radius:8px;font-size:16px}
+#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-action b{font-size:11px;white-space:nowrap}
+#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-action small{display:none}
+@media(max-width:420px){#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-actions{gap:7px}#marketplace:has(#marketHero[data-fashion-banner="1"]) .market-action{padding:8px 10px}}
 </style></head>
 <body>
 <header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><button class="account" onclick="openAuth()">Sign in</button></header>
@@ -1650,7 +1657,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   Hotels:{title:'Hotels & Stays',intro:'Discover hotels, guest houses, resorts, lodges and rooms. Compare locations, amenities and nightly rates.',art:'🏨',post:'List your hotel',explore:'Explore hotels',cats:['Hotel','Guest house','Resort','Lodge','Room / Apartment'],unit:['Per night','Per room','Per person'],samples:[
    ['Capital View Hotel','Hotel','4,500','Bole, Addis Ababa','🏨'],['Sunrise Boutique Hotel','Hotel','3,800','Kazanchis, Addis Ababa','🛎️'],['Lakeside Resort','Resort','5,200','Hawassa, Ethiopia','🌴']
   ]},
-  Fashion:{title:'Fashion & Beauty',intro:'Find clothing, shoes, bags, accessories and beauty products from local sellers.',art:'👗',post:'Sell fashion items',explore:'Explore fashion',cats:['Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'],unit:['Per item','Per set'],samples:[
+  Fashion:{title:'Fashion & Beauty',intro:'Find clothing, shoes, bags, accessories and beauty products from local sellers.',art:'👗',post:'Sell fashion',explore:'Explore fashion',cats:['Men','Women','Shoes','T-shirts','Dresses','Bags','Watches','Accessories','Beauty'],unit:['Per item','Per set'],samples:[
    ['Women’s casual dress','Women','1,350','Piazza, Addis Ababa','👗'],['Classic sneakers','Shoes','2,100','Piazza, Addis Ababa','👟'],['Minimalist handbag','Bags','1,750','Kazanchis, Addis Ababa','👜']
   ]},
   Rent:{title:'Rent spaces, vehicles & equipment',intro:'Find homes, rooms, cars, cameras, microphones, speakers and event equipment to rent.',art:'🔑',post:'List an item for rent',explore:'Explore rentals',cats:['House / Apartment','Car','Camera','Microphone','Speaker','Event equipment','Other'],unit:['Per hour','Per day','Per week','Per month'],samples:[
