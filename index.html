@@ -1673,34 +1673,31 @@ html,body{min-height:100%!important;height:auto!important;overflow-x:hidden!impo
 body{touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
 body.al-scroll-locked{overflow:hidden!important}
 </style>
-<script id="alegn-page-scroll-recovery-script">
+<script  id="alegn-page-scroll-recovery-script">
 (function(){
   const body=document.body,root=document.documentElement;
-  function openModal(){
+  function hasOpenModal(){
     return Array.from(document.querySelectorAll('.market-modal.open')).some(m=>{
       const cs=getComputedStyle(m);
       return cs.display!=='none'&&cs.visibility!=='hidden';
     });
   }
   function syncScroll(){
-    if(openModal()){
-      body.classList.add('al-scroll-locked');
-      body.style.overflow='hidden';
+    if(hasOpenModal()){
+      if(body.style.overflow!=='hidden')body.style.overflow='hidden';
+      if(!body.classList.contains('al-scroll-locked'))body.classList.add('al-scroll-locked');
       return;
     }
-    body.classList.remove('al-scroll-locked');
-    body.style.removeProperty('overflow');
-    body.style.removeProperty('position');
-    body.style.removeProperty('top');
-    body.style.removeProperty('width');
-    root.style.removeProperty('overflow');
-    root.style.overflowY='auto';
-    body.style.overflowY='auto';
+    if(body.style.overflow==='hidden')body.style.removeProperty('overflow');
+    if(body.style.position==='fixed')body.style.removeProperty('position');
+    if(body.style.top)body.style.removeProperty('top');
+    if(body.style.width)body.style.removeProperty('width');
+    if(body.classList.contains('al-scroll-locked'))body.classList.remove('al-scroll-locked');
+    if(root.style.overflow==='hidden')root.style.removeProperty('overflow');
   }
   const observer=new MutationObserver(syncScroll);
   function start(){
     document.querySelectorAll('.market-modal').forEach(m=>observer.observe(m,{attributes:true,attributeFilter:['class','style','hidden']}));
-    observer.observe(body,{attributes:true,attributeFilter:['style','class']});
     syncScroll();
     window.addEventListener('pageshow',syncScroll);
     window.addEventListener('popstate',()=>setTimeout(syncScroll,0));
@@ -1708,11 +1705,9 @@ body.al-scroll-locked{overflow:hidden!important}
     document.addEventListener('click',e=>{
       if(e.target.closest('[onclick*="closeMarket"],[data-close-modal],.market-modal-close'))setTimeout(syncScroll,0);
     },true);
-    setInterval(()=>{if(!openModal()&&(body.style.overflow==='hidden'||body.classList.contains('al-scroll-locked')))syncScroll()},700);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();
-</script>
+})();</script>
 
 </body></html>
 <style id="alegn-food-compact-back-button">
@@ -1954,25 +1949,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #home .cat{min-height:140px!important}
 @media(max-width:600px){#home .cat .emoji{width:68px!important;height:68px!important}#home .cat{min-height:130px!important}}
 </style>
-<script id="alegn-real-category-photos-v3-script">
-(function(){
- const photos={
-  Devices:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=240&q=85',
-  Jobs:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=240&q=85',
-  Foods:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=240&q=85',
-  Hotels:'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=240&q=85',
-  Fashion:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=240&q=85',
-  Rent:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=240&q=85',
-  Groceries:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=240&q=85'
- };
- document.querySelectorAll('#home .cat').forEach(card=>{
-  const name=card.dataset.name,host=card.querySelector('.emoji');
-  if(!host||!photos[name])return;
-  const img=document.createElement('img');img.src=photos[name];img.alt=name+' category';img.loading='lazy';img.decoding='async';
-  host.replaceChildren(img);host.setAttribute('aria-hidden','true');
- });
-})();
-</script>
+<script  id="alegn-real-category-photos-v3-script">/* Keep the lightweight inline category icons; do not load remote category photos. */</script>
 
 <script id="alegn-marketplace-categories-v1-script">
 (function(){
