@@ -63,6 +63,7 @@ revoke all on public.room_listings, public.room_bookings from anon, authenticate
 
 create or replace function public.book_room_instant(
   p_listing_id uuid,
+  p_guest_id uuid,
   p_check_in date,
   p_check_out date,
   p_guests integer,
@@ -74,7 +75,7 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_user uuid := auth.uid();
+  v_user uuid := p_guest_id;
   v_room public.room_listings%rowtype;
   v_booking public.room_bookings%rowtype;
   v_nights integer;
@@ -114,5 +115,5 @@ begin
 end;
 $$;
 
-revoke all on function public.book_room_instant(uuid,date,date,integer,text,text) from public, anon;
-grant execute on function public.book_room_instant(uuid,date,date,integer,text,text) to authenticated;
+revoke all on function public.book_room_instant(uuid,uuid,date,date,integer,text,text) from public, anon, authenticated;
+grant execute on function public.book_room_instant(uuid,uuid,date,date,integer,text,text) to service_role;
