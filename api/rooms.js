@@ -40,7 +40,7 @@ export default async function handler(req, res) {
         !Number.isInteger(Number(guests)) || Number(guests) < 1 || !String(customer_name || "").trim() || !String(customer_phone || "").trim())
       return send(res, 400, { error: "Enter valid dates, guests, your name and phone number." });
     const { data, error } = await admin.rpc("book_room_instant", {
-      p_listing_id: listing_id, p_check_in: check_in, p_check_out: check_out,
+      p_listing_id: listing_id, p_guest_id: auth.user.id, p_check_in: check_in, p_check_out: check_out,
       p_guests: Number(guests), p_customer_name: String(customer_name).trim(),
       p_customer_phone: String(customer_phone).trim()
     });
