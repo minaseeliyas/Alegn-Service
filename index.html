@@ -2428,3 +2428,27 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 }
 @media(prefers-reduced-motion:reduce){#marketplace #marketHero[data-rent-banner="1"] *{transition:none!important}}
 </style>
+
+
+<style id="alegn-category-motion-hard-fix">
+/* Final override: keep the homepage category icons moving even when Android
+   has Reduce animations enabled or earlier styles disabled the rail. */
+#home #railViewport{display:block!important;overflow:hidden!important;overflow-x:hidden!important;position:relative!important;touch-action:pan-y!important}
+#home #rail{
+ display:flex!important;flex-wrap:nowrap!important;width:max-content!important;
+ animation:alegnCategoryMarquee 22s linear infinite!important;
+ animation-play-state:running!important;
+ transform:translate3d(0,0,0)!important;
+ transition:none!important;will-change:transform!important;
+}
+#home #rail .cat[aria-hidden="true"]{display:flex!important;visibility:visible!important;pointer-events:none!important}
+#home #rail.paused{animation-play-state:paused!important}
+@keyframes alegnCategoryMarquee{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #rail{animation:alegnCategoryMarquee 22s linear infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0)!important}
+}
+@media(min-width:700px){#home #rail{animation-duration:28s!important}}
+</style>
