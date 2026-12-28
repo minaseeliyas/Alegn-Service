@@ -2548,3 +2548,99 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 #marketplace:has(.rooms-hero) .market-card-art{min-height:145px}
 @media(max-width:520px){#marketplace .rooms-hero{min-height:205px;padding:20px 17px}#marketplace .rooms-hero-art{width:76px;height:76px;flex-basis:76px;border-radius:24px;font-size:54px}#marketplace .rooms-hero h1{font-size:29px}#marketplace .rooms-perks{gap:5px}#marketplace .rooms-perks span{font-size:9px;padding:6px 8px}}
 </style>
+
+
+<style id="alegn-rooms-instant-ui">
+#marketplace .rooms-experience{margin-top:18px}
+#marketplace .rooms-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+#marketplace .rooms-toolbar button,#marketplace .rooms-toolbar input,#marketplace .rooms-toolbar select{border:1px solid #e8dfbd;background:#fff;border-radius:12px;padding:11px 13px;color:#171714;font:inherit}
+#marketplace .rooms-toolbar input{flex:1;min-width:150px}
+#marketplace .rooms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#marketplace .room-card{background:#fff;border:1px solid #eee7d4;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #1717140c}
+#marketplace .room-card img{width:100%;height:180px;object-fit:cover;display:block;background:#f5f0df}
+#marketplace .room-card-body{padding:14px}
+#marketplace .room-card h3{font-size:16px;margin:0 0 6px}
+#marketplace .room-card p{font-size:12px;color:#6c685b;margin:5px 0}
+#marketplace .room-price{font-weight:900;font-size:17px;margin:12px 0}
+#marketplace .room-price small{font-size:11px;color:#777;font-weight:600}
+#marketplace .room-card button,#marketplace .rooms-primary{border:0;border-radius:11px;background:#171714;color:#ffc400;font-weight:850;padding:11px 15px;cursor:pointer}
+#marketplace .rooms-primary{background:#ffc400;color:#171714}
+#marketplace .rooms-panel{background:#fff;border:1px solid #eee7d4;border-radius:17px;padding:16px;margin:16px 0}
+#marketplace .rooms-panel h3{margin:0 0 10px}
+#marketplace .rooms-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#marketplace .rooms-form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:750;color:#514a37}
+#marketplace .rooms-form-grid input,#marketplace .rooms-form-grid select,#marketplace .rooms-form-grid textarea{width:100%;min-width:0;border:1px solid #e4dfd2;border-radius:10px;padding:11px;background:#fff;font:inherit;color:#171714}
+#marketplace .rooms-form-grid .full{grid-column:1/-1}
+#marketplace .rooms-result{font-size:13px;font-weight:700;margin-top:10px;white-space:pre-wrap}
+#marketplace .rooms-modal{position:fixed;inset:0;z-index:1000;background:#171714a8;display:none;align-items:center;justify-content:center;padding:15px}
+#marketplace .rooms-modal.open{display:flex}
+#marketplace .rooms-dialog{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:19px;padding:19px}
+#marketplace .rooms-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#marketplace .rooms-dialog-head button{border:0;background:#f4f1e7;border-radius:50%;width:36px;height:36px;font-size:22px}
+#marketplace .rooms-empty{background:#fff;border:1px dashed #d8c98f;border-radius:15px;padding:25px;text-align:center;color:#6b6248}
+#marketplace .rooms-booking-row{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;font-size:12px}
+@media(max-width:760px){#marketplace .rooms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#marketplace .room-card img{height:145px}}
+@media(max-width:430px){#marketplace .rooms-grid{grid-template-columns:1fr}#marketplace .room-card img{height:190px}#marketplace .rooms-form-grid{grid-template-columns:1fr}}
+</style>
+<script id="alegn-rooms-instant-booking">
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const session=()=>{try{return JSON.parse(localStorage.getItem('alegn_job_session')||'null')}catch(e){return null}};
+ const headers=()=>({Authorization:'Bearer '+(session()?.access_token||'')});
+ async function api(method,body){const r=await fetch('/api/rooms',{method,headers:{'Content-Type':'application/json',...headers()},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Rooms request failed');return d}
+ let rooms=[],selected=null;
+ function ensureUI(){
+  let root=$('roomsExperience');if(root)return root;
+  root=document.createElement('div');root.id='roomsExperience';root.className='rooms-experience';
+  const listings=$('marketListings');listings.insertAdjacentElement('afterend',root);
+  return root;
+ }
+ function showExperience(){
+  if(!$('marketplace')?.classList.contains('active'))return;
+  if(!/Rooms|Stays/i.test($('marketTitle')?.textContent||''))return;
+  $('marketListings').style.display='none';
+  $('marketNote').style.display='none';
+  $('marketExtraFilters').style.display='none';
+  $('marketSearch').placeholder='Search rooms, apartments and stays...';
+  const root=ensureUI();
+  root.innerHTML='<div class="rooms-hero" style="display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(120deg,#171714,#34301f);color:#fff;border-radius:20px;padding:22px 25px;min-height:170px"><div><span style="color:#ffc400;font-size:11px;font-weight:900;letter-spacing:1.5px">ALEGN ROOMS</span><h2 style="font-size:clamp(25px,4vw,38px);margin:8px 0">Book your next stay.</h2><p style="color:#e5dfce;font-size:13px;margin:0">Private rooms, guesthouses, apartments and more — confirmed instantly.</p><div class="rooms-perks" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span>✓ Instant confirmation</span><span>✓ Real availability</span><span>✓ Secure reservation</span></div></div><div class="rooms-hero-art" style="font-size:76px;color:#ffc400">⌂</div></div>'+
+  '<div class="rooms-toolbar"><input id="roomsSearch" type="search" placeholder="Search by title or area"><select id="roomsType"><option value="">All room types</option><option>Private room</option><option>Entire home</option><option>Shared room</option><option>Guesthouse</option><option>Apartment</option><option>Hotel room</option></select><button type="button" onclick="window.alRoomsLoad()">Refresh</button></div>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:8px 0">Available rooms</h2><span id="roomsCount" style="font-size:12px;color:#665d43"></span></div><div id="roomsGrid" class="rooms-grid"><div class="rooms-empty">Loading available rooms…</div></div>'+
+  '<section class="rooms-panel"><h3>Are you a room owner?</h3><p style="font-size:12px;color:#6b6658">List your room on ALEGN. Listings become public after admin approval.</p><button class="rooms-primary" type="button" onclick="window.alRoomsToggleHost()">List your room</button><div id="roomsHostForm" hidden style="margin-top:15px"><form id="roomsHostFormInner"><div class="rooms-form-grid">'+
+  '<label>Listing title *<input name="title" required placeholder="e.g. Sunny private room near Bole"></label><label>Room type *<select name="room_type" required><option value="">Choose type</option><option>Private room</option><option>Entire home</option><option>Shared room</option><option>Guesthouse</option><option>Apartment</option><option>Hotel room</option></select></label>'+
+  '<label>City *<input name="city" required value="Addis Ababa"></label><label>Area / subcity *<input name="area" required placeholder="e.g. Bole"></label><label>Full address *<input name="address" required placeholder="Street or landmark"></label><label>Price per night (ETB) *<input name="price_per_night" type="number" min="1" required></label><label>Maximum guests *<input name="capacity" type="number" min="1" max="30" value="2" required></label><label class="full">Photo URLs *<textarea name="images" required rows="2" placeholder="Paste at least one direct https image URL; separate multiple URLs with commas"></textarea></label><label class="full">Amenities<input name="amenities" placeholder="Wi-Fi, private bathroom, kitchen, parking"></label><label class="full">Description *<textarea name="description" required rows="3" placeholder="Describe the room, facilities and house rules"></textarea></label></div><button class="rooms-primary" style="margin-top:12px" type="submit">Submit room for approval</button><p id="roomsHostResult" class="rooms-result" aria-live="polite"></p></form></div></section>'+
+  '<section class="rooms-panel"><h3>Your room activity</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="window.alRoomsMyBookings()">My bookings</button><button type="button" onclick="window.alRoomsOwnerBookings()">Owner reservations</button></div><div id="roomsActivity" style="margin-top:10px"></div></section>'+
+  '<div class="rooms-modal" id="roomsBookingModal" role="dialog" aria-modal="true"><div class="rooms-dialog"><div class="rooms-dialog-head"><div><span style="color:#a17a00;font-size:10px;font-weight:900;letter-spacing:1px">INSTANT BOOKING</span><h2 id="roomsBookingTitle" style="margin:4px 0">Book this room</h2></div><button type="button" onclick="window.alRoomsClose()">×</button></div><form id="roomsBookingForm"><div class="rooms-form-grid"><label>Check-in *<input type="date" name="check_in" required></label><label>Check-out *<input type="date" name="check_out" required></label><label>Guests *<input type="number" name="guests" min="1" value="1" required></label><label>Your full name *<input name="customer_name" required></label><label class="full">Phone number *<input name="customer_phone" type="tel" required placeholder="+251..."></label></div><p id="roomsPriceEstimate" style="font-weight:800;margin:12px 0"></p><button class="rooms-primary" type="submit">Confirm and book now</button><p id="roomsBookingResult" class="rooms-result" aria-live="polite"></p></form></div></div>';
+  $('roomsSearch').addEventListener('input',render);
+  $('roomsType').addEventListener('change',render);
+  $('roomsHostFormInner').addEventListener('submit',submitHost);
+  $('roomsBookingForm').addEventListener('submit',submitBooking);
+  $('roomsBookingForm').querySelectorAll('[name=check_in],[name=check_out],[name=guests]').forEach(x=>x.addEventListener('change',updateEstimate));
+  load();
+ }
+ function render(){
+  const q=($('roomsSearch')?.value||'').toLowerCase(),type=$('roomsType')?.value||'';
+  const rows=rooms.filter(r=>(!type||r.room_type===type)&&(!q||[r.title,r.city,r.area,r.description].join(' ').toLowerCase().includes(q)));
+  $('roomsCount').textContent=rows.length+' approved listing(s)';
+  $('roomsGrid').innerHTML=rows.length?rows.map(r=>'<article class="room-card"><img loading="lazy" decoding="async" src="'+esc(r.images?.[0]||'')+'" alt="'+esc(r.title)+'"><div class="room-card-body"><h3>'+esc(r.title)+'</h3><p>'+esc(r.room_type)+' · '+esc(r.area)+', '+esc(r.city)+'</p><p>Up to '+esc(r.capacity)+' guest(s)</p><div class="room-price">ETB '+Number(r.price_per_night).toLocaleString()+' <small>/ night</small></div><button type="button" onclick="window.alRoomsBook(\''+esc(r.id)+'\')">View & book</button></div></article>').join(''):'<div class="rooms-empty" style="grid-column:1/-1">No approved rooms found yet. Please check back soon or change your filters.</div>';
+ }
+ async function load(){const grid=$('roomsGrid');if(!grid)return;grid.innerHTML='<div class="rooms-empty">Loading available rooms…</div>';try{const d=await api('GET');rooms=d.rooms||[];render()}catch(e){grid.innerHTML='<div class="rooms-empty">'+esc(e.message)+'</div>'}}
+ function loginRequired(){if(!session()?.access_token){if(typeof window.openAuth==='function')window.openAuth('login');throw Error('Please sign in to continue with booking or listing a room.')} }
+ window.alRoomsLoad=load;
+ window.alRoomsToggleHost=()=>{try{loginRequired();$('roomsHostForm').hidden=!$('roomsHostForm').hidden}catch(e){alert(e.message)}};
+ window.alRoomsBook=id=>{try{loginRequired();selected=rooms.find(r=>r.id===id);if(!selected)return;$('roomsBookingTitle').textContent=selected.title;$('roomsBookingForm').reset();$('roomsBookingForm').querySelector('[name=guests]').max=selected.capacity;$('roomsBookingForm').querySelector('[name=guests]').value=1;const today=new Date();const min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$('roomsBookingForm').querySelector('[name=check_in]').min=min;$('roomsBookingForm').querySelector('[name=check_out]').min=min;$('roomsBookingResult').textContent='';$('roomsBookingModal').classList.add('open');document.body.style.overflow='hidden';updateEstimate()}catch(e){alert(e.message)}};
+ window.alRoomsClose=()=>{$('roomsBookingModal')?.classList.remove('open');document.body.style.overflow=''};
+ function updateEstimate(){if(!selected)return;const f=new FormData($('roomsBookingForm')),a=new Date(f.get('check_in')),b=new Date(f.get('check_out')),n=Math.round((b-a)/86400000);$('roomsPriceEstimate').textContent=n>0?'Estimated total: ETB '+(n*Number(selected.price_per_night)).toLocaleString()+' for '+n+' night(s)':'Select check-in and check-out dates to see the total.'}
+ async function submitBooking(e){e.preventDefault();if(!selected)return;const btn=e.submitter;btn.disabled=true;btn.textContent='Confirming…';$('roomsBookingResult').textContent='Checking availability and confirming your reservation…';try{const d=Object.fromEntries(new FormData(e.currentTarget).entries());d.guests=Number(d.guests);const result=await api('POST',{action:'book',listing_id:selected.id,...d});$('roomsBookingResult').textContent='BOOKING CONFIRMED\nReference: '+result.booking.booking_reference+'\nTotal: ETB '+Number(result.booking.total_price).toLocaleString()+'\nYour room is reserved instantly.';btn.textContent='Confirmed';}catch(err){$('roomsBookingResult').textContent=err.message;btn.disabled=false;btn.textContent='Confirm and book now'} }
+ async function submitHost(e){e.preventDefault();try{loginRequired();const d=Object.fromEntries(new FormData(e.currentTarget).entries());d.action='create';d.price_per_night=Number(d.price_per_night);d.capacity=Number(d.capacity);d.images=d.images.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);d.amenities=d.amenities.split(',').map(x=>x.trim()).filter(Boolean);const result=await api('POST',d);$('roomsHostResult').textContent=result.message+' Your listing ID: '+result.listing.id; e.currentTarget.reset();}catch(err){$('roomsHostResult').textContent=err.message}}
+ async function activity(action){const box=$('roomsActivity');box.textContent='Loading…';try{loginRequired();const d=await api('POST',{action});const rows=d.bookings||[];box.innerHTML=rows.length?rows.map(b=>'<div class="rooms-booking-row"><span><b>'+esc(b.room_listings?.title||b.booking_reference)+'</b><br>'+esc(b.check_in)+' → '+esc(b.check_out)+' · '+esc(b.guests)+' guest(s)<br><small>'+esc(b.booking_reference||'')+' · '+esc(b.customer_name||'')+'</small></span><b>ETB '+Number(b.total_price).toLocaleString()+'<br><small>'+esc(b.status)+'</small></b></div>').join(''):'No reservations found.'}catch(e){box.textContent=e.message}}
+ window.alRoomsMyBookings=()=>activity('my_bookings');
+ window.alRoomsOwnerBookings=()=>activity('owner_bookings');
+ const title=$('marketTitle');
+ if(title){new MutationObserver(showExperience).observe(title,{childList:true,subtree:true,characterData:true});}
+ const original=window.openMarketCategory;
+ if(original)window.openMarketCategory=function(cat){const r=original(cat);setTimeout(showExperience,0);return r};
+ document.addEventListener('click',e=>{if(e.target?.id==='roomsBookingModal')window.alRoomsClose()});
+})();
+</script>
