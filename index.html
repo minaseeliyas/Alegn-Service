@@ -3087,3 +3087,86 @@ button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!importa
 .bottom-nav .nav-btn.post.active{color:#171714!important}
 </style>
 
+
+
+<style id="alegn-four-item-glassy-spark-nav">
+/* Four evenly spaced destinations in a floating glass navigation bar. */
+.bottom-nav{
+  width:min(370px,calc(100% - 32px))!important;
+  max-width:370px!important;
+  height:70px!important;
+  padding:7px 10px!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:rgba(255,255,255,.66)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 12px 34px rgba(36,36,36,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+  backdrop-filter:blur(24px) saturate(180%)!important;
+}
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.66),rgba(255,255,255,.18) 38%,rgba(255,196,0,.13) 72%,rgba(255,255,255,.5));
+}
+.bottom-nav::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-55%;
+  left:-42%;
+  width:38%;
+  height:210%;
+  pointer-events:none;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  animation:al-nav-glass-spark 7s ease-in-out infinite;
+}
+@keyframes al-nav-glass-spark{
+  0%,18%{left:-42%;opacity:0}
+  28%{opacity:.8}
+  55%,100%{left:112%;opacity:0}
+}
+.bottom-nav .nav-inner{
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:3px!important;
+}
+.bottom-nav .nav-btn{
+  min-width:0!important;
+  color:#55534c!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  border-radius:18px!important;
+}
+.bottom-nav .nav-btn.active,
+.bottom-nav .nav-btn[aria-current="page"]{
+  color:#171714!important;
+}
+.bottom-nav .nav-btn.active::before,
+.bottom-nav .nav-btn[aria-current="page"]::before{
+  width:19px!important;
+  height:3px!important;
+  background:#ffc400!important;
+}
+.bottom-nav .nav-btn .ico{font-size:21px!important}
+.bottom-nav .nav-btn.post{
+  background:rgba(255,255,255,.78)!important;
+  color:#171714!important;
+  border:1px solid rgba(255,196,0,.55)!important;
+  box-shadow:0 4px 14px rgba(36,36,36,.10),inset 0 1px 0 #fff!important;
+}
+@media(max-width:380px){
+  .bottom-nav{width:calc(100% - 26px)!important;height:66px!important;padding:6px 7px!important}
+  .bottom-nav .nav-btn{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottom-nav::after{animation:none!important;display:none!important}
+}
+</style>
