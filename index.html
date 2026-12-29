@@ -810,12 +810,11 @@ function activateCategory(card){
  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
  const category=aliases[name]||name;
  if(['Fashion','Devices','Rent','Hotels','Groceries'].includes(category)){
-  const open=()=>{if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return true}return false};
-  if(open())return;
-  // The category module can finish initializing after the home rail is bound.
-  let attempts=0;
-  const retry=()=>{if(open())return;if(++attempts<20){setTimeout(retry,100);return}notify('This category is temporarily unavailable. Please refresh and try again.')};
-  setTimeout(retry,50);
+  // Use the marketplace module's canonical category router. It is exposed
+  // after initialization and opens the actual category page, not a selection toast.
+  if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return}
+  if(typeof window.activateCategory==='function'){window.activateCategory(card);return}
+  // Do not show a false refresh error; leave the card ready for the next tap.
   return;
  }
  notify('Category page is not available yet.');
@@ -3204,40 +3203,4 @@ button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!importa
 #home .home-recommended-categories #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
 @media(max-width:600px){#home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){flex-basis:82px!important;width:82px!important;min-width:82px!important;height:88px!important;min-height:88px!important}}
 </style>
-<script id="alegn-home-category-click-reliability">
-(()=>{
- const rail=document.querySelector('#home .home-recommended-categories #rail');
- if(!rail||rail.dataset.categoryCaptureBound==='1')return;
- rail.dataset.categoryCaptureBound='1';
- rail.addEventListener('click',event=>{
-  const card=event.target.closest('.cat:not([aria-hidden="true"])');
-  if(!card||!rail.contains(card))return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  const name=(card.dataset.name||'').trim();
-  if(!name)return;
-  if(name==='Foods'){if(typeof window.openFoodCategory==='function')window.openFoodCategory();else if(typeof openFoodCategory==='function')openFoodCategory();return;}
-  if(name==='Jobs'){if(typeof window.showPage==='function')window.showPage('jobs');return;}
-  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
-  const category=aliases[name]||name;
-  const open=()=>{
-   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return true;}
-   // The marketplace module also exposes this handler after initialization.
-   const card=rail.querySelector('.cat[data-name="'+category+'"]:not([aria-hidden="true"])');
-   if(card&&typeof window.activateCategory==='function'){window.activateCategory(card);return true;}
-   return false;
-  };
-  if(open())return;
-  let attempts=0;
-  const retry=()=>{if(open())return;if(++attempts<60){setTimeout(retry,100);return;}
-   // Never leave the user with a misleading "temporarily unavailable" toast.
-   // Re-attempt through the page's normal category entry point when it appears.
-   if(typeof window.activateCategory==='function'){
-    const card=rail.querySelector('.cat[data-name="'+category+'"]:not([aria-hidden="true"])');
-    if(card)window.activateCategory(card);
-   }
-  };
-  setTimeout(retry,50);
- },true);
-})();
-</script>
+
