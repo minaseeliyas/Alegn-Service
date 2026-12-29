@@ -1831,33 +1831,39 @@ html body>header.wrap.top .header-search-row .header-filter svg{width:22px!impor
 </script>
 
 <style id="alegn-home-banner-fit-final">
+/* One complete banner at a time: image and card move together, with a 4-second pause per slide. */
 #home #premiumWindow.home-feature-cards{
- display:block!important;width:100%!important;max-width:100%!important;
+ display:block!important;position:relative!important;width:100%!important;max-width:100%!important;
  height:clamp(160px,42vw,220px)!important;min-height:0!important;
  padding:0!important;margin:0 0 18px!important;overflow:hidden!important;
- border-radius:18px!important;box-sizing:border-box!important;
+ border-radius:18px!important;box-sizing:border-box!important;scroll-snap-type:none!important;
 }
 #home #premiumWindow .home-feature-track{
  display:flex!important;flex-wrap:nowrap!important;gap:0!important;
  width:100%!important;height:100%!important;padding:0!important;
- animation:alegnHeroLoop 27s linear infinite!important;
+ animation:alegnBannerFourSecondSlides 14.4s infinite!important;
+ will-change:transform;
 }
 #home #premiumWindow .home-feature-card{
  display:block!important;position:relative!important;
- flex:0 0 100%!important;width:100%!important;max-width:100%!important;
- min-width:100%!important;height:100%!important;min-height:0!important;
- margin:0!important;padding:0!important;overflow:hidden!important;
- border-radius:0!important;box-sizing:border-box!important;
+ flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:100%!important;
+ height:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border-radius:0!important;box-sizing:border-box!important;
 }
 #home #premiumWindow .home-feature-card img{
- display:block!important;width:100%!important;height:100%!important;
- max-width:none!important;object-fit:cover!important;object-position:center!important;
- margin:0!important;padding:0!important;background:transparent!important;
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;
+ background:transparent!important;
+}
+@keyframes alegnBannerFourSecondSlides{
+ 0%,27.78%{transform:translateX(0)}
+ 33.33%,61.11%{transform:translateX(-100%)}
+ 66.67%,94.44%{transform:translateX(-200%)}
+ 100%{transform:translateX(-300%)}
 }
 #home #premiumWindow:hover .home-feature-track{animation-play-state:paused!important}
-@media(max-width:600px){
- #home #premiumWindow.home-feature-cards{height:clamp(155px,48vw,195px)!important}
-}
+@media(max-width:600px){#home #premiumWindow.home-feature-cards{height:clamp(155px,48vw,195px)!important}}
+@media(prefers-reduced-motion:reduce){#home #premiumWindow .home-feature-track{animation:none!important}}
 </style>
 
 </body></html>
