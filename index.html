@@ -2824,3 +2824,24 @@ html body>header.wrap.top .header-actions{display:flex!important;align-self:auto
 html body>header.wrap.top .header-icon{width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:16px!important;background:rgba(255,255,255,.42)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;color:#242424!important;box-shadow:0 5px 16px rgba(92,65,0,.10)!important}
 @media(max-width:600px){html body>header.wrap.top .header-top-row{gap:8px!important}html body>header.wrap.top .header-location{height:36px!important;max-width:calc(100% - 96px)!important}html body>header.wrap.top .location-copy{font-size:11px!important}html body>header.wrap.top .header-icon{width:40px!important;height:40px!important;border-radius:14px!important}}
 </style>
+
+<style id="alegn-search-shorter-filter-aligned">
+/* Shorter search field; filter sits immediately to its right, aligned under the cart. */
+html body>header.wrap.top .header-search-row{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:9px!important;width:100%!important;max-width:900px!important;margin:0 auto!important;
+}
+html body>header.wrap.top .header-search-row #searchForm{
+ flex:0 1 78%!important;width:78%!important;max-width:78%!important;min-width:0!important;
+}
+html body>header.wrap.top .header-search-row .header-filter{
+ flex:0 0 44px!important;width:44px!important;height:44px!important;
+}
+@media(max-width:600px){
+ html body>header.wrap.top .header-search-row{gap:8px!important}
+ html body>header.wrap.top .header-search-row #searchForm{
+  flex:0 1 calc(100% - 54px)!important;width:calc(100% - 54px)!important;max-width:calc(100% - 54px)!important;
+ }
+ html body>header.wrap.top .header-search-row .header-filter{flex-basis:42px!important;width:42px!important;height:42px!important}
+}
+</style>
