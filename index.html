@@ -3078,8 +3078,12 @@ button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!importa
 .bottom-nav .nav-btn.post i{color:#242424!important;fill:currentColor!important}
 </style>
 
+
 <style id="alegn-post-nav-label-final">
-/* Replace the plus icon with a clear Post label in the center navigation action. */
-.bottom-nav .nav-btn.post{font-size:11px!important;font-weight:900!important;letter-spacing:.1px!important;width:56px!important;height:50px!important;transform:translateY(-8px)!important}
+/* Keep Post aligned and typographically consistent with the other navigation items. */
+.bottom-nav .nav-btn.post{width:auto!important;min-width:0!important;height:100%!important;justify-self:stretch!important;align-self:stretch!important;padding:7px 0 0!important;transform:none!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#171714!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:9px!important;font-weight:700!important;letter-spacing:0!important}
+.bottom-nav .nav-btn.post::before{top:3px!important;background:transparent!important}
 .bottom-nav .nav-btn.post .ico{display:none!important}
+.bottom-nav .nav-btn.post.active{color:#171714!important}
 </style>
+
