@@ -2785,7 +2785,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   if(!rail||!vp||rail.dataset.motionReady)return;
   rail.dataset.motionReady='1';
   let animation=null,distance=0,drag=null,current=0,resizeTimer;
-  function read(){return parseFloat(rail.style.left)||0}
+  function read(){return parseFloat(getComputedStyle(rail).left)||0}
   function stop(){current=read();if(animation){animation.cancel();animation=null}rail.style.left=current+'px'}
   function play(from){
    if(distance<1)return;
