@@ -429,7 +429,7 @@ main.wrap{background:transparent}
 </style>
 </head>
 <body>
-<header class="wrap top"><div class="header-top-row"><button class="header-location" type="button" aria-label="Set location" title="Set location" onclick="(function(){const n=document.getElementById('alegnLocationName');const v=(n&&n.textContent.trim())||localStorage.getItem('alegn_location')||'Addis Ababa, Ethiopia';window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v),'_blank','noopener');})()"><svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-copy" id="alegnLocationName">Addis Ababa, Ethiopia</span></button><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></div><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
+<header class="wrap top"><div class="header-top-row"><button class="header-location" type="button" aria-label="Set location" title="Set location" onclick="getAlegnDeviceLocation()" aria-label="Use my phone location" title="Use my phone location"><svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-copy" id="alegnLocationName">Addis Ababa, Ethiopia</span></button><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></div><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
 <main class="wrap">
 <section id="home" class="page active">
 
@@ -1798,6 +1798,29 @@ html body>header.wrap.top .header-search-row .header-filter{flex:0 0 44px!import
 html body>header.wrap.top .header-search-row .header-filter svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 @media(max-width:600px){html body>header.wrap.top .header-search-row{gap:8px!important}html body>header.wrap.top .header-search-row .header-filter{flex-basis:42px!important;width:42px!important;height:42px!important;border-radius:14px!important}}
 </style>
+<script id="alegn-device-location">
+(function(){
+ window.getAlegnDeviceLocation=function(){
+  const label=document.getElementById("alegnLocationName");
+  if(!navigator.geolocation){if(typeof notify==="function")notify("Your browser does not support phone location.");else alert("Your browser does not support phone location.");return;}
+  const previous=label?label.textContent:"";
+  if(label)label.textContent="Finding your location…";
+  navigator.geolocation.getCurrentPosition(function(position){
+   const lat=position.coords.latitude,lon=position.coords.longitude;
+   try{localStorage.setItem("alegn_location_coords",JSON.stringify({latitude:lat,longitude:lon,accuracy:position.coords.accuracy,updatedAt:Date.now()}));}catch(e){}
+   if(label)label.textContent="Your current location";
+   if(typeof notify==="function")notify("Your phone location was found.");
+   window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lat+","+lon),"_blank","noopener");
+  },function(error){
+   if(label)label.textContent=previous||"Tap to locate";
+   let message="Could not get your location. Please enable Location permission and GPS, then try again.";
+   if(error&&error.code===1)message="Location permission was denied. Allow location access for this site in your browser settings.";
+   else if(error&&error.code===3)message="Location request timed out. Turn on GPS and try again.";
+   if(typeof notify==="function")notify(message);else alert(message);
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ };
+})();
+</script>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
