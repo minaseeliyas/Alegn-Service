@@ -1,16 +1,11 @@
 {
   "rewrites": [
-    {
-      "source": "/api/food/restaurants",
-      "destination": "/api/food?resource=restaurants"
-    },
-    {
-      "source": "/api/food/orders",
-      "destination": "/api/food?resource=orders"
-    },
-    {
-      "source": "/api/food/tables",
-      "destination": "/api/food?resource=tables"
-    }
+    { "source": "/api/marketplace", "destination": "/api/auth?resource=marketplace" },
+    { "source": "/api/food/restaurants", "destination": "/api/auth?resource=food&food_action=restaurants" },
+    { "source": "/api/food/orders", "destination": "/api/auth?resource=food&food_action=orders" },
+    { "source": "/api/food/tables", "destination": "/api/auth?resource=food&food_action=tables" },
+    { "source": "/api/rooms", "destination": "/api/auth?resource=rooms" },
+    { "source": "/api/business", "destination": "/api/auth?resource=business" },
+    { "source": "/api/admin/food", "destination": "/api/admin/moderation?resource=food" }
   ]
 }
