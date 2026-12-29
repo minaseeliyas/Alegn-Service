@@ -408,9 +408,18 @@ main.wrap{background:transparent}
 .header-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .header-icon:active{transform:scale(.94)}
 @media(max-width:600px){.header-actions{gap:8px}.header-icon{width:40px;height:40px}}
-</style>\n</head>
+</style>\n<style id="alegn-search-inside-green-header">
+.top{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:24px!important;padding-top:22px!important;padding-bottom:24px!important}
+.top .header-actions{align-self:flex-end!important}
+.top .search-area{display:block!important;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:0!important}
+.top .search{display:flex!important;width:100%!important;height:58px!important;min-height:58px!important;background:#fff!important;border:1px solid #e8f0e9!important;border-radius:16px!important;padding:6px 7px 6px 16px!important;box-shadow:0 5px 16px #064e2b24!important}
+.top .search input{min-width:0!important;flex:1!important;background:transparent!important;color:#242424!important;font-size:14px!important}
+.top .search button{height:44px!important;border-radius:12px!important;background:#ffc400!important;color:#242424!important}
+@media(max-width:600px){.top{gap:20px!important;padding:16px 14px 20px!important}.top .search{height:52px!important;min-height:52px!important;border-radius:14px!important;padding-left:12px!important}.top .search button{height:40px!important;padding:0 12px!important;font-size:12px!important}.top .search input{font-size:12px!important}}
+</style>
+</head>
 <body>
-<header class="wrap top"><a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">አ</span>ALEGN</a><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></header>
+<header class="wrap top"><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></header>
 <main class="wrap">
 <section id="home" class="page active">
 <div class="search-area"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form></div>
