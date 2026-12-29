@@ -2868,3 +2868,64 @@ html body>header.wrap.top .header-search-row .header-filter{
  html body>header.wrap.top .header-search-row .header-filter{flex-basis:42px!important;width:42px!important;height:42px!important}
 }
 </style>
+
+
+<style id="alegn-home-ux-polish-2026">
+/* Hero carousel: keep the full promotional image visible and make swipe affordance clear. */
+#home .home-feature-cards{position:relative;padding-bottom:22px;scroll-padding-inline:2px}
+#home .home-feature-card{background:#fff8df}
+#home .home-feature-card img{object-fit:contain!important;object-position:center!important;background:#fff8df}
+#home .home-feature-dots{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;align-items:center;gap:7px;pointer-events:auto}
+#home .home-feature-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#25252545;transition:width .2s,background .2s}
+#home .home-feature-dot[aria-current="true"]{width:20px;background:#252525}
+/* Search and filter now read as one combined search control. */
+.header-search-row{display:flex!important;align-items:stretch!important;gap:0!important}
+.header-search-row .search{flex:1 1 auto!important;min-width:0;border-radius:15px 0 0 15px!important}
+.header-search-row .header-filter{flex:0 0 48px!important;margin:0!important;border-radius:0 15px 15px 0!important;border:1px solid #e8dfc5!important;border-left:0!important;background:#fff!important;min-height:52px!important}
+/* Make the offer rail the visual feature; other product rails remain compact. */
+#home .product-section:has(#offersList) .product-rail{align-items:stretch;padding:2px 2px 14px}
+#home #offersList .product-card:first-child{flex-basis:min(72vw,270px);box-shadow:0 8px 22px #8c6b0020;border:1px solid #f0d36b}
+#home #offersList .product-card:first-child .product-art{height:clamp(155px,43vw,205px)}
+#home .product-section:has(#arrivalsList) .product-rail{padding-bottom:18px}
+#home .product-section:has(#arrivalsList) .heading{margin-top:4px}
+#home .product-section:has(#arrivalsList) .heading h2{font-weight:750}
+#home .product-section:has(#arrivalsList) .heading>span{font-size:11px}
+/* Prevent the last product rows from sitting behind the floating bottom navigation. */
+main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+#home{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+#home>.product-section:last-of-type{padding-bottom:calc(52px + env(safe-area-inset-bottom))!important}
+.bottom-nav{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+@media(max-width:600px){
+ .header-search-row .header-filter{flex-basis:46px!important;min-height:50px!important}
+ #home .home-feature-card{flex-basis:88vw;width:88vw;height:clamp(155px,42vw,190px)}
+ #home .product-section:has(#offersList) .product-rail{padding-bottom:16px}
+ #home #offersList .product-card:first-child{flex-basis:76vw}
+ main.wrap{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+}
+</style>
+<script id="alegn-home-ux-polish-script">
+(function(){
+ const root=document.getElementById('premiumWindow');
+ if(root&&!root.querySelector('.home-feature-dots')){
+  const cards=[...root.querySelectorAll('.home-feature-card:not([aria-hidden="true"])')];
+  if(cards.length>1){
+   const dots=document.createElement('div');dots.className='home-feature-dots';dots.setAttribute('aria-label','Banner slides');
+   cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='home-feature-dot';b.setAttribute('aria-label','Show banner '+(i+1));b.setAttribute('aria-current',i===0?'true':'false');b.addEventListener('click',()=>card.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'}));dots.appendChild(b)});
+   root.appendChild(dots);
+   const update=()=>{const idx=Math.max(0,cards.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-root.getBoundingClientRect().left)<Math.abs(cards[best].getBoundingClientRect().left-root.getBoundingClientRect().left)?i:best,0));[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===idx?'true':'false'))};
+   root.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});update();
+  }
+ }
+ // De-duplicate repeated fixed chat/menu controls when they expose the same action.
+ const candidates=[...document.querySelectorAll('button,a,[role="button"]')].filter(el=>{
+  const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  return cs.position==='fixed'&&r.width>=34&&r.width<=76&&r.height>=34&&r.height<=76&&r.left>innerWidth*.55&&r.top>innerHeight*.25;
+ });
+ const seen=new Set();
+ candidates.forEach(el=>{
+  const signature=(el.getAttribute('aria-label')||el.getAttribute('title')||el.getAttribute('onclick')||el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+  if(!signature)return;
+  if(seen.has(signature)){el.style.setProperty('display','none','important')}else seen.add(signature);
+ });
+})();
+</script>
