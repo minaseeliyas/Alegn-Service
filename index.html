@@ -379,7 +379,6 @@ main.wrap{background:transparent}
 #home .home-recommended-categories .rail-viewport{overflow-x:auto;mask-image:none}
 #home .home-recommended-categories .rail{gap:8px;padding:2px 1px 8px}
 #home .home-recommended-categories .cat{width:auto;min-width:fit-content;min-height:0;height:39px;flex-direction:row;justify-content:center;gap:0;padding:0 16px;border:1px solid #e8e5dc;border-radius:24px;background:#fff;color:#292929;font-size:12px;font-weight:700;box-shadow:none}
-#home .home-recommended-categories .cat .cat-icon{display:none!important}
 #home .home-recommended-categories .cat.selected,#home .home-recommended-categories .cat:focus-visible{background:#ffc400;border-color:#ffc400;color:#242424}
 #home .home-recommended-categories .cat:hover{transform:none}
 #home .product-rail{gap:11px;padding-bottom:10px}
@@ -2890,17 +2889,11 @@ html body>header.wrap.top .header-search-row .header-filter{
 #home .product-section:has(#arrivalsList) .heading{margin-top:4px}
 #home .product-section:has(#arrivalsList) .heading h2{font-weight:750}
 #home .product-section:has(#arrivalsList) .heading>span{font-size:11px}
-/* Prevent the last product rows from sitting behind the floating bottom navigation. */
-main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
-#home{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
-#home>.product-section:last-of-type{padding-bottom:calc(52px + env(safe-area-inset-bottom))!important}
-.bottom-nav{bottom:calc(14px + env(safe-area-inset-bottom))!important}
 @media(max-width:600px){
  .header-search-row .header-filter{flex-basis:46px!important;min-height:50px!important}
  #home .home-feature-card{flex-basis:88vw;width:88vw;height:clamp(155px,42vw,190px)}
  #home .product-section:has(#offersList) .product-rail{padding-bottom:16px}
  #home #offersList .product-card:first-child{flex-basis:76vw}
- main.wrap{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
 }
 </style>
 <script id="alegn-home-ux-polish-script">
@@ -2931,82 +2924,6 @@ main.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 </script>
 
 
-<style id="alegn-home-layout-correction-2026-12">
-/* Reserve a real scrollable tail below the final home cards. The fixed nav is
-   intentionally kept fixed; the page content must be able to scroll clear of it. */
-html,body{min-height:100%;overscroll-behavior-y:auto}
-body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
-main.wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
-#home{padding-bottom:0!important;scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
-#home::after{content:"";display:block;flex:0 0 calc(170px + env(safe-area-inset-bottom));width:100%;min-height:calc(170px + env(safe-area-inset-bottom))}
-#home>.product-section:last-of-type{padding-bottom:24px!important;margin-bottom:0!important}
-.bottom-nav{z-index:10000!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
-@supports(padding:max(0px)){
- body{padding-bottom:max(190px,calc(190px + env(safe-area-inset-bottom)))!important}
- main.wrap{padding-bottom:max(190px,calc(190px + env(safe-area-inset-bottom)))!important}
-}
-/* Make the final Discover Products section the visual change-up: one wide
-   editorial feature followed by the normal compact product cards. */
-#home #allProductsList .product-card:first-child{
- grid-column:1/-1!important;display:grid!important;
- grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
- min-height:170px!important;border-radius:18px!important;
- box-shadow:0 9px 24px rgba(65,48,0,.10)!important;
- border:1px solid #efd36b!important;overflow:hidden!important
-}
-#home #allProductsList .product-card:first-child .product-art{
- height:100%!important;min-height:170px!important
-}
-#home #allProductsList .product-card:first-child .product-info{
- display:flex!important;flex-direction:column!important;justify-content:center!important;
- padding:16px!important
-}
-#home #allProductsList .product-card:first-child .product-info h3{
- white-space:normal!important;font-size:16px!important;line-height:1.25!important
-}
-#home #allProductsList .product-card:first-child .product-price{font-size:18px!important}
-#home .home-recommended-categories .heading h2{font-size:17px!important}
-#home .home-recommended-categories .heading span{font-size:10px!important}
-@media(max-width:600px){
- body{padding-bottom:calc(205px + env(safe-area-inset-bottom))!important}
- main.wrap{padding-bottom:calc(205px + env(safe-area-inset-bottom))!important}
- #home::after{flex-basis:calc(185px + env(safe-area-inset-bottom));min-height:calc(185px + env(safe-area-inset-bottom))}
- #home #allProductsList .product-card:first-child{min-height:145px!important}
- #home #allProductsList .product-card:first-child .product-art{min-height:145px!important}
- #home #allProductsList .product-card:first-child .product-info{padding:11px!important}
- #home #allProductsList .product-card:first-child .product-info h3{font-size:14px!important}
-}
-@media(max-width:380px){
- #home #allProductsList .product-card:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-}
-</style>
-<script id="alegn-remove-redundant-floating-bubble">
-(function(){
- const isBottomRightBubble=el=>{
-  if(!el||el.nodeType!==1||el.closest('.bottom-nav,.toast,[role="dialog"],.market-modal,.rooms-modal'))return false;
-  const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
-  const small=r.width>=32&&r.width<=82&&r.height>=32&&r.height<=82;
-  const lowerRight=r.right>innerWidth-105&&r.bottom>innerHeight-190;
-  const fixed=cs.position==='fixed'||cs.position==='sticky';
-  const round=parseFloat(cs.borderRadius)>=Math.min(r.width,r.height)*.35||el.tagName==='IFRAME';
-  return small&&lowerRight&&fixed&&round;
- };
- function clean(){
-  document.querySelectorAll('body button,body a,body [role="button"],body iframe').forEach(el=>{
-   if(isBottomRightBubble(el)){
-    el.setAttribute('data-alegn-hidden-bubble','1');
-    el.style.setProperty('display','none','important');
-    el.style.setProperty('visibility','hidden','important');
-    el.style.setProperty('pointer-events','none','important');
-   }
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
- window.addEventListener('load',clean,{once:true});
- const observer=new MutationObserver(()=>clean());
- observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),12000);
-})();
-</script>
+
 
 
