@@ -681,7 +681,7 @@ function renderJobs(){document.getElementById('vacancies').innerHTML=demoJobs.ma
 function saveJob(i){if(!saved.includes(i))saved.push(i);notify('Vacancy saved.');}
 function renderSaved(){const el=document.getElementById('savedList');if(!saved.length){el.className='panel empty';el.innerHTML='<div class="emoji">♡</div>No saved items yet.';return}el.className='';el.innerHTML=saved.map(i=>'<div class="vacancy"><h3>'+demoJobs[i][0]+'</h3><p>'+demoJobs[i][1]+' · '+demoJobs[i][2]+'</p></div>').join('')}
 function applyJob(){pendingJob=true;openAuth('signup')}
-function openAuth(mode='login'){document.getElementById('authTitle').textContent=mode==='signup'?'Create your account':'Sign in';showPage('auth')}
+function openAuth(mode='login'){return window.openAuth(mode)}
 function startSeeker(){showPage('seeker')}
 function startEmployer(){showPage('employer')}
 renderProducts();
