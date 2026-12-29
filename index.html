@@ -732,7 +732,7 @@ all:[
 {n:'Travel Carry-on',p:'4,100',loc:'Bole, Addis Ababa',e:'🧳',c:'pink',b:'TRAVEL',i:'https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=420&q=60'}
 ]
 };
-function productCard(p){return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img decoding="async" class="product-photo" src="'+p.i+'" alt="'+p.n+'" loading="lazy" onerror="this.remove()"><span class="product-emoji">'+p.e+'</span><span class="product-badge">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
+function productCard(p){const badgeText=String(p.b||'');const badgeClass=/new/i.test(badgeText)?'product-badge is-new':/(%|off|deal)/i.test(badgeText)?'product-badge is-discount':'product-badge';return '<article class="product-card" onclick="openProduct(\''+p.n.replace(/'/g,"\\'")+'\')"><div class="product-art '+p.c+'"><img decoding="async" class="product-photo" src="'+p.i+'" alt="'+p.n+'" loading="lazy" onerror="this.remove()"><span class="product-emoji">'+p.e+'</span><span class="'+badgeClass+'">'+p.b+'</span><button class="product-heart" aria-label="Save '+p.n+'" onclick="event.stopPropagation();notify(\'Sign in to save products.\')">♡</button></div><div class="product-info"><h3>'+p.n+'</h3><div><span class="product-price">ETB '+p.p+'</span>'+(p.old?'<span class="product-old">'+p.old+'</span>':'')+'</div><div class="product-location">⌖ '+p.loc+'</div></div></article>'}
 function renderProducts(){document.getElementById('offersList').innerHTML=productSets.offers.map(productCard).join('');document.getElementById('arrivalsList').innerHTML=productSets.arrivals.map(productCard).join('');document.getElementById('allProductsList').innerHTML=productSets.all.map(productCard).join('')}
 function openProduct(name){notify(name+' · Demo product preview. Seller details and checkout will be connected later.')}
 
@@ -2927,3 +2927,38 @@ html body>header.wrap.top .header-search-row .header-filter{
 
 
 
+
+
+<style id="alegn-semantic-color-system">
+:root{
+ --color-primary-yellow:#FFC400;
+ --color-background:#FFEE58;
+ --color-card-bg:#FFFFFF;
+ --color-black:#242424;
+ --color-text-secondary:#77766F;
+ --color-accent-terracotta:#C65D3A;
+ --color-success-green:#2F855A;
+ --color-alert-red:#C53030;
+}
+html,body,body{background:var(--color-background)!important;color:var(--color-black)!important}
+.top,.bottom-nav{background:var(--color-primary-yellow)!important;color:var(--color-black)!important;border-color:transparent!important}
+.top .brand,.top .brand span,.top a,.bottom-nav .nav-btn,.bottom-nav .nav-btn.active{color:var(--color-black)!important}
+.top .mark{background:var(--color-black)!important;color:var(--color-primary-yellow)!important}
+.account,.primary,.search button,.post-btn,.fab,.market-actions button,.food-action-btn,.nav-btn.post{
+ background:var(--color-primary-yellow)!important;color:var(--color-black)!important;border-color:var(--color-primary-yellow)!important
+}
+.product-card,.market-card,.food-restaurant,.job-card,.room-card,.rental-card,.profile-card,.form-card,.panel,.listing-card,.shop-card,.category-card,.content-card,.food-item,.food-cart{
+ background:var(--color-card-bg)!important;color:var(--color-black)!important
+}
+h1,h2,h3,h4,h5,.heading,.product-info h3,.market-card-info h3{color:var(--color-black)!important}
+.muted,.product-location,.product-old,.market-card-meta,.location-tag,.metadata,.meta,.secondary-text,small,.heading>span{color:var(--color-text-secondary)!important}
+.product-old{text-decoration:line-through!important}
+.product-badge.is-discount{background:var(--color-accent-terracotta)!important;color:#fff!important}
+.product-card:nth-of-type(even) .product-badge.is-discount{background:var(--color-success-green)!important;color:#fff!important}
+.product-badge.is-new{background:var(--color-accent-terracotta)!important;color:#fff!important}
+.deal-label{background:var(--color-accent-terracotta)!important;color:#fff!important}
+.tag,.badge,.chip,.pill{color:var(--color-text-secondary)!important}
+.cat .emoji,.category-icon,.food-category-icon{background:#FFF1A8!important}
+.error,.form-error,[data-status="error"],.sold-out,.is-sold-out{background:var(--color-alert-red)!important;color:#fff!important}
+button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!important;color:#fff!important}
+</style>
