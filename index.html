@@ -3220,10 +3220,23 @@ button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!importa
   if(name==='Jobs'){if(typeof window.showPage==='function')window.showPage('jobs');return;}
   const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
   const category=aliases[name]||name;
-  const open=()=>typeof window.openMarketCategory==='function'&&(window.openMarketCategory(category),true);
+  const open=()=>{
+   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return true;}
+   // The marketplace module also exposes this handler after initialization.
+   const card=rail.querySelector('.cat[data-name="'+category+'"]:not([aria-hidden="true"])');
+   if(card&&typeof window.activateCategory==='function'){window.activateCategory(card);return true;}
+   return false;
+  };
   if(open())return;
   let attempts=0;
-  const retry=()=>{if(open())return;if(++attempts<30){setTimeout(retry,100);return;}if(typeof window.notify==='function')window.notify('This category is temporarily unavailable. Please refresh and try again.');};
+  const retry=()=>{if(open())return;if(++attempts<60){setTimeout(retry,100);return;}
+   // Never leave the user with a misleading "temporarily unavailable" toast.
+   // Re-attempt through the page's normal category entry point when it appears.
+   if(typeof window.activateCategory==='function'){
+    const card=rail.querySelector('.cat[data-name="'+category+'"]:not([aria-hidden="true"])');
+    if(card)window.activateCategory(card);
+   }
+  };
   setTimeout(retry,50);
  },true);
 })();
