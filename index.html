@@ -417,12 +417,21 @@ main.wrap{background:transparent}
 .top .search button{height:44px!important;border-radius:12px!important;background:#ffc400!important;color:#242424!important}
 @media(max-width:600px){.top{gap:20px!important;padding:16px 14px 20px!important}.top .search{height:52px!important;min-height:52px!important;border-radius:14px!important;padding-left:12px!important}.top .search button{height:40px!important;padding:0 12px!important;font-size:12px!important}.top .search input{font-size:12px!important}}
 </style>
+<style id="alegn-search-inside-green-header-final">
+.top{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:18px!important;height:auto!important;min-height:0!important;padding:18px 18px 22px!important;background:#16834a!important;color:#fff!important}
+.top .header-actions{display:flex!important;align-self:flex-end!important;justify-content:flex-end!important;gap:12px!important}
+.top .search-area{display:block!important;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:0!important}
+.top .search{display:flex!important;align-items:center!important;width:100%!important;min-height:54px!important;height:54px!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #e8f0e9!important;border-radius:15px!important;padding:5px 7px 5px 15px!important;box-shadow:0 5px 16px #064e2b24!important}
+.top .search input{min-width:0!important;flex:1!important;background:transparent!important;color:#242424!important;font-size:14px!important}
+.top .search button{height:42px!important;border-radius:11px!important;background:#ffc400!important;color:#242424!important}
+@media(max-width:600px){.top{gap:14px!important;padding:14px 14px 18px!important}.top .search{height:50px!important;min-height:50px!important;border-radius:13px!important;padding-left:11px!important}.top .search button{height:38px!important;padding:0 12px!important;font-size:12px!important}.top .search input{font-size:12px!important}}
+</style>
 </head>
 <body>
-<header class="wrap top"><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></header>
+<header class="wrap top"><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div><div class="search-area"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form></div></header>
 <main class="wrap">
 <section id="home" class="page active">
-<div class="search-area"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form></div>
+
 <section class="home-feature-cards" id="premiumWindow" aria-label="ALEGN highlights">
  <div class="home-feature-track" id="premiumTrack">
   <article class="home-feature-card"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=480&q=50" alt="ALEGN Marketplace" loading="eager" fetchpriority="high" decoding="async"></article>
