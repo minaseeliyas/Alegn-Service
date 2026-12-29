@@ -3008,3 +3008,19 @@ main.wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
  setTimeout(()=>observer.disconnect(),12000);
 })();
 </script>
+
+<style id="alegn-tight-header-banner-gap">
+/* Tighten the space between the yellow header and the scrolling homepage banner. */
+html body>header.wrap.top{
+  min-height:0!important;
+  margin-bottom:5px!important;
+  padding:20px 14px 14px!important;
+}
+@media(max-width:600px){
+  html body>header.wrap.top{
+    min-height:0!important;
+    margin-bottom:3px!important;
+    padding:17px 13px 11px!important;
+  }
+}
+</style>
