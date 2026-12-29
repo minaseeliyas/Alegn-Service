@@ -674,7 +674,7 @@ main.wrap{background:transparent}
 <button class="choice" onclick="choosePost('Electronics')"><span class="emoji">📱</span>Electronics</button><button class="choice" onclick="choosePost('Food')"><span class="emoji">🍲</span>Food</button><button class="choice" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button><button class="choice" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" onclick="choosePost('Hotel')"><span class="emoji">🏨</span>Hotel</button><button class="choice" onclick="choosePost('Job')"><span class="emoji">💼</span>Job</button><button class="choice" onclick="choosePost('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" onclick="choosePost('Other')"><span class="emoji">＋</span>Other</button>
 </div></div></section>
 <section id="messages" class="page"><div class="section"><h1 class="page-title">Messages</h1><p class="muted">Chat with buyers, sellers, restaurants, hotels and service providers across all seven ALEGN categories.</p><div id="alChatLogin" class="panel" hidden><p>Sign in to view your conversations.</p><button class="primary" onclick="window.openAuth('login')">Sign in</button></div><div class="al-chat-grid"><div class="panel"><h3>Inbox</h3><div id="alChatList">Your conversations will appear here.</div></div><div class="panel"><h3 id="alChatTitle">Select a conversation</h3><div id="alChatBody" style="min-height:260px;max-height:420px;overflow:auto"></div><form id="alChatForm" style="display:flex;gap:8px;margin-top:12px"><input id="alChatText" placeholder="Write a message..." required style="flex:1;min-width:0"><button class="primary">Send</button></form></div></div><div id="alAdminChats" class="panel" hidden><h3>Super Admin · Conversation oversight</h3><div id="alAdminChatList"></div></div></div></section>
-<section id="profile" class="page"><div class="section al-profile-section"><h1 class="page-title">My Account</h1><p class="muted">Manage your ALEGN profile and preferences.</p><div id="alProfileGuest" class="panel"><div class="actions"><button class="primary" onclick="window.openAuth('signup')">Create account</button><button class="secondary" onclick="window.openAuth('login')">Sign in</button></div><p class="muted">Sign in once to manage your profile, listings and messages across ALEGN.</p></div><div id="alProfileInfo" hidden></div></div></section>
+<section id="profile" class="page"><div class="section al-profile-section"><h1 class="page-title">My Account</h1><p class="muted">Manage your ALEGN profile and preferences.</p><div id="alProfileGuest" class="panel"><div class="actions"><button type="button" id="alProfileCreateAccount" class="primary" data-al-auth-mode="signup">Create account</button><button type="button" id="alProfileSignIn" class="secondary" data-al-auth-mode="login">Sign in</button></div><p class="muted">Sign in once to manage your profile, listings and messages across ALEGN.</p></div><div id="alProfileInfo" hidden></div></div></section>
 <section id="jobs" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back to Post</button><h1 class="page-title">Find your next opportunity</h1><p class="muted">Explore vacancies or create a job-seeker or employer profile.</p><div class="actions"><button class="primary" onclick="startSeeker()">Find Job</button><button class="secondary" onclick="startEmployer()">Post Job</button></div><div class="heading"><h2>Latest vacancies</h2><span>Demo listings</span></div><div id="vacancies"></div></div></section>
 <section id="rent" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back to Post</button><h1 class="page-title">Rent</h1><p class="muted">Choose the type of rental or property listing.</p><div class="grid"><button class="choice" onclick="openListing('House rent')"><span class="emoji">🏠</span>House rent</button><button class="choice" onclick="openListing('Car rent')"><span class="emoji">🚘</span>Car rent</button><button class="choice" onclick="openListing('Apartment rent')"><span class="emoji">🏢</span>Apartment rent</button><button class="choice" onclick="openListing('Other rent')"><span class="emoji">🔑</span>Other rent</button></div></div></section>
 <section id="seeker" class="page"><div class="section"><button class="back" onclick="showPage('jobs')">← Back to Jobs</button><h1 class="page-title">Create your job-seeker profile</h1><p class="step">Step 1 of 2 · Account and personal information</p><form id="seekerForm" class="panel"><div class="field"><label>Full name</label><input required placeholder="First and last name"></div><div class="field"><label>Email</label><input type="email" required placeholder="you@example.com"></div><div class="field"><label>Phone number</label><input required placeholder="+251…"></div><div class="field"><label>Password</label><input type="password" required minlength="8" placeholder="At least 8 characters"></div><div class="field"><label>Country</label><input value="Ethiopia"></div><div class="field"><label>City</label><input value="Addis Ababa"></div><div class="field"><label>Professional headline / occupation</label><input required placeholder="e.g. Digital Marketer"></div><div class="field"><label>Skills (2–15)</label><input required placeholder="Marketing, SEO, Content Design"></div><div class="field"><label>Experience and achievements</label><textarea placeholder="Describe your experience"></textarea></div><div class="field"><label>Upload CV / Resume (PDF, Word or image, up to 10 MB)</label><input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"></div><div class="field"><label>Portfolio link (optional)</label><input type="url" placeholder="https://"></div><button class="primary full" type="submit">Create profile & continue</button></form></div></section>
@@ -1866,6 +1866,38 @@ html body>header.wrap.top .header-search-row .header-filter svg{width:22px!impor
 @media(prefers-reduced-motion:reduce){#home #premiumWindow .home-feature-track{animation:none!important}}
 </style>
 
+
+<script id="al-profile-auth-button-reliability">
+(function(){
+  function openProfileAuth(mode){
+    try {
+      if(typeof window.openAuth==='function'){ window.openAuth(mode); }
+      else { throw new Error('Auth handler unavailable'); }
+    } catch(err) {
+      const form=document.getElementById('authForm');
+      const title=document.getElementById('authTitle');
+      const name=document.getElementById('alSignupNameWrap');
+      const phone=document.getElementById('alSignupPhoneWrap');
+      if(!form||!title) return;
+      const signup=mode==='signup';
+      title.textContent=signup?'Create your ALEGN account':'Sign in to ALEGN';
+      form.dataset.mode=mode;
+      [name,phone].forEach(w=>{if(w){w.hidden=!signup;w.style.display=signup?'block':'none';}});
+      const n=document.getElementById('alSignupName'),p=document.getElementById('alSignupPhone');
+      if(n)n.required=signup;if(p)p.required=signup;
+      if(typeof window.showPage==='function')window.showPage('auth');
+      else {document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='auth'));}
+    }
+  }
+  document.addEventListener('click',function(e){
+    const btn=e.target.closest('[data-al-auth-mode]');
+    if(!btn)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openProfileAuth(btn.getAttribute('data-al-auth-mode'));
+  },true);
+})();
+</script>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
