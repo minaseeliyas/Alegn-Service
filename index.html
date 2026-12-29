@@ -2710,11 +2710,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 <style id="alegn-green-reference-header">
-/* Match the reference's full-width green header; keep the rest of ALEGN's palette unchanged. */
+/* Match the reference's taller, full-width green header; keep the rest of ALEGN's palette unchanged. */
 .top{
   background:#16834a!important;
   color:#fff!important;
-  min-height:76px!important;
+  height:190px!important;
+  min-height:190px!important;
+  padding-top:22px!important;
+  padding-bottom:22px!important;
   border:0!important;
   box-shadow:0 5px 18px #14532d1c!important;
 }
@@ -2730,7 +2733,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   color:#14532d!important;
   border:1px solid #fff!important;
 }
+@media(min-width:700px){
+  .top{height:220px!important;min-height:220px!important}
+}
 @media(max-width:600px){
-  .top{min-height:72px!important}
+  .top{height:180px!important;min-height:180px!important}
 }
 </style>
