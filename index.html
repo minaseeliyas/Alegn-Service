@@ -803,14 +803,20 @@ vp.addEventListener('wheel',()=>{pauseRail();resumeRailSoon()},{passive:true});
 // Bind each visible category card directly so taps are not dependent on
 // delegated hit-testing while the horizontal rail is moving.
 function activateCategory(card){
- const name=(card.dataset.name||'').trim();
- if(name==='Foods'||name==='Food'){openFoodCategory();return}
+ const name=(card?.dataset?.name||'').trim();
+ if(!name)return;
+ if(name==='Foods'||name==='Food'){if(typeof window.openFoodCategory==='function')window.openFoodCategory();else if(typeof openFoodCategory==='function')openFoodCategory();else notify('Food page is temporarily unavailable.');return}
  if(name==='Jobs'||name==='Job'){showPage('jobs');return}
  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
  const category=aliases[name]||name;
  if(['Fashion','Devices','Rent','Hotels','Groceries'].includes(category)){
-  if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return}
-  notify('Please wait a moment and try again.');return;
+  const open=()=>{if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return true}return false};
+  if(open())return;
+  // The category module can finish initializing after the home rail is bound.
+  let attempts=0;
+  const retry=()=>{if(open())return;if(++attempts<20){setTimeout(retry,100);return}notify('This category is temporarily unavailable. Please refresh and try again.')};
+  setTimeout(retry,50);
+  return;
  }
  notify('Category page is not available yet.');
 }
