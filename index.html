@@ -3302,3 +3302,47 @@ html, body, body .page, body .page.active, body .wrap {
   }
 }
 </style>
+
+
+<script id="alegn-category-click-repair-v1">
+/* Reliable mobile and desktop category navigation.
+   Capture the click before older rail handlers can swallow it. */
+(function () {
+  function routeCategoryClick(event) {
+    const card = event.target && event.target.closest
+      ? event.target.closest('#rail > .cat:not([aria-hidden="true"])')
+      : null;
+    if (!card) return;
+
+    const name = String(card.dataset.name || '').trim();
+    if (!name) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+
+    try {
+      if (name === 'Foods' || name === 'Food') {
+        if (typeof window.openFoodCategory === 'function') window.openFoodCategory();
+        else if (typeof window.showPage === 'function') window.showPage('food');
+        return;
+      }
+      if (name === 'Jobs' || name === 'Job') {
+        if (typeof window.showPage === 'function') window.showPage('jobs');
+        return;
+      }
+      const aliases = { Device: 'Devices', Electronics: 'Devices', Hotel: 'Hotels', Room: 'Hotels', Rooms: 'Hotels' };
+      const category = aliases[name] || name;
+      if (typeof window.openMarketCategory === 'function') {
+        window.openMarketCategory(category);
+      } else if (typeof window.activateCategory === 'function') {
+        window.activateCategory(card);
+      }
+    } catch (error) {
+      console.error('ALEGN category navigation failed:', error);
+    }
+  }
+
+  document.addEventListener('click', routeCategoryClick, true);
+})();
+</script>
