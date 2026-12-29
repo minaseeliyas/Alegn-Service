@@ -6,10 +6,11 @@
 <title>ALEGN — Your marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
 function refreshAlegnAccountActions(){const token=localStorage.getItem('alegn_access_token');const login=document.getElementById('heroLoginBtn'),join=document.getElementById('heroJoinBtn'),logout=document.getElementById('heroLogoutBtn');if(!login||!join||!logout)return;const signedIn=!!token;login.hidden=signedIn;join.hidden=signedIn;logout.hidden=!signedIn}
-async function alegnLogout(){const button=document.getElementById('heroLogoutBtn');if(button){button.disabled=true;button.querySelector('small').textContent='Signing out…'}const token=localStorage.getItem('alegn_access_token');try{if(token){await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',access_token:token})})}}catch(error){console.warn('Server sign-out request failed; clearing this browser session.',error)}finally{localStorage.removeItem('alegn_access_token');localStorage.removeItem('alegn_user');refreshAlegnAccountActions();if(button){button.disabled=false;button.querySelector('small').textContent='Sign out of your ALEGN account'}}}
-document.getElementById('heroLogoutBtn')?.addEventListener('click',alegnLogout);refreshAlegnAccountActions();window.addEventListener('storage',refreshAlegnAccountActions);
+async function alegnLogout(){const button=document.getElementById('heroLogoutBtn');if(button){button.disabled=true;const label=button.querySelector('small');if(label)label.textContent='Signing out…'}const token=localStorage.getItem('alegn_access_token');try{if(token){await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout',access_token:token})})}}catch(error){console.warn('Server sign-out request failed; clearing this browser session.',error)}finally{localStorage.removeItem('alegn_access_token');localStorage.removeItem('alegn_user');refreshAlegnAccountActions();if(button){button.disabled=false;const label=button.querySelector('small');if(label)label.textContent='Sign out of your ALEGN account'}}}
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('heroLogoutBtn')?.addEventListener('click',alegnLogout);refreshAlegnAccountActions()});window.addEventListener('storage',refreshAlegnAccountActions);
 </script>
 <style>
 :root{--yellow:#ffc400;--ink:#171717;--muted:#737373;--line:#ececec;--paper:#fff;--soft:#fff9e7;--radius:22px;--shadow:0 18px 50px #1717170d}
