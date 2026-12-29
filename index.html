@@ -3008,3 +3008,29 @@ h1,h2,h3,h4,h5,.heading,.product-info h3,.market-card-info h3{color:var(--color-
 .error,.form-error,[data-status="error"],.sold-out,.is-sold-out{background:var(--color-alert-red)!important;color:#fff!important}
 button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!important;color:#fff!important}
 </style>
+
+<style id="alegn-bottom-nav-compact-final">
+/* Compact floating navigation sized to its five controls, not the full screen. */
+.bottom-nav{
+ width:min(340px,calc(100% - 48px))!important;
+ max-width:340px!important;
+ height:64px!important;
+ padding:6px 9px!important;
+ left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;
+ box-sizing:border-box!important;
+}
+.bottom-nav .nav-inner{
+ width:100%!important;
+ grid-template-columns:1fr 1fr 1.12fr 1fr 1fr!important;
+ gap:2px!important;
+}
+.bottom-nav .nav-btn{min-width:0!important;font-size:9px!important}
+.bottom-nav .nav-btn.post{width:50px!important;height:50px!important}
+@media(max-width:380px){
+ .bottom-nav{width:calc(100% - 40px)!important;padding-left:7px!important;padding-right:7px!important}
+ .bottom-nav .nav-inner{gap:0!important}
+ .bottom-nav .nav-btn{font-size:8px!important}
+ .bottom-nav .nav-btn.post{width:46px!important;height:46px!important}
+}
+</style>
