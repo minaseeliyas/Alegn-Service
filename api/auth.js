@@ -1,6 +1,15 @@
 import {supabase,admin,send} from "./_lib/supabase.js";
 import {createClient} from "@supabase/supabase-js";
+import marketplace from "./_lib/marketplace.js";
+import food from "./_lib/food.js";
+import rooms from "./_lib/rooms.js";
+import business from "./_lib/business.js";
 export default async function handler(req,res){
+ const resource=String(req.query?.resource||"");
+ if(resource==="marketplace")return marketplace(req,res);
+ if(resource==="food"){req.query.resource=String(req.query.food_action||"restaurants");return food(req,res);}
+ if(resource==="rooms")return rooms(req,res);
+ if(resource==="business")return business(req,res);
  if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
  const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
  if(action==="report_listing"){
