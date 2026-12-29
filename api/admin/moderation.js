@@ -1,7 +1,9 @@
 import {admin,send} from "../_lib/supabase.js";
 import {requireAdmin,audit} from "./_access.js";
+import foodAdmin from "../_lib/admin-food.js";
 const section={product:"products",rental:"rentals",hotel:"hotels",shop:"shops",marketing:"marketing"};
 export default async function handler(req,res){
+ if(String(req.query?.resource||"")==="food")return foodAdmin(req,res);
  const auth=await requireAdmin(req,"overview");if(auth.error)return send(res,auth.status,{error:auth.error});
  if(req.method==="GET"){
   const category=String(req.query?.category||"");
