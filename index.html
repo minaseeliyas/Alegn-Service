@@ -2113,6 +2113,8 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const seed=Object.entries(configs).flatMap(([cat,cfg])=>cfg.samples.map((s,i)=>({id:'sample-'+cat+'-'+i,cat,title:s[0],subcategory:s[1],price:s[2],location:s[3],icon:s[4],image:s[5],sample:true,status:'Sample'})));
  const all=()=>seed.concat(userListings);
+ // Publish the category router immediately so homepage category taps can use it even if later marketplace setup fails.
+ window.openMarketCategory=openCategory;
  function field(label,name,type='text',opts=[],required=true,full=false,placeholder=''){
   let control=type==='select'?'<select name="'+name+'" '+(required?'required':'')+'><option value="">Choose '+label.toLowerCase()+'</option>'+opts.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>':type==='textarea'?'<textarea name="'+name+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'"></textarea>':'<input name="'+name+'" type="'+type+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'" '+(type==='number'?'min="0"':'')+'>';
   return '<label class="market-field '+(full?'full':'')+'">'+label+(required?' *':'')+control+'</label>';
