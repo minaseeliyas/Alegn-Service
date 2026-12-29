@@ -683,7 +683,7 @@ main.wrap{background:transparent}
 <section id="auth" class="page"><div class="section"><button class="back" onclick="showPage('home')">← Back</button><h1 class="page-title" id="authTitle">Sign in</h1><p class="muted">One ALEGN account works across all seven categories.</p><form id="authForm" class="panel"><div class="field" id="alSignupNameWrap" hidden><label>Full name</label><input id="alSignupName" type="text" placeholder="Your full name" autocomplete="name"></div><div class="field" id="alSignupPhoneWrap" hidden><label>Phone number</label><input id="alSignupPhone" type="tel" placeholder="+251 9XX XXX XXX" autocomplete="tel" inputmode="tel"></div><div class="field"><label>Email</label><input id="alLoginEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="alLoginPassword" type="password" required minlength="8"></div><button class="primary full" type="submit">Continue</button><p id="alAuthStatus" class="muted"></p></form></div></section>
 <section id="listing" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back</button><h1 class="page-title" id="listingTitle">Create listing</h1><form id="listingForm" class="panel"><div class="field"><label>Listing title</label><input required></div><div class="field"><label>Price (ETB)</label><input type="number" required></div><div class="field"><label>Location</label><input required placeholder="City / Subcity"></div><div class="field"><label>Photos</label><input type="file" accept="image/*" multiple></div><div class="field"><label>Description</label><textarea required></textarea></div><button class="primary full" type="submit">Submit listing for review</button></form></div></section>
 </main>
-<nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="saved" onclick="showPage('saved')"><span class="ico">♡</span>Saved</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="showPage('post')"><span class="ico">＋</span></button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button></div></nav>
+<nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="saved" onclick="showPage('saved')"><span class="ico">♡</span>Saved</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="showPage('post')">Post</button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const pages=['home','food','marketplace','saved','post','messages','jobs','rent','seeker','employer','jobform','auth','listing'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
@@ -3076,4 +3076,10 @@ button.danger,.btn-danger,.destructive{background:var(--color-alert-red)!importa
 }
 .bottom-nav .nav-btn.post svg,
 .bottom-nav .nav-btn.post i{color:#242424!important;fill:currentColor!important}
+</style>
+
+<style id="alegn-post-nav-label-final">
+/* Replace the plus icon with a clear Post label in the center navigation action. */
+.bottom-nav .nav-btn.post{font-size:11px!important;font-weight:900!important;letter-spacing:.1px!important;width:56px!important;height:50px!important;transform:translateY(-8px)!important}
+.bottom-nav .nav-btn.post .ico{display:none!important}
 </style>
