@@ -1917,6 +1917,35 @@ html body>header.wrap.top .header-search-row .header-filter svg{width:22px!impor
 #home .product-card,#home .product-grid .product-card,#home .product-card .product-info{background:#FFF1A8!important;border-color:#FFC400!important;color:#242424!important}
 #home .product-card .product-info h3,#home .product-card .product-info p{color:#242424!important}
 </style>
+
+<script id="alegn-category-navigation-final-fix">
+(function(){
+  function routeCategory(card){
+    const raw=(card.getAttribute('data-name')||card.querySelector('.cat-label')?.textContent||'').trim();
+    const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Jobs:'Jobs'};
+    const name=aliases[raw]||raw;
+    if(name==='Foods'){if(typeof window.openFoodCategory==='function')window.openFoodCategory();else if(typeof window.showPage==='function')window.showPage('food');return}
+    if(name==='Jobs'){if(typeof window.showPage==='function')window.showPage('jobs');return}
+    if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(name)){
+      if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return}
+      if(typeof window.activateCategory==='function'){window.activateCategory(card);return}
+      const toast=document.getElementById('toast');if(toast){toast.textContent='Category page is still loading. Please refresh once.';toast.classList.add('show')}
+    }
+  }
+  document.addEventListener('click',function(e){
+    const card=e.target.closest('#rail .cat:not([aria-hidden="true"])');
+    if(!card)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    routeCategory(card);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const card=e.target.closest&&e.target.closest('#rail .cat:not([aria-hidden="true"])');
+    if(!card)return;
+    e.preventDefault();routeCategory(card);
+  },true);
+})();
+</script>
 </body></html>
 <style id="alegn-food-compact-back-button">
 #food .back{display:inline-flex;align-items:center;gap:5px;width:auto;min-width:0;max-width:max-content;padding:6px 10px;margin:0 0 9px;border-radius:18px;font-size:11px;line-height:1.2;font-weight:700}
