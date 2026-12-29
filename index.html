@@ -803,11 +803,16 @@ vp.addEventListener('wheel',()=>{pauseRail();resumeRailSoon()},{passive:true});
 // Bind each visible category card directly so taps are not dependent on
 // delegated hit-testing while the horizontal rail is moving.
 function activateCategory(card){
- const name=card.dataset.name;
- if(name==='Foods'){openFoodCategory();return}
- if(name==='Jobs'){showPage('jobs');return}
- if(name==='Rent'){showPage('rent');return}
- notify(name+' category selected');
+ const name=(card.dataset.name||'').trim();
+ if(name==='Foods'||name==='Food'){openFoodCategory();return}
+ if(name==='Jobs'||name==='Job'){showPage('jobs');return}
+ const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
+ const category=aliases[name]||name;
+ if(['Fashion','Devices','Rent','Hotels','Groceries'].includes(category)){
+  if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return}
+  notify('Please wait a moment and try again.');return;
+ }
+ notify('Category page is not available yet.');
 }
 let touchStartPoint=null,suppressNextCategoryClick=false;
 rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
