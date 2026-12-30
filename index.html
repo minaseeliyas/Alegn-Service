@@ -3469,5 +3469,58 @@ html, body, body .page, body .page.active, body .wrap {
  });
 })();
 </script>
+
+<style id="alegn-category-one-button-style">
+/* Keep every category item—original and auto-scroll copy—the same pill shape. */
+#home .home-recommended-categories #rail>.cat{
+  box-sizing:border-box!important;display:inline-flex!important;flex:0 0 auto!important;
+  width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;
+  padding:0 17px!important;margin:0!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;
+  border:1px solid rgba(255,196,0,.55)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.22)!important;color:#242424!important;
+  box-shadow:0 4px 16px rgba(25,25,25,.06),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(150%)!important;
+  backdrop-filter:blur(12px) saturate(150%)!important;
+  font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+  overflow:hidden!important;transform:none!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-icon,
+#home .home-recommended-categories #rail>.cat>.emoji{display:none!important}
+#home .home-recommended-categories #rail>.cat>.cat-label{
+  display:inline!important;position:static!important;margin:0!important;padding:0!important;
+  color:inherit!important;font-size:12px!important;font-weight:800!important;
+  line-height:1!important;white-space:nowrap!important;
+}
+#home .home-recommended-categories #rail>.cat:hover,
+#home .home-recommended-categories #rail>.cat.selected{
+  background:rgba(255,196,0,.14)!important;border-color:rgba(255,196,0,.9)!important;
+}
+@media(max-width:600px){
+ #home .home-recommended-categories #rail>.cat{height:42px!important;min-height:42px!important;padding:0 15px!important}
+}
+</style>
+<script id="alegn-category-clone-normalizer">
+(function(){
+ function normalize(){
+  const rail=document.getElementById('rail');if(!rail)return;
+  rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(button=>{
+   button.querySelectorAll('.emoji').forEach(icon=>icon.remove());
+   let label=button.querySelector('.cat-label');
+   if(!label){
+    const name=(button.dataset.name||button.textContent||'').trim();
+    button.textContent='';
+    label=document.createElement('span');label.className='cat-label';label.textContent=name;
+    button.appendChild(label);
+   }
+   button.type='button';
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',normalize,{once:true});
+ else normalize();
+ window.addEventListener('load',normalize,{once:true});
+})();
+</script>
+
 </body>
 </html>
