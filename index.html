@@ -3399,8 +3399,20 @@ html, body, body .page, body .page.active, body .wrap {
   if(note)note.textContent='Preview listings help demonstrate the Devices marketplace. Seller submissions are saved as pending review in this browser preview and are not publicly published until admin approval is connected.';
  }
  window.openMarketCategory=function(category){
+  if(typeof originalOpen!=='function'){
+   console.error('[ALEGN] Marketplace router is unavailable for category:',category);
+   return false;
+  }
+  // Always let the canonical marketplace router open the selected category first.
   const result=originalOpen.apply(this,arguments);
-  if(category==='Devices'){mountDevices();pageCategorySync();}else{const h=$('devicesHub');if(h)h.remove();const p=$('marketplace');if(p)delete p.dataset.category;}
+  if(category==='Devices'){
+   // The Devices enhancement is optional: it must never block the base marketplace page.
+   try{mountDevices();pageCategorySync();}
+   catch(error){console.error('[ALEGN] Devices enhancement failed after marketplace navigation:',error);}
+  }else{
+   const h=$('devicesHub');if(h)h.remove();
+   const p=$('marketplace');if(p)delete p.dataset.category;
+  }
   return result;
  };
  function pageCategorySync(){const p=$('marketplace');if(p)p.dataset.category='Devices';}
