@@ -2134,7 +2134,11 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
    ['Fresh tomatoes','Vegetables','180 / kg','Merkato, Addis Ababa','🍅','https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=900&auto=format&fit=crop&q=85'],['Organic honey','Pantry','950 / jar','Bole, Addis Ababa','🍯','https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900&auto=format&fit=crop&q=85'],['Fresh bananas','Fruits','120 / kg','Piazza, Addis Ababa','🍌','https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=900&auto=format&fit=crop&q=85']
   ]}
  };
- let current='Devices', userListings=JSON.parse(localStorage.getItem('alegn_category_preview_listings')||'[]'), requestItem=null;
+ let current='Devices', userListings=[], requestItem=null, marketplaceLoadedCategory='';
+ const marketSession=()=>{try{return JSON.parse(localStorage.getItem('alegn_job_session')||'null')}catch{return null}};
+ const marketHeaders=()=>({Authorization:'Bearer '+(marketSession()?.access_token||'')});
+ async function marketApi(path,opts={}){const r=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...marketHeaders(),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Marketplace request failed');return d;}
+ async function loadMarketListings(){const cat=current,stamp=cat;try{const [publicData,ownData]=await Promise.all([marketApi('/marketplace-listings?category='+encodeURIComponent(cat)),marketSession()?.access_token?marketApi('/marketplace-listings?mine=1'):Promise.resolve({listings:[]})]);if(current!==stamp)return;const map=x=>({id:x.id,cat:x.category,title:x.title,description:x.description,subcategory:x.payload?.subcategory||'Other',price:x.payload?.price_display||x.payload?.price||'',location:x.payload?.location||'',phone:x.payload?.phone||'',image:x.payload?.image||'',icon:configs[cat]?.art||'•',status:x.status,sample:false,details:x.payload||{},created:x.created_at,owner_id:x.owner_id});userListings=ownData.listings||[];window.__alegnApprovedListings=(publicData.listings||[]).map(map);window.__alegnMyListings=userListings.map(map);marketplaceLoadedCategory=cat;renderMarketplace();}catch(err){$('marketCount').textContent='Could not load live listings';$('marketListings').innerHTML='<div class="panel empty">'+esc(err.message)+'<br><button type="button" onclick="loadMarketListings()">Try again</button></div>';}}
  const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const seed=Object.entries(configs).flatMap(([cat,cfg])=>cfg.samples.map((s,i)=>({id:'sample-'+cat+'-'+i,cat,title:s[0],subcategory:s[1],price:s[2],location:s[3],icon:s[4],image:s[5],sample:true,status:'Sample'})));
  const all=()=>seed.concat(userListings);
@@ -2222,7 +2226,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  function parsePrice(s){const n=String(s||'').replace(/[^0-9.]/g,'');return Number(n)||0}
  window.renderMarketplace=function(){
   if(!$('marketListings'))return;
-  const cfg=configs[current];let items=all().filter(x=>x.cat===current);
+  const cfg=configs[current];let items=seed.filter(x=>x.cat===current).concat((window.__alegnApprovedListings||[]).filter(x=>x.cat===current));
   const q=$('marketSearch').value.toLowerCase().trim(),sub=$('marketSubcategory').value;
   if(q)items=items.filter(x=>(x.title+' '+x.subcategory+' '+x.location).toLowerCase().includes(q));
   if(sub)items=items.filter(x=>x.subcategory===sub);
@@ -2231,9 +2235,9 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   if(max)items=items.filter(x=>parsePrice(x.price)<=max);
   const sort=$('marketSort').value;if(sort==='low')items.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));if(sort==='high')items.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
   $('marketCount').textContent=items.length+' listing'+(items.length===1?'':'s')+' · '+(items.some(x=>x.sample)?'includes sample previews':'seller submissions');
-  $('marketPendingCount').textContent=userListings.filter(x=>x.cat===current).length+' pending submission(s)';
+  const own=(window.__alegnMyListings||[]).filter(x=>x.cat===current);$('marketPendingCount').textContent=own.length+' of your submission(s)';
   $('marketListings').innerHTML=items.length?items.map(x=>'<article class="market-card" onclick="openMarketRequest(\''+esc(x.id)+'\')">'+(x.image?'<img decoding="async" loading="lazy" src="'+x.image+'" alt="'+esc(x.title)+'">':'<div class="market-card-art">'+esc(x.icon||cfg.art)+'</div>')+'<div class="market-card-info"><h3>'+esc(x.title)+'</h3><p class="market-card-meta">'+esc(x.subcategory)+' · '+esc(x.location)+'</p><div class="market-card-price">ETB '+esc(x.price)+'</div><div class="market-card-foot"><span class="market-status">'+(x.sample?'SAMPLE LISTING':x.status.toUpperCase())+'</span><button type="button" onclick="event.stopPropagation();openMarketRequest(\''+esc(x.id)+'\')">'+(current==='Hotels'?'View & book':current==='Rent'?'Request rental':current==='Groceries'?'Contact seller':'View details')+'</button></div></div></article>').join(''):'<div class="panel empty">No listings match these filters. Try another search or category.</div>';
-  const own=userListings.filter(x=>x.cat===current);$('marketOwnerPanel').hidden=!own.length;$('marketOwnerListings').innerHTML=own.map(x=>'<div class="market-owner-row"><span><b>'+esc(x.title)+'</b><br><small>'+esc(x.subcategory)+' · ETB '+esc(x.price)+'</small></span><span class="market-status">PENDING REVIEW</span></div>').join('');
+  $('marketOwnerPanel').hidden=!own.length;$('marketOwnerListings').innerHTML=own.map(x=>'<div class="market-owner-row"><span><b>'+esc(x.title)+'</b><br><small>'+esc(x.subcategory||'')+' · '+esc(x.status)+'</small></span><span class="market-status">'+esc(x.status.toUpperCase())+'</span></div>').join('');
  };
  window.openMarketListing=function(){
   const cfg=configs[current],type=current;let fields='';
@@ -2279,14 +2283,19 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   $('marketListingModal').classList.add('open');document.body.style.overflow='hidden';
  };
  window.closeMarketListing=function(){$('marketListingModal').classList.remove('open');document.body.style.overflow=''};
- window.submitMarketListing=function(e){
-  e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0];
-  const listing={id:'user-'+Date.now(),cat:current,title:d.get('title'),subcategory:d.get('subcategory'),price:d.get('price')+(d.get('period')?' / '+d.get('period'):''),location:[d.get('area'),d.get('city')].filter(Boolean).join(', '),phone:d.get('phone'),description:d.get('description'),details:Object.fromEntries([...d.entries()].filter(([k])=>!['photos'].includes(k))),icon:configs[current].art,status:'Pending review',sample:false,created:new Date().toISOString()};
-  if(file){if(file.size>3*1024*1024){$('marketFormResult').textContent='Please use an image smaller than 3 MB.';return}const reader=new FileReader();reader.onload=()=>{listing.image=reader.result;saveListing(listing)};reader.readAsDataURL(file)}else saveListing(listing);
+ window.submitMarketListing=async function(e){
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0],session=marketSession(),result=$('marketFormResult'),btn=f.querySelector('[type="submit']");
+  if(!session?.access_token){result.textContent='Please sign in to submit a listing.';window.openAuth?.('login');return;}
+  if(!file){result.textContent='Please add at least one listing photo.';return;}
+  if(file.size>1300000){result.textContent='Please use a photo smaller than 1.3 MB.';return;}
+  btn.disabled=true;btn.textContent='Submitting…';
+  try{const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('Could not read photo.'));reader.readAsDataURL(file)});
+   const details=Object.fromEntries([...d.entries()].filter(([k])=>k!=='photos'));
+   const payload={...details,subcategory:String(d.get('subcategory')||''),price:String(d.get('price')||''),price_display:String(d.get('price')||'')+(d.get('period')?' / '+d.get('period'):''),location:[d.get('area'),d.get('city')].filter(Boolean).join(', '),phone:String(d.get('phone')||''),image};
+   const saved=await marketApi('/marketplace-listings',{method:'POST',body:JSON.stringify({category:current,title:String(d.get('title')||''),description:String(d.get('description')||''),payload})});
+   result.textContent=saved.message||'Submitted for Super Admin review.';await loadMarketListings();$('marketOwnerPanel').hidden=false;
+  }catch(err){result.textContent=err.message;}finally{btn.disabled=false;btn.textContent='Submit for admin review';}
  };
- function saveListing(item){userListings.unshift(item);try{localStorage.setItem('alegn_category_preview_listings',JSON.stringify(userListings))}catch(e){userListings.shift();$('marketFormResult').textContent='This image or listing is too large for browser preview storage. Try a smaller image.';return}
-  $('marketFormResult').textContent='Your listing preview has been saved and marked PENDING REVIEW. It is not publicly published yet.';renderMarketplace();$('marketOwnerPanel').hidden=false;
- }
  window.openMarketRequest=function(id){
   const item=all().find(x=>x.id===id);if(!item)return;requestItem=item;
   $('marketRequestTitle').textContent=current==='Hotels'?'Room booking request':current==='Rent'?'Rental enquiry':current==='Groceries'?'Grocery enquiry':'Contact seller';
@@ -2308,7 +2317,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  };
  window.activateCategory=function(card){const name=card.dataset.name;if(name==='Foods'){openFoodCategory();return}if(name==='Jobs'){showPage('jobs');return}openCategory(name)};
  document.querySelectorAll('#marketplace .market-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('open');document.body.style.overflow=''}}));
- window.addEventListener('storage',()=>{userListings=JSON.parse(localStorage.getItem('alegn_category_preview_listings')||'[]');if($('marketplace')?.classList.contains('active'))renderMarketplace()});
+ window.addEventListener('storage',()=>{if($('marketplace')?.classList.contains('active'))loadMarketListings()});
  window.openMarketCategory=openCategory;
 })();
 </script>
