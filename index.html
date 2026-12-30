@@ -3298,5 +3298,79 @@ html, body, body .page, body .page.active, body .wrap {
 #home #rail>.cat[aria-hidden="true"]{display:flex!important;pointer-events:none!important}
 #home #railViewport:active{cursor:grabbing!important}
 </style>
+
+<style id="alegn-devices-page-v1">
+#devicesHub{margin:0 0 18px;padding:17px;border:1px solid #eee8d8;border-radius:20px;background:#fff;box-shadow:0 8px 24px #1717140a}
+#devicesHub .devices-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;border-radius:17px;background:linear-gradient(120deg,#171714,#353126);color:#fff}
+#devicesHub .devices-intro-copy{max-width:560px}
+#devicesHub .devices-eyebrow{color:#ffc400;font-size:9px;font-weight:900;letter-spacing:1.6px}
+#devicesHub h2{margin:8px 0;color:#fff;font-size:clamp(22px,4vw,32px);line-height:1.08}
+#devicesHub p{margin:0;color:#e4e0d5;font-size:11px;line-height:1.6}
+#devicesHub .devices-visual{display:grid;place-items:center;flex:0 0 88px;width:88px;height:88px;border-radius:25px;background:#ffc400;color:#171714;font-size:48px}
+#devicesHub .devices-quick-title{margin:17px 0 9px;font-size:12px;font-weight:900;color:#24231e}
+#devicesHub .devices-quick{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#devicesHub .devices-quick::-webkit-scrollbar{display:none}
+#devicesHub .devices-chip{flex:0 0 auto;border:1px solid #e9e2d1;border-radius:999px;background:#faf9f5;color:#343127;padding:9px 13px;font-size:10px;font-weight:800;white-space:nowrap}
+#devicesHub .devices-chip.active{background:#171714;border-color:#171714;color:#ffc400}
+#devicesHub .devices-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+#devicesHub .devices-benefit{padding:10px;border:1px solid #eee9dc;border-radius:12px;background:#fff}
+#devicesHub .devices-benefit b{display:block;font-size:10px;color:#24231e}
+#devicesHub .devices-benefit span{display:block;margin-top:4px;font-size:9px;line-height:1.4;color:#777266}
+#marketplace[data-category="Devices"] #marketListingsHeading{font-size:19px}
+#marketplace[data-category="Devices"] .market-card{cursor:pointer}
+#marketplace[data-category="Devices"] .market-card-foot button{background:#171714;color:#ffc400}
+@media(max-width:520px){#devicesHub{padding:12px;border-radius:17px}#devicesHub .devices-intro{padding:15px;gap:8px}#devicesHub .devices-visual{flex-basis:65px;width:65px;height:65px;border-radius:19px;font-size:36px}#devicesHub .devices-benefits{grid-template-columns:1fr 1fr 1fr;gap:5px}#devicesHub .devices-benefit{padding:8px 6px}#devicesHub .devices-benefit b{font-size:9px}#devicesHub .devices-benefit span{font-size:8px}}
+</style>
+<script id="alegn-devices-page-v1-script">
+(function(){
+ const $=id=>document.getElementById(id);
+ const originalOpen=window.openMarketCategory;
+ const originalRequest=window.openMarketRequest;
+ const deviceCategories=['All devices','Smartphones','Laptops','Tablets','Audio','Accessories','Cameras','TVs','Printers','Home appliances','Other'];
+ function mountDevices(){
+  const page=$('marketplace'),hero=$('marketHero');
+  if(!page||!hero)return;
+  page.dataset.category='Devices';
+  let hub=$('devicesHub');
+  if(!hub){
+   hub=document.createElement('section');hub.id='devicesHub';hub.setAttribute('aria-label','Devices and technology marketplace');
+   hub.innerHTML='<div class="devices-intro"><div class="devices-intro-copy"><span class="devices-eyebrow">ALEGN DEVICES MARKETPLACE</span><h2>Find the right technology for you.</h2><p>Explore phones, computers, accessories and electronics from local sellers. Compare listings and contact sellers directly.</p></div><div class="devices-visual" aria-hidden="true">⌁</div></div><div class="devices-quick-title">Browse by device type</div><div class="devices-quick" id="devicesQuick"></div><div class="devices-benefits"><div class="devices-benefit"><b>Browse products</b><span>Explore available device listings.</span></div><div class="devices-benefit"><b>Compare details</b><span>Check price, condition and location.</span></div><div class="devices-benefit"><b>Contact sellers</b><span>Send an enquiry to the seller.</span></div></div>';
+   hero.insertAdjacentElement('afterend',hub);
+  }
+  const quick=$('devicesQuick');
+  quick.innerHTML=deviceCategories.map((name,i)=>'<button type="button" class="devices-chip'+(i===0?' active':'')+'" data-device-category="'+name.replace(/"/g,'&quot;')+'">'+name+'</button>').join('');
+  quick.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+   quick.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));
+   const value=btn.dataset.deviceCategory;
+   $('marketSubcategory').value=value==='All devices'?'':value;
+   window.renderMarketplace();
+   $('marketBrowse').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  const select=$('marketSubcategory');
+  if(select){
+   const wanted=deviceCategories.slice(1);
+   wanted.forEach(name=>{if(![...select.options].some(o=>o.value===name)){const option=document.createElement('option');option.value=name;option.textContent=name;select.appendChild(option)}});
+  }
+  const note=$('marketNote');
+  if(note)note.textContent='Preview listings help demonstrate the Devices marketplace. Seller submissions are saved as pending review in this browser preview and are not publicly published until admin approval is connected.';
+ }
+ window.openMarketCategory=function(category){
+  const result=originalOpen.apply(this,arguments);
+  if(category==='Devices'){mountDevices();pageCategorySync();}else{const h=$('devicesHub');if(h)h.remove();const p=$('marketplace');if(p)delete p.dataset.category;}
+  return result;
+ };
+ function pageCategorySync(){const p=$('marketplace');if(p)p.dataset.category='Devices';}
+ if(typeof originalRequest==='function'){
+  window.openMarketRequest=function(id){
+   const result=originalRequest.apply(this,arguments);
+   if(document.getElementById('marketplace')?.dataset.category==='Devices'){
+    const title=$('marketRequestTitle');if(title)title.textContent='Contact device seller';
+   }
+   return result;
+  };
+ }
+})();
+</script>
+
 </body>
 </html>
