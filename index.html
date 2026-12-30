@@ -2143,6 +2143,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  const seed=Object.entries(configs).flatMap(([cat,cfg])=>cfg.samples.map((s,i)=>({id:'sample-'+cat+'-'+i,cat,title:s[0],subcategory:s[1],price:s[2],location:s[3],icon:s[4],image:s[5],sample:true,status:'Sample'})));
  const all=()=>seed.concat(userListings).concat(window.__alegnApprovedListings||[]);
  // Publish the category router immediately so homepage category taps can use it even if later marketplace setup fails.
+ window.openAlegnBaseMarketCategory=openCategory;
  window.openMarketCategory=openCategory;
  function field(label,name,type='text',opts=[],required=true,full=false,placeholder=''){
   let control=type==='select'?'<select name="'+name+'" '+(required?'required':'')+'><option value="">Choose '+label.toLowerCase()+'</option>'+opts.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>':type==='textarea'?'<textarea name="'+name+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'"></textarea>':'<input name="'+name+'" type="'+type+'" '+(required?'required':'')+' placeholder="'+esc(placeholder)+'" '+(type==='number'?'min="0"':'')+'>';
@@ -3398,23 +3399,23 @@ html, body, body .page, body .page.active, body .wrap {
   const note=$('marketNote');
   if(note)note.textContent='Preview listings help demonstrate the Devices marketplace. Seller submissions are saved as pending review in this browser preview and are not publicly published until admin approval is connected.';
  }
- window.openMarketCategory=function(category){
-  if(typeof originalOpen!=='function'){
-   console.error('[ALEGN] Marketplace router is unavailable for category:',category);
+ window.openAlegnCategory=function(category){
+  const route=window.openAlegnBaseMarketCategory;
+  if(typeof route!=='function'){
+   console.error('[ALEGN] Base marketplace route is unavailable:',category);
    return false;
   }
-  // Always let the canonical marketplace router open the selected category first.
-  const result=originalOpen.apply(this,arguments);
+  const result=route(category);
   if(category==='Devices'){
-   // The Devices enhancement is optional: it must never block the base marketplace page.
    try{mountDevices();pageCategorySync();}
-   catch(error){console.error('[ALEGN] Devices enhancement failed after marketplace navigation:',error);}
+   catch(error){console.error('[ALEGN] Devices page enhancement failed:',error);}
   }else{
    const h=$('devicesHub');if(h)h.remove();
    const p=$('marketplace');if(p)delete p.dataset.category;
   }
   return result;
  };
+ window.openMarketCategory=window.openAlegnCategory;
  function pageCategorySync(){const p=$('marketplace');if(p)p.dataset.category='Devices';}
  if(typeof originalRequest==='function'){
   window.openMarketRequest=function(id){
@@ -3711,7 +3712,7 @@ html, body, body .page, body .page.active, body .wrap {
    if(typeof window.showPage==='function'){window.showPage('jobs');return true}
   }
   if(['Devices','Hotels','Fashion','Rent','Groceries'].includes(name)){
-   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return document.getElementById('marketplace')?.classList.contains('active')===true}
+   if(typeof window.openAlegnCategory==='function'){window.openAlegnCategory(name);return document.getElementById('marketplace')?.classList.contains('active')===true}
   }
   if(typeof window.notify==='function')window.notify('This category page is temporarily unavailable. Please try again.');
   return false;
@@ -3736,11 +3737,11 @@ html, body, body .page, body .page.active, body .wrap {
   const key = new URLSearchParams(window.location.search).get('open');
   if (!key) return;
   const routes = {
-    devices: () => window.openMarketCategory && window.openMarketCategory('Devices'),
-    fashion: () => window.openMarketCategory && window.openMarketCategory('Fashion'),
-    rent: () => window.openMarketCategory && window.openMarketCategory('Rent'),
-    hotels: () => window.openMarketCategory && window.openMarketCategory('Hotels'),
-    groceries: () => window.openMarketCategory && window.openMarketCategory('Groceries'),
+    devices: () => window.openAlegnCategory && window.openAlegnCategory('Devices'),
+    fashion: () => window.openAlegnCategory && window.openAlegnCategory('Fashion'),
+    rent: () => window.openAlegnCategory && window.openAlegnCategory('Rent'),
+    hotels: () => window.openAlegnCategory && window.openAlegnCategory('Hotels'),
+    groceries: () => window.openAlegnCategory && window.openAlegnCategory('Groceries'),
     jobs: () => window.showPage && window.showPage('jobs'),
     foods: () => window.openFoodCategory && window.openFoodCategory()
   };
