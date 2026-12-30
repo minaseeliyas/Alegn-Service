@@ -855,6 +855,7 @@ function activateCategory(card){
  if(['Fashion','Devices','Rent','Hotels','Groceries'].includes(category)){
   // Use the marketplace module's canonical category router. It is exposed
   // after initialization and opens the actual category page, not a selection toast.
+  if(typeof window.openCategory==='function'){window.openCategory(category);return}
   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return}
   if(typeof window.activateCategory==='function'){window.activateCategory(card);return}
   // Do not show a false refresh error; leave the card ready for the next tap.
@@ -3577,6 +3578,46 @@ html, body, body .page, body .page.active, body .wrap {
  window.addEventListener('load',normalize,{once:true});
 })();
 </script>
+
+
+<style id="alegn-seven-category-card-final">
+/* Final homepage category card design: uniform rectangular icon tiles. */
+#home .home-recommended-categories #rail>.cat,
+#home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){
+ box-sizing:border-box!important;display:flex!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;height:112px!important;min-height:112px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;padding:10px 6px!important;border:1px solid #eadfbf!important;
+ border-radius:14px!important;background:#fff!important;color:#292929!important;
+ box-shadow:0 4px 12px rgba(35,29,8,.07)!important;white-space:normal!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-icon,
+#home .home-recommended-categories #rail>.cat>.emoji.cat-icon{
+ display:grid!important;place-items:center!important;position:static!important;
+ width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+ flex:0 0 52px!important;margin:0!important;padding:0!important;border:0!important;
+ border-radius:12px!important;background:#fff1b8!important;color:#292929!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-icon svg{
+ display:block!important;width:29px!important;height:29px!important;fill:none!important;
+ stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-label{
+ display:block!important;margin:0!important;padding:0!important;color:inherit!important;
+ font-size:11px!important;font-weight:800!important;line-height:1.15!important;text-align:center!important;
+}
+#home .home-recommended-categories #rail>.cat.selected,
+#home .home-recommended-categories #rail>.cat:focus-visible{background:#fff5cf!important;border-color:#ffc400!important}
+#home .home-recommended-categories #rail>.cat:hover{transform:translateY(-2px)!important}
+@media(max-width:600px){
+ #home .home-recommended-categories #rail>.cat,
+ #home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){
+  flex-basis:96px!important;width:96px!important;min-width:96px!important;height:104px!important;min-height:104px!important;
+ }
+ #home .home-recommended-categories #rail>.cat>.cat-icon{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex-basis:48px!important}
+ #home .home-recommended-categories #rail>.cat>.cat-icon svg{width:27px!important;height:27px!important}
+}
+</style>
 
 </body>
 </html>
