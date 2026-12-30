@@ -11,6 +11,14 @@
     {
       "source": "/api/food/tables",
       "destination": "/api/food?resource=tables"
+    },
+    {
+      "source": "/api/marketplace-listings",
+      "destination": "/api/food?resource=marketplace-listings"
+    },
+    {
+      "source": "/api/marketplace-requests",
+      "destination": "/api/food?resource=marketplace-requests"
     }
   ]
 }
