@@ -3259,5 +3259,51 @@ html, body, body .page, body .page.active, body .wrap {
  window.addEventListener('load',bind,{once:true});
 })();
 </script>
+
+<style id="alegn-previous-image-category-ui">
+/* Restore the previous ALEGN photo-tile category carousel. */
+#home .home-recommended-categories{padding-top:22px!important;padding-bottom:20px!important}
+#home .home-recommended-categories .heading{margin:0 0 12px!important}
+#home .home-recommended-categories .heading h2{font-size:21px!important}
+#home #railViewport{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;mask-image:none!important;-webkit-overflow-scrolling:touch!important}
+#home #rail{display:flex!important;align-items:flex-start!important;gap:12px!important;width:max-content!important;min-width:max-content!important;padding:4px 2px 10px!important}
+#home #rail>.cat:not([aria-hidden="true"]){
+ display:flex!important;flex:0 0 210px!important;width:210px!important;min-width:210px!important;
+ height:auto!important;min-height:0!important;padding:0!important;margin:0!important;
+ flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:9px!important;border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#242424!important;transform:none!important;
+}
+#home #rail>.cat:not([aria-hidden="true"]) .cat-icon{
+ display:block!important;position:relative!important;width:210px!important;height:178px!important;
+ flex:0 0 178px!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:21px!important;background-color:#eee!important;
+ background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.08)!important;
+}
+#home #rail>.cat:not([aria-hidden="true"]) .cat-icon svg{display:none!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Devices"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Jobs"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Foods"] .cat-icon{background-image:url('https://images.unsplash.com/photo-154018扌?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Hotels"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Fashion"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Rent"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"])[data-name="Groceries"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat:not([aria-hidden="true"]) .cat-label{
+ display:block!important;position:static!important;padding:0!important;margin:0!important;
+ color:#242424!important;font-size:15px!important;font-weight:800!important;
+ line-height:1.2!important;text-align:center!important;white-space:nowrap!important;
+}
+#home #rail>.cat:not([aria-hidden="true"]):hover,
+#home #rail>.cat:not([aria-hidden="true"]).selected{border:0!important;background:transparent!important;transform:none!important}
+#home #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
+@media(max-width:600px){
+ #home #rail{gap:10px!important}
+ #home #rail>.cat:not([aria-hidden="true"]){flex-basis:210px!important;width:210px!important;min-width:210px!important}
+ #home #rail>.cat:not([aria-hidden="true"]) .cat-icon{width:210px!important;height:178px!important;flex-basis:178px!important}
+ #home #rail>.cat:not([aria-hidden="true"]) .cat-label{font-size:15px!important}
+}
+</style>
+
 </body>
 </html>
