@@ -3206,49 +3206,57 @@ html, body, body .page, body .page.active, body .wrap {
  window.addEventListener('load',init,{once:true});
 })();
 </script>
-<script id="alegn-category-navigation-reliable-v2">
+<script id="alegn-category-navigation-direct-v3">
 (function(){
-  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Food:'Foods',Job:'Jobs'};
-  function showFailure(name,error){
-    console.error('ALEGN category route failed:',name,error);
-    const toast=document.getElementById('toast');
-    if(toast){toast.textContent='This category could not load. Please try another category.';toast.classList.add('show');}
+ function route(card){
+  const name=(card.getAttribute('data-name')||card.querySelector('.cat-label')?.textContent||'').trim();
+  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Job:'Jobs'};
+  const category=aliases[name]||name;
+  try{
+   if(category==='Foods'){
+    if(typeof window.openFoodCategory==='function')window.openFoodCategory();
+    else if(typeof window.showPage==='function')window.showPage('food');
+    else if(typeof showPage==='function')showPage('food');
+    else throw new Error('Food page is not initialized');
+    return;
+   }
+   if(category==='Jobs'){
+    if(typeof window.showPage==='function')window.showPage('jobs');
+    else if(typeof showPage==='function')showPage('jobs');
+    else throw new Error('Jobs page is not initialized');
+    return;
+   }
+   if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(category)){
+    if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return;}
+    if(typeof window.activateCategory==='function'){window.activateCategory(card);return;}
+    throw new Error('Marketplace page is not initialized');
+   }
+   throw new Error('Unknown category '+category);
+  }catch(err){
+   console.error('[ALEGN] Category navigation error:',category,err);
+   if(typeof window.notify==='function')window.notify('Could not open '+category+'. Please try again.');
+   else {const t=document.getElementById('toast');if(t){t.textContent='Could not open '+category+'. Please try again.';t.classList.add('show');}}
   }
-  function route(card){
-    const raw=(card.getAttribute('data-name')||card.querySelector('.cat-label')?.textContent||card.textContent||'').trim();
-    const name=aliases[raw]||raw;
-    try{
-      if(name==='Foods'){
-        if(typeof window.openFoodCategory==='function'){window.openFoodCategory();return;}
-        if(typeof window.showPage==='function'){window.showPage('food');return;}
-        throw new Error('Food page router is unavailable');
-      }
-      if(name==='Jobs'){
-        if(typeof window.showPage==='function'){window.showPage('jobs');return;}
-        throw new Error('Jobs page router is unavailable');
-      }
-      if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(name)){
-        if(typeof window.openMarketCategory!=='function')throw new Error('Marketplace router is not initialized');
-        window.openMarketCategory(name);
-        const market=document.getElementById('marketplace');
-        if(market&&!market.classList.contains('active')&&typeof window.showPage==='function')window.showPage('marketplace');
-        return;
-      }
-      throw new Error('Unknown category: '+name);
-    }catch(error){showFailure(name,error);}
-  }
-  document.addEventListener('click',function(e){
-    const card=e.target.closest&&e.target.closest('#rail .cat:not([aria-hidden="true"])');
-    if(!card)return;
+ }
+ function bind(){
+  const rail=document.getElementById('rail');
+  if(!rail||rail.dataset.directNavigationV3==='1')return;
+  rail.dataset.directNavigationV3='1';
+  rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
+   card.onclick=null;
+   card.addEventListener('click',function(e){
+    e.preventDefault();
+    e.stopPropagation();
     if(window.__alegnCategoryDragUntil&&performance.now()<window.__alegnCategoryDragUntil)return;
-    e.preventDefault();e.stopImmediatePropagation();route(card);
-  },true);
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Enter'&&e.key!==' ')return;
-    const card=e.target.closest&&e.target.closest('#rail .cat:not([aria-hidden="true"])');
-    if(!card)return;
-    e.preventDefault();e.stopImmediatePropagation();route(card);
-  },true);
+    route(card);
+   },{capture:true});
+   card.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();route(card);}
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+ window.addEventListener('load',bind,{once:true});
 })();
 </script>
 </body>
