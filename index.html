@@ -3221,61 +3221,39 @@ html, body, body .page, body .page.active, body .wrap {
 #home #railViewport:active{cursor:grabbing!important}
 </style>
 <script id="alegn-category-motion-fixed-script">
+/* Manual-only category rail: native touch, trackpad and mouse-wheel scrolling. */
 (function(){
  function init(){
   const vp=document.getElementById('railViewport'),rail=document.getElementById('rail');
-  if(!vp||!rail||vp.dataset.motionFixedV2==='1')return;
-  vp.dataset.motionFixedV2='1';
+  if(!vp||!rail||vp.dataset.manualOnlyReady==='1')return;
+  vp.dataset.manualOnlyReady='1';
   rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(el=>el.remove());
-  const originals=Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
-  if(originals.length<2)return;
-  originals.forEach(el=>{
-   const clone=el.cloneNode(true);
-   clone.setAttribute('aria-hidden','true');clone.setAttribute('tabindex','-1');
-   clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-   rail.appendChild(clone);
-  });
-  let half=0,last=0,raf=0,resumeAt=0,drag=null;
-  const speed=0.48;
-  function measure(){half=rail.scrollWidth/2;if(half>0&&vp.scrollLeft===0)vp.scrollLeft=half;if(half>0&&vp.scrollLeft<0)vp.scrollLeft+=half;}
-  function pauseBriefly(){resumeAt=performance.now()+1800;}
-  function frame(now){
-   if(!last)last=now;
-   const dt=Math.min(40,now-last);last=now;
-   if(!document.hidden&&!drag&&now>=resumeAt&&half>0){
-    vp.scrollLeft-=speed*dt/16.67;
-    if(vp.scrollLeft<=0)vp.scrollLeft+=half;
-   }
-   raf=requestAnimationFrame(frame);
-  }
-  vp.addEventListener('touchstart',pauseBriefly,{passive:true});
+  rail.style.animation='none';
+  rail.style.transform='none';
+  rail.style.width='max-content';
+  vp.style.overflowX='auto';
+  vp.style.overflowY='hidden';
+  vp.style.touchAction='pan-x';
+  vp.style.webkitOverflowScrolling='touch';
+  vp.style.scrollBehavior='smooth';
+  let drag=null;
   vp.addEventListener('pointerdown',e=>{
-   pauseBriefly();
-   if(e.pointerType==='mouse'&&e.button===0){
-    drag={x:e.clientX,scroll:vp.scrollLeft,moved:false};
-    vp.setPointerCapture(e.pointerId);
-   }
+   if(e.pointerType!=='mouse'||e.button!==0)return;
+   drag={x:e.clientX,left:vp.scrollLeft,moved:false};
+   vp.setPointerCapture(e.pointerId);
   });
   vp.addEventListener('pointermove',e=>{
    if(!drag)return;
    const dx=e.clientX-drag.x;
    if(Math.abs(dx)>4)drag.moved=true;
-   if(drag.moved)vp.scrollLeft=drag.scroll-dx;
+   if(drag.moved)vp.scrollLeft=drag.left-dx;
   });
-  function endDrag(){
-   if(!drag)return;
-   const moved=drag.moved;drag=null;pauseBriefly();
-   if(moved){window.__alegnCategoryDragUntil=performance.now()+350;vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,350);}
-  }
-  vp.addEventListener('pointerup',endDrag);
-  vp.addEventListener('pointercancel',endDrag);
-  vp.addEventListener('wheel',pauseBriefly,{passive:true});
+  const finish=()=>{if(!drag)return;if(drag.moved){vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,300)}drag=null};
+  vp.addEventListener('pointerup',finish);
+  vp.addEventListener('pointercancel',finish);
   vp.addEventListener('click',e=>{
-   if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged;}
+   if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged}
   },true);
-  window.addEventListener('resize',measure);
-  document.addEventListener('visibilitychange',()=>{last=0;});
-  measure();raf=requestAnimationFrame(frame);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  window.addEventListener('load',init,{once:true});
@@ -3628,6 +3606,33 @@ html, body, body .page, body .page.active, body .wrap {
 }
 </style>
 
+<script id="alegn-category-icons-final-fix">
+/* Populate all seven icons after the homepage cards exist, including late-rendered cards. */
+(function(){
+ const icons={
+  Devices:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2.5" width="16" height="27" rx="3"/><path d="M13 6h6M14 25h4"/></svg>',
+  Jobs:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="18" rx="3"/><path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M3 17h26M13 17v3h6v-3"/></svg>',
+  Foods:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v9a4 4 0 0 0 8 0V3M9 3v26M24 3c-3 3-4 7-4 12h8V3M24 15v14"/></svg>',
+  Hotels:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V5a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v24M3 29h26M10 8h4m4 0h4M10 14h4m4 0h4M14 29v-5h4v5"/></svg>',
+  Fashion:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 4 6 3 6-3 7 5-4 7-4-2v15H11V14l-4 2-4-7 7-5Z"/><path d="M12 5a4 4 0 0 0 8 0"/></svg>',
+  Rent:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="21" r="7"/><path d="m16 16 11-11 3 3-3 3-2-2-3 3 2 2-3 3-2-2-3 3M8 21h6"/></svg>',
+  Groceries:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h24l-2 17H6L4 11ZM3 11l3-7h20l3 7M12 15v8m8-8v8"/></svg>'
+ };
+ function paint(){
+  document.querySelectorAll('#home .cat').forEach(card=>{
+   const name=card.dataset.name;
+   const holder=card.querySelector('.cat-icon,.emoji');
+   if(!holder||!icons[name])return;
+   if(!holder.querySelector('svg'))holder.innerHTML=icons[name];
+   holder.setAttribute('aria-hidden','true');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint,{once:true});
+ else paint();
+ window.addEventListener('load',paint,{once:true});
+ setTimeout(paint,500);
+})();
+</script>
 </body>
 </html>
 
