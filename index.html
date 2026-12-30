@@ -3655,6 +3655,76 @@ html, body, body .page, body .page.active, body .wrap {
  setTimeout(paint,500);
 })();
 </script>
+
+
+<script id="alegn-unified-seven-category-post-flow">
+(function(){
+  const marketplaceCategories=['Devices','Hotels','Fashion','Rent','Groceries'];
+  const labels={
+    Devices:['Post Devices','Explore Devices','Submit a new device listing','Browse available device listings'],
+    Hotels:['Post Hotels','Explore Hotels','Submit a hotel listing','Browse available hotel listings'],
+    Fashion:['Post Fashion','Explore Fashion','Submit a fashion listing','Browse available fashion listings'],
+    Rent:['Post Rent','Explore Rent','Submit a rental listing','Browse available rentals'],
+    Groceries:['Post Groceries','Explore Groceries','Submit a new grocery listing','Browse available grocery listings']
+  };
+  function activateMarketplaceCategory(category){
+    const router=window.openCategory||window.openMarketCategory;
+    if(typeof router!=='function'){console.error('[ALEGN] Marketplace router is unavailable for',category);return;}
+    router(category);
+    const page=document.getElementById('marketplace');
+    if(!page)return;
+    document.querySelectorAll('main .page').forEach(function(p){p.classList.toggle('active',p.id==='marketplace');});
+    page.classList.add('active');
+    page.dataset.category=category;
+    const actions=page.querySelector('.market-actions');
+    if(actions){actions.hidden=false;actions.style.display='grid';}
+    const copy=labels[category];
+    if(copy){
+      const post=document.getElementById('marketPostText');
+      const explore=document.getElementById('marketExploreText');
+      const postSmall=document.querySelector('#marketPostBtn small');
+      const exploreSmall=actions&&actions.querySelector('button:not(#marketPostBtn) small');
+      if(post)post.textContent=copy[0];
+      if(explore)explore.textContent=copy[1];
+      if(postSmall)postSmall.textContent=copy[2];
+      if(exploreSmall)exploreSmall.textContent=copy[3];
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.alegnOpenPostCategory=function(name){
+    const category=String(name||'').trim();
+    if(category==='Jobs'||category==='Job'){
+      if(typeof window.showPage==='function')window.showPage('jobs');
+      return;
+    }
+    if(category==='Foods'||category==='Food'){
+      if(typeof window.openFoodCategory==='function')window.openFoodCategory();
+      else if(typeof window.showPage==='function')window.showPage('food');
+      return;
+    }
+    if(marketplaceCategories.includes(category)){activateMarketplaceCategory(category);return;}
+    console.warn('[ALEGN] Unknown post category:',category);
+  };
+  function bindChoices(){
+    const chooser=document.getElementById('postChoices');
+    if(!chooser)return;
+    chooser.querySelectorAll('button.choice').forEach(function(button){
+      const text=(button.dataset.category||button.textContent||'').trim();
+      const category=['Devices','Jobs','Foods','Hotels','Fashion','Rent','Groceries'].find(function(name){return text.toLowerCase().includes(name.toLowerCase());});
+      if(!category)return;
+      button.onclick=function(event){
+        if(event){event.preventDefault();event.stopPropagation();}
+        window.alegnOpenPostCategory(category);
+      };
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindChoices,{once:true});
+  else bindChoices();
+  window.addEventListener('load',bindChoices,{once:true});
+  setTimeout(bindChoices,500);
+})();
+</script>
+
 </body>
 </html>
 
