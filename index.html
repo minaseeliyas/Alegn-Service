@@ -528,6 +528,66 @@ html body>header.wrap.top .header-location .location-copy{
 }
 @media(max-width:600px){html body>header.wrap.top .header-location{width:178px!important;max-width:calc(100% - 100px)!important;min-height:50px!important;padding:5px 9px!important}}
 </style>
+
+<style id="alegn-location-card-premium-ux">
+/* Premium location selector: clear hierarchy, touch-friendly target and warm brand detail. */
+html body>header.wrap.top .header-location{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:30px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;column-gap:9px!important;row-gap:3px!important;
+ align-items:center!important;justify-content:start!important;
+ flex:0 1 230px!important;width:230px!important;max-width:calc(100% - 112px)!important;
+ min-width:0!important;height:auto!important;min-height:58px!important;
+ padding:8px 12px!important;border:1px solid rgba(255,196,0,.48)!important;
+ border-radius:17px!important;background:linear-gradient(135deg,#fffdf5 0%,#fff3c4 100%)!important;
+ color:#202018!important;text-align:left!important;
+ box-shadow:0 7px 20px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+html body>header.wrap.top .header-location .location-caption{
+ grid-column:1 / -1!important;grid-row:1!important;display:block!important;
+ margin:0!important;color:#8a6500!important;font-size:9px!important;
+ font-weight:900!important;letter-spacing:1.35px!important;line-height:1.1!important;
+ text-transform:uppercase!important;
+}
+html body>header.wrap.top .header-location .location-pin{
+ grid-column:1!important;grid-row:2!important;display:block!important;
+ width:30px!important;height:30px!important;flex:0 0 30px!important;
+ padding:6px!important;border-radius:10px!important;
+ background:#ffc400!important;color:#211d0d!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body>header.wrap.top .header-location .location-copy{
+ grid-column:2!important;grid-row:2!important;display:block!important;min-width:0!important;
+ color:#242424!important;font-size:12px!important;font-weight:800!important;
+ line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body>header.wrap.top .header-location:active{
+ transform:scale(.98)!important;box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+}
+html body>header.wrap.top .header-location:focus-visible{
+ outline:3px solid #ffc400!important;outline-offset:3px!important;
+}
+@media(max-width:600px){
+ html body>header.wrap.top .header-top-row{gap:8px!important}
+ html body>header.wrap.top .header-location{
+  flex:0 1 190px!important;width:190px!important;max-width:calc(100% - 98px)!important;
+  min-height:54px!important;padding:7px 9px!important;border-radius:15px!important;
+  grid-template-columns:27px minmax(0,1fr)!important;column-gap:7px!important;
+ }
+ html body>header.wrap.top .header-location .location-pin{
+  width:27px!important;height:27px!important;flex-basis:27px!important;padding:5px!important;
+ }
+ html body>header.wrap.top .header-location .location-copy{font-size:11px!important}
+ html body>header.wrap.top .header-location .location-caption{font-size:8px!important;letter-spacing:1.2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body>header.wrap.top .header-location{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="wrap top"><div class="header-top-row"><button class="header-location" type="button" aria-label="Set location" title="Set location" onclick="getAlegnDeviceLocation()" aria-label="Use my phone location" title="Use my phone location"><span class="location-caption">Location</span><svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-copy" id="alegnLocationName">Addis Ababa, Ethiopia</span></button><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></div><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
