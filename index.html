@@ -644,7 +644,7 @@ html body>header.wrap.top .header-location .location-copy{
 <script id="alegn-home-feature-card-scroll">/* CSS animation handles seamless autoplay; native swipe remains enabled. */</script>
 
 
-<section class="section home-recommended-categories"><div class="heading"><h2>Categories</h2><span>See all</span></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" type="button" data-name="Devices"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Devices</span></button><button class="cat" type="button" data-name="Jobs"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Jobs</span></button><button class="cat" type="button" data-name="Foods"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Foods</span></button><button class="cat" type="button" data-name="Hotels"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Hotels</span></button><button class="cat" type="button" data-name="Fashion"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Fashion</span></button><button class="cat" type="button" data-name="Rent"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Rent</span></button><button class="cat" type="button" data-name="Groceries"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Groceries</span></button></div></div></section>
+<section class="section home-recommended-categories"><div class="heading"><h2>Categories</h2><span>See all</span></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" type="button" data-name="Devices"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Devices</span></button><button class="cat" type="button" data-name="Jobs"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Jobs</span></button><button class="cat" type="button" data-name="Foods"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Foods</span></button><button class="cat" type="button" data-name="Hotels"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Hotels</span></button><button class="cat" type="button" data-name="Fashion"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Fashion</span></button><button class="cat" type="button" data-name="Rent"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Rent</span></button><button class="cat" type="button" data-name="Groceries"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Groceries</span></button><button class="cat" type="button" data-name="Events"><span class="emoji cat-icon" aria-hidden="true">📅</span><span class="cat-label">Events</span></button><button class="cat" type="button" data-name="Places"><span class="emoji cat-icon" aria-hidden="true">📍</span><span class="cat-label">Places</span></button></div></div></section>
 
 <div class="premium-banner-heading"><h2>Premium Banner</h2></div>
 <section class="home-feature-cards" id="premiumWindow" aria-label="ALEGN highlights">
@@ -867,9 +867,32 @@ html body>header.wrap.top .header-location .location-copy{
 
 <section id="saved" class="page"><div class="section"><h1 class="page-title">Saved items</h1><p class="muted">Your bookmarked products, vacancies and listings.</p><div id="savedList" class="panel empty"><div class="emoji">♡</div>No saved items yet.</div></div></section>
 <section id="post" class="page"><div class="section"><h1 class="page-title">Create a post</h1><p class="muted">Choose what you want to publish on ALEGN.</p><div class="grid" id="postChoices">
-<button class="choice" type="button" onclick="choosePost('Devices')"><span class="emoji">📱</span>Devices</button><button class="choice" type="button" onclick="choosePost('Jobs')"><span class="emoji">💼</span>Jobs</button><button class="choice" type="button" onclick="choosePost('Foods')"><span class="emoji">🍲</span>Foods</button><button class="choice" type="button" onclick="choosePost('Hotels')"><span class="emoji">🏨</span>Hotels</button><button class="choice" type="button" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" type="button" onclick="openMarketCategory('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" type="button" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button>
+<button class="choice" type="button" onclick="choosePost('Devices')"><span class="emoji">📱</span>Devices</button><button class="choice" type="button" onclick="choosePost('Jobs')"><span class="emoji">💼</span>Jobs</button><button class="choice" type="button" onclick="choosePost('Foods')"><span class="emoji">🍲</span>Foods</button><button class="choice" type="button" onclick="choosePost('Hotels')"><span class="emoji">🏨</span>Hotels</button><button class="choice" type="button" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" type="button" onclick="openMarketCategory('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" type="button" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button><button class="choice" type="button" onclick="alegnOpenPostCategory('Events')"><span class="emoji">📅</span>Events</button><button class="choice" type="button" onclick="alegnOpenPostCategory('Places')"><span class="emoji">📍</span>Places</button>
 </div></div></section>
-<section id="messages" class="page"><div class="section"><h1 class="page-title">Messages</h1><p class="muted">Chat with buyers, sellers, restaurants, hotels and service providers across all seven ALEGN categories.</p><div id="alChatLogin" class="panel" hidden><p>Sign in to view your conversations.</p><button class="primary" onclick="window.openAuth('login')">Sign in</button></div><div class="al-chat-grid"><div class="panel"><h3>Inbox</h3><div id="alChatList">Your conversations will appear here.</div></div><div class="panel"><h3 id="alChatTitle">Select a conversation</h3><div id="alChatBody" style="min-height:260px;max-height:420px;overflow:auto"></div><form id="alChatForm" style="display:flex;gap:8px;margin-top:12px"><input id="alChatText" placeholder="Write a message..." required style="flex:1;min-width:0"><button class="primary">Send</button></form></div></div><div id="alAdminChats" class="panel" hidden><h3>Super Admin · Conversation oversight</h3><div id="alAdminChatList"></div></div></div></section>
+<section id="communityCategory" class="page">
+ <div class="section">
+  <button class="back" type="button" onclick="showPage('home')">← Back to ALEGN</button>
+  <div class="market-hero"><div><span class="market-kicker">ALEGN DISCOVER</span><h1 id="communityCategoryTitle">Explore Events</h1><p id="communityCategoryIntro">Discover events, experiences and activities around you.</p></div><div class="market-hero-art" id="communityCategoryArt">📅</div></div>
+  <div class="market-actions">
+   <button class="market-action primary" type="button" onclick="openCommunityPost()"><span>＋</span><b id="communityPostLabel">Post an Event</b><small id="communityPostHint">Share an event with the community</small></button>
+   <button class="market-action" type="button" onclick="showCommunityExplore()"><span>⌕</span><b id="communityExploreLabel">Explore Events</b><small>Browse published listings</small></button>
+  </div>
+  <div id="communityExplorePanel" class="panel" style="margin-top:18px"><h2 id="communityExploreHeading">Discover Events</h2><p id="communityExploreDescription" class="muted">Find summits, conferences, fellowships, workshops and more.</p><div class="market-note">New submissions are reviewed by the ALEGN admin before they appear publicly.</div></div>
+  <form id="communityPostForm" class="panel" style="display:none;margin-top:18px" onsubmit="submitCommunityPost(event)">
+   <h2 id="communityFormHeading">Post an Event</h2>
+   <div class="field"><label id="communityTitleLabel">Event title</label><input id="communityListingTitle" required placeholder="Enter a clear title"></div>
+   <div class="field"><label>Type</label><select id="communityListingType" required></select></div>
+   <div class="field"><label id="communityDateLabel">Event date</label><input id="communityListingDate" type="date" required></div>
+   <div class="field"><label>Location</label><input id="communityListingLocation" required placeholder="City / Subcity / venue"></div>
+   <div class="field"><label>Contact phone or link</label><input id="communityListingContact" required placeholder="Phone number or website"></div>
+   <div class="field"><label>Photos</label><input id="communityListingPhotos" type="file" accept="image/*" multiple></div>
+   <div class="field"><label>Description</label><textarea id="communityListingDescription" required placeholder="Provide details for visitors"></textarea></div>
+   <button class="primary full" type="submit">Submit for admin review</button>
+   <p class="muted">Your submission remains pending review and is not published until approved.</p>
+  </form>
+ </div>
+</section>
+<section id="messages" class="page"><div class="section"><h1 class="page-title">Messages</h1><p class="muted">Chat with buyers, sellers, restaurants, hotels, event organizers and place providers across all nine ALEGN categories.</p><div id="alChatLogin" class="panel" hidden><p>Sign in to view your conversations.</p><button class="primary" onclick="window.openAuth('login')">Sign in</button></div><div class="al-chat-grid"><div class="panel"><h3>Inbox</h3><div id="alChatList">Your conversations will appear here.</div></div><div class="panel"><h3 id="alChatTitle">Select a conversation</h3><div id="alChatBody" style="min-height:260px;max-height:420px;overflow:auto"></div><form id="alChatForm" style="display:flex;gap:8px;margin-top:12px"><input id="alChatText" placeholder="Write a message..." required style="flex:1;min-width:0"><button class="primary">Send</button></form></div></div><div id="alAdminChats" class="panel" hidden><h3>Super Admin · Conversation oversight</h3><div id="alAdminChatList"></div></div></div></section>
 
 <section id="jobs" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back to Post</button><h1 class="page-title">Find your next opportunity</h1><p class="muted">Explore vacancies or create a job-seeker or employer profile.</p><div class="actions"><button class="primary" onclick="startSeeker()">Find Job</button><button class="secondary" onclick="startEmployer()">Post Job</button></div><div class="heading"><h2>Latest vacancies</h2><span>Demo listings</span></div><div id="vacancies"></div></div></section>
 <section id="rent" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back to Post</button><h1 class="page-title">Rent</h1><p class="muted">Choose the type of rental or property listing.</p><div class="grid"><button class="choice" onclick="openListing('House rent')"><span class="emoji">🏠</span>House rent</button><button class="choice" onclick="openListing('Car rent')"><span class="emoji">🚘</span>Car rent</button><button class="choice" onclick="openListing('Apartment rent')"><span class="emoji">🏢</span>Apartment rent</button><button class="choice" onclick="openListing('Other rent')"><span class="emoji">🔑</span>Other rent</button></div></div></section>
@@ -882,7 +905,7 @@ html body>header.wrap.top .header-location .location-copy{
 <nav class="bottom-nav" aria-label="Main navigation"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="food" onclick="openFoodCategory()"><span class="ico">🍽</span>Food</button><button class="nav-btn" data-page="jobs" onclick="showPage('jobs')"><span class="ico">💼</span>Jobs</button><button class="nav-btn" data-page="rooms" onclick="openMarketCategory('Hotels')"><span class="ico">⌂</span>Rooms</button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="openPostCategories()">＋<span>Post</span></button></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const pages=['home','food','marketplace','saved','post','messages','jobs','rent','seeker','employer','jobform','auth','listing'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
+const pages=['home','food','marketplace','saved','post','messages','jobs','rent','seeker','employer','jobform','auth','listing','communityCategory'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
 
 const productSets={
 offers:[
@@ -3877,6 +3900,80 @@ html, body, body .page, body .page.active, body .wrap {
 })();
 </script>
 
+<script id="alegn-events-places-nine-category-flow">
+(function(){
+ const definitions={
+  Events:{icon:'📅',title:'Events',singular:'Event',intro:'Discover and share events, summits, conferences, fellowships, workshops and more.',types:['Event','Summit','Conference','Fellowship','Workshop','Seminar','Networking','Other'],explore:'Find upcoming events, summits, conferences, fellowships and workshops.'},
+  Places:{icon:'📍',title:'Places',singular:'Place',intro:'Discover and share game zones, cinemas, adventure destinations and other activities.',types:['Game Zone','Cinema','Adventure','Recreational Activity','Other Activity'],explore:'Find game zones, cinemas, adventure destinations and activities to enjoy.'}
+ };
+ let activeCommunityCategory='Events';
+ function openCommunityCategory(name){
+  if(!definitions[name])return;
+  activeCommunityCategory=name;
+  const d=definitions[name];
+  document.getElementById('communityCategoryTitle').textContent='Explore '+d.title;
+  document.getElementById('communityCategoryIntro').textContent=d.intro;
+  document.getElementById('communityCategoryArt').textContent=d.icon;
+  document.getElementById('communityPostLabel').textContent='Post '+d.singular;
+  document.getElementById('communityPostHint').textContent='Share a '+d.singular.toLowerCase()+' with the community';
+  document.getElementById('communityExploreLabel').textContent='Explore '+d.title;
+  document.getElementById('communityExploreHeading').textContent='Discover '+d.title;
+  document.getElementById('communityExploreDescription').textContent=d.explore;
+  document.getElementById('communityFormHeading').textContent='Post '+d.singular;
+  document.getElementById('communityTitleLabel').textContent=d.singular+' title';
+  document.getElementById('communityDateLabel').textContent=name==='Events'?'Event date':'Visit date (optional)';
+  const date=document.getElementById('communityListingDate');
+  date.required=name==='Events';date.type=name==='Events'?'date':'date';
+  const select=document.getElementById('communityListingType');
+  select.innerHTML='<option value="">Choose a type</option>'+d.types.map(x=>'<option>'+x+'</option>').join('');
+  document.getElementById('communityExplorePanel').style.display='block';
+  document.getElementById('communityPostForm').style.display='none';
+  document.querySelectorAll('main .page').forEach(p=>p.classList.toggle('active',p.id==='communityCategory'));
+  document.querySelectorAll('.bottom-nav .nav-btn').forEach(b=>b.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ window.openCommunityCategory=openCommunityCategory;
+ window.openCommunityPost=function(){
+  document.getElementById('communityExplorePanel').style.display='none';
+  document.getElementById('communityPostForm').style.display='block';
+  document.getElementById('communityPostForm').scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ window.showCommunityExplore=function(){
+  document.getElementById('communityPostForm').style.display='none';
+  document.getElementById('communityExplorePanel').style.display='block';
+  document.getElementById('communityExplorePanel').scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ window.submitCommunityPost=function(event){
+  event.preventDefault();
+  const d=definitions[activeCommunityCategory];
+  const title=document.getElementById('communityListingTitle').value.trim();
+  if(!title){return}
+  notify(d.singular+' submission received in preview and marked Pending Review. Admin approval is required before publication.');
+  event.target.reset();
+  window.showCommunityExplore();
+ };
+ const previousPost=window.alegnOpenPostCategory;
+ window.alegnOpenPostCategory=function(name){
+  if(definitions[name]){openCommunityCategory(name);window.openCommunityPost();return;}
+  if(typeof previousPost==='function')return previousPost(name);
+ };
+ const rail=document.getElementById('rail');
+ if(rail){
+  rail.querySelectorAll('.cat').forEach(card=>{
+   if(definitions[card.dataset.name]){
+    card.onclick=function(e){e.preventDefault();e.stopPropagation();openCommunityCategory(card.dataset.name);};
+   }
+  });
+ }
+ const chooser=document.getElementById('postChoices');
+ if(chooser){
+  chooser.querySelectorAll('button.choice').forEach(button=>{
+   const name=Object.keys(definitions).find(n=>(button.textContent||'').trim().includes(n));
+   if(name)button.onclick=function(e){e.preventDefault();e.stopPropagation();openCommunityCategory(name);window.openCommunityPost();};
+  });
+ }
+})();
+</script>
 </body>
 </html>
 
