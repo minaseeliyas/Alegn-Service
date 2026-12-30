@@ -3243,52 +3243,40 @@ html, body, body .page, body .page.active, body .wrap {
 </script>
 
 <style id="alegn-previous-image-category-ui">
-/* Final override: every category tile, including autoplay duplicates, uses the same large photo card. */
-#home .home-recommended-categories{padding-top:22px!important;padding-bottom:20px!important}
-#home .home-recommended-categories .heading{margin:0 0 12px!important}
-#home .home-recommended-categories .heading h2{font-size:21px!important}
-#home #railViewport{display:block!important;overflow-x:hidden!important;overflow-y:hidden!important;mask-image:none!important;-webkit-overflow-scrolling:touch!important}
-#home #rail{
- display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;
- width:max-content!important;min-width:max-content!important;gap:12px!important;
- padding:4px 2px 10px!important;
-}
+/* Compact icon-based homepage category cards; no category photos. */
+#home .home-recommended-categories{padding-top:14px!important;padding-bottom:14px!important}
+#home .home-recommended-categories .heading{margin:0 0 10px!important}
+#home #railViewport{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;-webkit-overflow-scrolling:touch!important}
+#home #rail{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:9px!important;padding:4px 2px 9px!important}
 #home #rail>.cat{
- display:flex!important;flex:0 0 210px!important;width:210px!important;min-width:210px!important;
- height:auto!important;min-height:0!important;padding:0!important;margin:0!important;
- flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
- gap:9px!important;border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;color:#242424!important;font-size:15px!important;font-weight:800!important;
- transform:none!important;overflow:visible!important;
+ display:flex!important;flex:0 0 82px!important;width:82px!important;min-width:82px!important;
+ height:88px!important;min-height:88px!important;padding:7px 4px!important;margin:0!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;border:1px solid #eee3bd!important;border-radius:14px!important;
+ background:#fff!important;box-shadow:0 2px 7px rgba(0,0,0,.045)!important;
+ color:#242424!important;font-size:11px!important;font-weight:800!important;
+ transform:none!important;overflow:hidden!important;
 }
 #home #rail>.cat .cat-icon{
- display:block!important;position:relative!important;box-sizing:border-box!important;
- width:210px!important;height:178px!important;min-width:210px!important;min-height:178px!important;
- flex:0 0 178px!important;margin:0!important;padding:0!important;overflow:hidden!important;
- border:0!important;border-radius:21px!important;background-color:#eee!important;
- background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
- box-shadow:0 2px 8px rgba(0,0,0,.08)!important;font-size:0!important;
+ display:grid!important;place-items:center!important;position:static!important;
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ flex:0 0 44px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:13px!important;background:#fff1a8!important;
+ box-shadow:none!important;font-size:0!important;
 }
-#home #rail>.cat .cat-icon svg{display:none!important}
-#home #rail>.cat[data-name="Devices"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Jobs"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Foods"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Hotels"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Fashion"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Rent"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=700&q=85')!important}
-#home #rail>.cat[data-name="Groceries"] .cat-icon{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85')!important}
+#home #rail>.cat .cat-icon svg{display:block!important;width:25px!important;height:25px!important;color:#242424!important;stroke:currentColor!important}
 #home #rail>.cat .cat-label{
  display:block!important;position:static!important;padding:0!important;margin:0!important;
- color:#242424!important;font-size:15px!important;font-weight:800!important;
- line-height:1.2!important;text-align:center!important;white-space:nowrap!important;
+ color:#242424!important;font-size:10px!important;font-weight:800!important;
+ line-height:1.15!important;text-align:center!important;white-space:nowrap!important;
 }
 #home #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
-#home #rail>.cat:hover,#home #rail>.cat.selected{border:0!important;background:transparent!important;transform:none!important}
+#home #rail>.cat:hover,#home #rail>.cat.selected{border:1px solid #ffc400!important;background:#fff9df!important;transform:translateY(-1px)!important}
 @media(max-width:600px){
- #home #rail{gap:10px!important}
- #home #rail>.cat{flex-basis:210px!important;width:210px!important;min-width:210px!important}
- #home #rail>.cat .cat-icon{width:210px!important;height:178px!important;min-width:210px!important;min-height:178px!important;flex-basis:178px!important}
- #home #rail>.cat .cat-label{font-size:15px!important}
+ #home #rail{gap:8px!important}
+ #home #rail>.cat{flex-basis:78px!important;width:78px!important;min-width:78px!important;height:84px!important;min-height:84px!important}
+ #home #rail>.cat .cat-icon{width:42px!important;height:42px!important;flex-basis:42px!important}
+ #home #rail>.cat .cat-icon svg{width:24px!important;height:24px!important}
 }
 </style>
 
