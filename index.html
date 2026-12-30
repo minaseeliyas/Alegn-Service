@@ -3213,29 +3213,28 @@ html, body, body .page, body .page.active, body .wrap {
   const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Job:'Jobs'};
   const category=aliases[name]||name;
   try{
+   // Foods and Jobs keep their dedicated workflows; all marketplace categories
+   // use the same canonical category flow as the main ALEGN website.
    if(category==='Foods'){
     if(typeof window.openFoodCategory==='function')window.openFoodCategory();
     else if(typeof window.showPage==='function')window.showPage('food');
-    else if(typeof showPage==='function')showPage('food');
     else throw new Error('Food page is not initialized');
     return;
    }
    if(category==='Jobs'){
     if(typeof window.showPage==='function')window.showPage('jobs');
-    else if(typeof showPage==='function')showPage('jobs');
     else throw new Error('Jobs page is not initialized');
     return;
    }
    if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(category)){
-    if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return;}
     if(typeof window.activateCategory==='function'){window.activateCategory(card);return;}
+    if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return;}
     throw new Error('Marketplace page is not initialized');
    }
    throw new Error('Unknown category '+category);
   }catch(err){
    console.error('[ALEGN] Category navigation error:',category,err);
    if(typeof window.notify==='function')window.notify('Could not open '+category+'. Please try again.');
-   else {const t=document.getElementById('toast');if(t){t.textContent='Could not open '+category+'. Please try again.';t.classList.add('show');}}
   }
  }
  function bind(){
@@ -3245,8 +3244,7 @@ html, body, body .page, body .page.active, body .wrap {
   rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
    card.onclick=null;
    card.addEventListener('click',function(e){
-    e.preventDefault();
-    e.stopPropagation();
+    e.preventDefault();e.stopPropagation();
     if(window.__alegnCategoryDragUntil&&performance.now()<window.__alegnCategoryDragUntil)return;
     route(card);
    },{capture:true});
