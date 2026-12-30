@@ -1904,18 +1904,27 @@ html body>header.wrap.top .header-search-row .header-filter svg{width:22px!impor
     const raw=(card.getAttribute('data-name')||card.querySelector('.cat-label')?.textContent||'').trim();
     const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Jobs:'Jobs'};
     const name=aliases[raw]||raw;
-    if(name==='Foods'){if(typeof window.openFoodCategory==='function')window.openFoodCategory();else if(typeof window.showPage==='function')window.showPage('food');return}
-    if(name==='Jobs'){if(typeof window.showPage==='function')window.showPage('jobs');return}
-    if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(name)){
-      if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return}
-      if(typeof window.activateCategory==='function'){window.activateCategory(card);return}
-      const toast=document.getElementById('toast');if(toast){toast.textContent='Category page is still loading. Please refresh once.';toast.classList.add('show')}
+    try {
+      if(name==='Foods'){ if(typeof window.openFoodCategory==='function')window.openFoodCategory(); else if(typeof window.showPage==='function')window.showPage('food'); else location.href='/#food'; return; }
+      if(name==='Jobs'){ if(typeof window.showPage==='function')window.showPage('jobs'); else location.href='/#jobs'; return; }
+      if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(name)){
+        if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return;}
+        if(typeof window.activateCategory==='function'){window.activateCategory(card);return;}
+        const marketplace=document.getElementById('marketplace');
+        if(marketplace && typeof window.showPage==='function'){window.showPage('marketplace');}
+        const toast=document.getElementById('toast');
+        if(toast){toast.textContent='Opening '+name+'…';toast.classList.add('show');}
+        setTimeout(function(){if(typeof window.openMarketCategory==='function')window.openMarketCategory(name);},150);
+      }
+    } catch(err) {
+      console.error('ALEGN category navigation failed:',name,err);
+      const toast=document.getElementById('toast');if(toast){toast.textContent='Could not open '+name+'. Please refresh and try again.';toast.classList.add('show');}
     }
   }
   document.addEventListener('click',function(e){
-    const card=e.target.closest('#rail .cat:not([aria-hidden="true"])');
+    const card=e.target.closest && e.target.closest('#rail .cat:not([aria-hidden="true"])');
     if(!card)return;
-    e.preventDefault();e.stopImmediatePropagation();
+    e.preventDefault();e.stopPropagation();
     routeCategory(card);
   },true);
   document.addEventListener('keydown',function(e){
