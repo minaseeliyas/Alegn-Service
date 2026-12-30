@@ -3158,8 +3158,8 @@ html, body, body .page, body .page.active, body .wrap {
 (function(){
  function init(){
   const vp=document.getElementById('railViewport'),rail=document.getElementById('rail');
-  if(!vp||!rail||vp.dataset.motionFixed==='1')return;
-  vp.dataset.motionFixed='1';
+  if(!vp||!rail||vp.dataset.motionFixedV2==='1')return;
+  vp.dataset.motionFixedV2='1';
   rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(el=>el.remove());
   const originals=Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
   if(originals.length<2)return;
@@ -3170,23 +3170,25 @@ html, body, body .page, body .page.active, body .wrap {
    rail.appendChild(clone);
   });
   let half=0,last=0,raf=0,resumeAt=0,drag=null;
-  const speed=.42;
-  function measure(){half=rail.scrollWidth/2;if(vp.scrollLeft>=half)vp.scrollLeft-=half;}
+  const speed=0.48;
+  function measure(){half=rail.scrollWidth/2;if(half>0&&vp.scrollLeft>=half)vp.scrollLeft-=half;}
+  function pauseBriefly(){resumeAt=performance.now()+1800;}
   function frame(now){
    if(!last)last=now;
    const dt=Math.min(40,now-last);last=now;
-   if(!drag&&now>=resumeAt&&half>0){
+   if(!document.hidden&&!drag&&now>=resumeAt&&half>0){
     vp.scrollLeft+=speed*dt/16.67;
     if(vp.scrollLeft>=half)vp.scrollLeft-=half;
    }
    raf=requestAnimationFrame(frame);
   }
-  function wake(){resumeAt=performance.now()+1400;}
-  vp.addEventListener('scroll',wake,{passive:true});
+  vp.addEventListener('touchstart',pauseBriefly,{passive:true});
   vp.addEventListener('pointerdown',e=>{
-   if(e.pointerType!=='mouse'||e.button!==0){wake();return;}
-   drag={x:e.clientX,scroll:vp.scrollLeft,moved:false};
-   vp.setPointerCapture(e.pointerId);wake();
+   pauseBriefly();
+   if(e.pointerType==='mouse'&&e.button===0){
+    drag={x:e.clientX,scroll:vp.scrollLeft,moved:false};
+    vp.setPointerCapture(e.pointerId);
+   }
   });
   vp.addEventListener('pointermove',e=>{
    if(!drag)return;
@@ -3194,13 +3196,20 @@ html, body, body .page, body .page.active, body .wrap {
    if(Math.abs(dx)>4)drag.moved=true;
    if(drag.moved)vp.scrollLeft=drag.scroll-dx;
   });
-  function endDrag(){if(!drag)return;const moved=drag.moved;drag=null;wake();if(moved){window.__alegnCategoryDragUntil=performance.now()+350;vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,350);}}
+  function endDrag(){
+   if(!drag)return;
+   const moved=drag.moved;drag=null;pauseBriefly();
+   if(moved){window.__alegnCategoryDragUntil=performance.now()+350;vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,350);}
+  }
   vp.addEventListener('pointerup',endDrag);
   vp.addEventListener('pointercancel',endDrag);
-  vp.addEventListener('click',e=>{if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged;}},true);
+  vp.addEventListener('wheel',pauseBriefly,{passive:true});
+  vp.addEventListener('click',e=>{
+   if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged;}
+  },true);
   window.addEventListener('resize',measure);
+  document.addEventListener('visibilitychange',()=>{last=0;});
   measure();raf=requestAnimationFrame(frame);
-  document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  window.addEventListener('load',init,{once:true});
@@ -3280,5 +3289,14 @@ html, body, body .page, body .page.active, body .wrap {
 }
 </style>
 
+
+<style id="alegn-category-motion-final-v2">
+#home #railViewport{display:block!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;cursor:grab!important}
+#home #railViewport::-webkit-scrollbar{display:none!important}
+#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;min-width:max-content!important;transform:none!important;animation:none!important;position:relative!important;gap:8px!important;will-change:scroll-position!important}
+#home #rail>.cat{flex:0 0 82px!important;width:82px!important;min-width:82px!important}
+#home #rail>.cat[aria-hidden="true"]{display:flex!important;pointer-events:none!important}
+#home #railViewport:active{cursor:grabbing!important}
+</style>
 </body>
 </html>
