@@ -4257,7 +4257,7 @@ window.openPostCategories=function(){
 <style id="alegn-location-last-cascade-override">
 /* Preserve the pin's 22px size and keep the city snug beside it. */
 html body header.wrap.top .header-top-row .header-location{
- display:grid!important;grid-template-columns:22px max-content!important;
+ display:grid!important;grid-template-columns:17px max-content!important;
  grid-template-rows:min-content min-content!important;grid-auto-flow:row!important;
  align-items:center!important;justify-content:start!important;column-gap:2px!important;row-gap:3px!important;
  flex-direction:initial!important;flex-wrap:initial!important;
@@ -4273,9 +4273,9 @@ html body header.wrap.top .header-top-row .header-location .location-caption{
 }
 html body header.wrap.top .header-top-row .header-location .location-pin{
  display:block!important;grid-column:1!important;grid-row:2!important;
- width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+ width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;
  margin:0!important;padding:0!important;justify-self:start!important;align-self:center!important;
- flex:0 0 22px!important;fill:none!important;color:#000!important;stroke:#000!important;stroke-width:1.8!important;
+ flex:0 0 17px!important;fill:none!important;color:#000!important;stroke:#000!important;stroke-width:1.8!important;
  stroke-linecap:round!important;stroke-linejoin:round!important;visibility:visible!important;opacity:1!important;
 }
 html body header.wrap.top .header-top-row .header-location .location-copy{
@@ -4287,7 +4287,7 @@ html body header.wrap.top .header-top-row .header-location .location-copy{
 @media(max-width:600px){
  html body header.wrap.top .header-top-row .header-location{
   width:205px!important;max-width:calc(100% - 88px)!important;min-height:50px!important;
-  grid-template-columns:22px max-content!important;column-gap:2px!important;padding:5px 7px 5px 2px!important;
+  grid-template-columns:17px max-content!important;column-gap:2px!important;padding:5px 7px 5px 2px!important;
  }
  html body header.wrap.top .header-top-row .header-location .location-caption{font-size:9px!important}
  html body header.wrap.top .header-top-row .header-location .location-copy{font-size:10px!important}
@@ -4299,12 +4299,12 @@ html body header.wrap.top .header-top-row .header-location .location-copy{
   const b=document.querySelector('body>header.wrap.top .header-location');
   if(!b)return;
   b.style.setProperty('display','grid','important');
-  b.style.setProperty('grid-template-columns','22px max-content','important');
+  b.style.setProperty('grid-template-columns','17px max-content','important');
   b.style.setProperty('grid-template-rows','min-content min-content','important');
   b.style.setProperty('grid-auto-flow','row','important');
   b.style.setProperty('column-gap','2px','important');
   const c=b.querySelector('.location-caption'),p=b.querySelector('.location-pin'),v=b.querySelector('.location-copy');
-  if(p){p.style.setProperty('width','22px','important');p.style.setProperty('height','22px','important');p.style.setProperty('min-width','22px','important');p.style.setProperty('min-height','22px','important');p.style.setProperty('display','block','important');p.style.setProperty('visibility','visible','important');p.style.setProperty('opacity','1','important');}
+  if(p){p.style.setProperty('width','17px','important');p.style.setProperty('height','17px','important');p.style.setProperty('min-width','17px','important');p.style.setProperty('min-height','17px','important');p.style.setProperty('display','block','important');p.style.setProperty('visibility','visible','important');p.style.setProperty('opacity','1','important');}
   [[c,'grid-column','1 / -1'],[c,'grid-row','1'],[p,'grid-column','1'],[p,'grid-row','2'],[v,'grid-column','2'],[v,'grid-row','2']].forEach(([el,k,val])=>{if(el)el.style.setProperty(k,val,'important')});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enforce);
