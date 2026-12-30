@@ -3806,3 +3806,34 @@ window.openPostCategories=function(){
   };
 })();
 </script>
+
+<script id="alegn-groceries-post-choice-fix">
+(function(){
+ const previous=window.choosePost;
+ window.choosePost=function(name){
+  if(String(name||'').trim().toLowerCase()!=='groceries'){
+   if(typeof previous==='function') return previous.apply(this,arguments);
+   return;
+  }
+  const route=window.openCategory||window.openMarketCategory;
+  if(typeof route!=='function'){console.error('[ALEGN] Groceries route unavailable');return;}
+  route('Groceries');
+  const page=document.getElementById('marketplace');
+  const actions=page&&page.querySelector('.market-actions');
+  if(actions){
+   actions.hidden=false;actions.style.display='grid';
+   const post=document.getElementById('marketPostText');
+   const explore=document.getElementById('marketExploreText');
+   if(post)post.textContent='Post Groceries';
+   if(explore)explore.textContent='Explore Groceries';
+   const postSmall=document.querySelector('#marketPostBtn small');
+   if(postSmall)postSmall.textContent='Submit a new grocery listing';
+   const exploreButton=actions.querySelector('button:not(#marketPostBtn)');
+   const exploreSmall=exploreButton&&exploreButton.querySelector('small');
+   if(exploreSmall)exploreSmall.textContent='Browse available grocery listings';
+  }
+  document.querySelectorAll('main .page').forEach(p=>p.classList.toggle('active',p.id==='marketplace'));
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+})();
+</script>
