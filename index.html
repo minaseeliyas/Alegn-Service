@@ -3207,50 +3207,34 @@ html, body, body .page, body .page.active, body .wrap {
 })();
 </script>
 <script id="alegn-category-navigation-direct-v3">
+/* Bind the homepage category buttons after all category modules have initialized. */
 (function(){
- function route(card){
-  const name=(card.getAttribute('data-name')||card.querySelector('.cat-label')?.textContent||'').trim();
-  const aliases={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Job:'Jobs'};
-  const category=aliases[name]||name;
-  try{
-   // Foods and Jobs keep their dedicated workflows; all marketplace categories
-   // use the same canonical category flow as the main ALEGN website.
-   if(category==='Foods'){
-    if(typeof window.openFoodCategory==='function')window.openFoodCategory();
-    else if(typeof window.showPage==='function')window.showPage('food');
-    else throw new Error('Food page is not initialized');
-    return;
-   }
-   if(category==='Jobs'){
-    if(typeof window.showPage==='function')window.showPage('jobs');
-    else throw new Error('Jobs page is not initialized');
-    return;
-   }
-   if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(category)){
-    if(typeof window.activateCategory==='function'){window.activateCategory(card);return;}
-    if(typeof window.openMarketCategory==='function'){window.openMarketCategory(category);return;}
-    throw new Error('Marketplace page is not initialized');
-   }
-   throw new Error('Unknown category '+category);
-  }catch(err){
-   console.error('[ALEGN] Category navigation error:',category,err);
-   if(typeof window.notify==='function')window.notify('Could not open '+category+'. Please try again.');
+ function go(card){
+  const raw=(card.dataset.name||card.querySelector('.cat-label')?.textContent||'').trim();
+  const map={Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels',Food:'Foods',Job:'Jobs'};
+  const name=map[raw]||raw;
+  if(name==='Foods'){if(typeof window.showPage==='function'){window.showPage('food');return true;}return false;}
+  if(name==='Jobs'){if(typeof window.showPage==='function'){window.showPage('jobs');return true;}return false;}
+  if(['Devices','Fashion','Rent','Hotels','Groceries'].includes(name)){
+   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return true;}
+   if(typeof window.activateCategory==='function'){window.activateCategory(card);return true;}
   }
+  console.error('[ALEGN] Category route unavailable:',name);
+  if(typeof window.notify==='function')window.notify('This category is temporarily unavailable. Please try again.');
+  return false;
  }
  function bind(){
   const rail=document.getElementById('rail');
-  if(!rail||rail.dataset.directNavigationV3==='1')return;
-  rail.dataset.directNavigationV3='1';
+  if(!rail)return;
   rail.querySelectorAll('.cat:not([aria-hidden="true"])').forEach(card=>{
-   card.onclick=null;
+   if(card.dataset.alegnRouteBound==='1')return;
+   card.dataset.alegnRouteBound='1';
+   card.type='button';
    card.addEventListener('click',function(e){
-    e.preventDefault();e.stopPropagation();
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     if(window.__alegnCategoryDragUntil&&performance.now()<window.__alegnCategoryDragUntil)return;
-    route(card);
-   },{capture:true});
-   card.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();route(card);}
-   });
+    go(card);
+   },true);
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
