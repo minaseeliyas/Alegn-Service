@@ -349,20 +349,6 @@ main.wrap{background:transparent}
 #home #rail .cat:hover,#home #rail .cat:focus-visible{transform:translateY(-2px)!important;border-color:#e2b500!important;box-shadow:0 8px 18px rgba(35,29,8,.12)!important;outline:none!important}
 @media(max-width:600px){#home #rail .cat{flex-basis:82px!important;width:82px!important;min-width:82px!important;height:84px!important;min-height:84px!important}#home #rail .cat .emoji.cat-icon{width:40px!important;height:40px!important;flex-basis:40px!important}#home #rail .cat .emoji.cat-icon svg{width:23px!important;height:23px!important}}
 </style>
-<style id="alegn-category-manual-scroll-and-icons">
-/* Category row is user-controlled: swipe/drag horizontally, no forced autoplay. */
-#home #railViewport{display:block!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;cursor:grab!important}
-#home #railViewport:active{cursor:grabbing!important}
-#home #railViewport::-webkit-scrollbar{display:none!important}
-#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;animation:none!important;transform:none!important;transition:none!important;touch-action:pan-x!important}
-#home #rail .cat[aria-hidden="true"]{display:none!important}
-#home #rail .cat{flex:0 0 88px!important;width:88px!important;min-width:88px!important;height:90px!important;min-height:90px!important;padding:9px 5px!important;gap:7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border:1px solid #eee5ce!important;border-radius:17px!important;background:linear-gradient(145deg,#fff 0%,#fff9e9 100%)!important;box-shadow:0 5px 14px rgba(30,25,10,.08)!important}
-#home #rail .cat .cat-icon{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:15px!important;background:linear-gradient(145deg,#ffe58a,#ffc400)!important;color:#171714!important;box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 1px #d6a30055!important}
-#home #rail .cat .cat-icon svg{width:26px!important;height:26px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#home #rail .cat .cat-label{padding:0!important;font-size:10px!important;line-height:1.1!important;font-weight:800!important;color:#252217!important}
-#home #rail .cat:active{transform:scale(.96)!important}
-@media(max-width:600px){#home #rail .cat{flex-basis:82px!important;width:82px!important;min-width:82px!important;height:86px!important}#home #rail .cat .cat-icon{width:42px!important;height:42px!important;flex-basis:42px!important}}
-</style>
 <style id="alegn-home-reference-layout">
 /* Homepage-only layout refresh inspired by the supplied marketplace reference. */
 #home{display:none;flex-direction:column;gap:0}
@@ -2756,102 +2742,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
 </style>
 
 
-<style id="alegn-category-motion-hard-fix">
-/* Final override: keep the homepage category icons moving even when Android
-   has Reduce animations enabled or earlier styles disabled the rail. */
-#home #railViewport{display:block!important;overflow:hidden!important;overflow-x:hidden!important;position:relative!important;touch-action:pan-y!important}
-#home #rail{
- display:flex!important;flex-wrap:nowrap!important;width:max-content!important;
- animation:alegnCategoryMarquee 22s linear infinite!important;
- animation-play-state:running!important;
- transform:translate3d(0,0,0)!important;
- transition:none!important;will-change:transform!important;
-}
-#home #rail .cat[aria-hidden="true"]{display:flex!important;visibility:visible!important;pointer-events:none!important}
-#home #rail.paused{animation-play-state:paused!important}
-@keyframes alegnCategoryMarquee{
-  0%{transform:translate3d(0,0,0)}
-  100%{transform:translate3d(-50%,0,0)}
-}
-@media(prefers-reduced-motion:reduce){
- #home #rail{animation:alegnCategoryMarquee 22s linear infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0)!important}
-}
-@media(min-width:700px){#home #rail{animation-duration:28s!important}}
-</style>
-
-
 <!-- ALEGN category autoplay: Web Animations API avoids conflicting legacy CSS rules. -->
-<style id="alegn-category-waapi-layout">
-#home #railViewport{overflow:hidden!important;overflow-x:hidden!important;touch-action:pan-y!important}
-#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;gap:8px!important;will-change:transform!important}
-#home #rail .cat{flex:0 0 76px!important;width:76px!important;min-width:76px!important}
-#home #rail .cat[aria-hidden="true"]{display:flex!important;pointer-events:none!important}
-</style>
-<script id="alegn-category-waapi-autoplay">
-(function(){
- function init(){
-  const rail=document.getElementById('rail'),vp=document.getElementById('railViewport');
-  if(!rail||!vp||rail.dataset.motionReady)return;
-  rail.dataset.motionReady='1';
-  let animation=null,distance=0,drag=null,current=0,resizeTimer;
-  function read(){return parseFloat(getComputedStyle(rail).left)||0}
-  function stop(){current=read();if(animation){animation.cancel();animation=null}rail.style.left=current+'px'}
-  function play(from){
-   if(distance<1)return;
-   if(animation){animation.cancel();animation=null}
-   from=Math.max(-distance,Math.min(0,from));
-   rail.style.left=from+'px';
-   const duration=Math.max(18000,26000*((distance+from)/distance));
-   animation=rail.animate([{left:from+'px'},{left:(-distance)+'px'}],{duration:duration,iterations:1,easing:'linear'});
-   animation.onfinish=()=>{current=0;rail.style.left='0px';play(0)};
-  }
-  function build(){
-   if(animation){animation.cancel();animation=null}
-   rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(x=>x.remove());
-   const originals=[...rail.children].filter(x=>x.matches('.cat')&&x.getAttribute('aria-hidden')!=='true');
-   if(originals.length<2)return;
-   originals.forEach(x=>{const clone=x.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));rail.appendChild(clone)});
-   rail.style.position='relative';rail.style.left='0px';
-   requestAnimationFrame(()=>{
-    const first=rail.children[0],second=rail.children[originals.length];
-    if(!first||!second)return;
-    distance=second.offsetLeft-first.offsetLeft;
-    current=0;play(0);
-   });
-  }
-  vp.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='mouse'&&e.button!==0)return;
-   if(animation){stop()}
-   drag={x:e.clientX,y:e.clientY,left:current,id:e.pointerId,moved:false};
-  });
-  vp.addEventListener('pointermove',e=>{
-   if(!drag||e.pointerId!==drag.id)return;
-   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(Math.abs(dx)>5&&Math.abs(dx)>Math.abs(dy)){
-    drag.moved=true;
-    try{vp.setPointerCapture(e.pointerId)}catch(_){}
-    current=Math.max(-distance,Math.min(0,drag.left+dx));
-    rail.style.left=current+'px';
-   }
-  });
-  function release(e){
-   if(!drag||e.pointerId!==drag.id)return;
-   const moved=drag.moved;drag=null;
-   if(moved)play(current);
-   else if(!animation)play(current);
-  }
-  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>vp.addEventListener(t,release));
-  vp.style.touchAction='pan-y';
-  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,250)});
-  document.addEventListener('visibilitychange',()=>{if(!animation)return;document.hidden?animation.pause():animation.play()});
-  build();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- window.addEventListener('load',init,{once:true});
-})();
-</script>
-
-
 <style id="alegn-rooms-airbnb-workflow">
 #marketplace .rooms-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:220px;padding:clamp(20px,4vw,34px);margin:14px 0 18px;overflow:hidden;border-radius:23px;background:linear-gradient(120deg,#171714 0%,#29271f 65%,#443719 100%);color:#fff}
 #marketplace .rooms-hero-copy{position:relative;z-index:1;max-width:590px}
@@ -3289,8 +3180,65 @@ html, body, body .page, body .page.active, body .wrap {
 
 
 
-<style id="alegn-category-motion-clean">
-#home #railViewport{overflow:hidden!important;overflow-x:hidden!important;position:relative!important;touch-action:pan-y!important}
-#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;animation:none!important;transform:none!important;will-change:left!important}
+
+
+<style id="alegn-category-motion-fixed">
+#home #railViewport{display:block!important;position:relative!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;cursor:grab!important}
+#home #railViewport::-webkit-scrollbar{display:none!important}
+#home #rail{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;min-width:max-content!important;transform:none!important;animation:none!important;position:relative!important;left:auto!important;gap:8px!important;will-change:scroll-position!important}
+#home #rail .cat{flex:0 0 88px!important;width:88px!important;min-width:88px!important}
 #home #rail .cat[aria-hidden="true"]{display:flex!important;pointer-events:none!important}
+#home #railViewport:active{cursor:grabbing!important}
 </style>
+<script id="alegn-category-motion-fixed-script">
+(function(){
+ function init(){
+  const vp=document.getElementById('railViewport'),rail=document.getElementById('rail');
+  if(!vp||!rail||vp.dataset.motionFixed==='1')return;
+  vp.dataset.motionFixed='1';
+  rail.querySelectorAll('.cat[aria-hidden="true"]').forEach(el=>el.remove());
+  const originals=Array.from(rail.children).filter(el=>el.matches('.cat')&&el.getAttribute('aria-hidden')!=='true');
+  if(originals.length<2)return;
+  originals.forEach(el=>{
+   const clone=el.cloneNode(true);
+   clone.setAttribute('aria-hidden','true');clone.setAttribute('tabindex','-1');
+   clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+   rail.appendChild(clone);
+  });
+  let half=0,last=0,raf=0,resumeAt=0,drag=null;
+  const speed=.42;
+  function measure(){half=rail.scrollWidth/2;if(vp.scrollLeft>=half)vp.scrollLeft-=half;}
+  function frame(now){
+   if(!last)last=now;
+   const dt=Math.min(40,now-last);last=now;
+   if(!drag&&now>=resumeAt&&half>0){
+    vp.scrollLeft+=speed*dt/16.67;
+    if(vp.scrollLeft>=half)vp.scrollLeft-=half;
+   }
+   raf=requestAnimationFrame(frame);
+  }
+  function wake(){resumeAt=performance.now()+1400;}
+  vp.addEventListener('scroll',wake,{passive:true});
+  vp.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse'||e.button!==0){wake();return;}
+   drag={x:e.clientX,scroll:vp.scrollLeft,moved:false};
+   vp.setPointerCapture(e.pointerId);wake();
+  });
+  vp.addEventListener('pointermove',e=>{
+   if(!drag)return;
+   const dx=e.clientX-drag.x;
+   if(Math.abs(dx)>4)drag.moved=true;
+   if(drag.moved)vp.scrollLeft=drag.scroll-dx;
+  });
+  function endDrag(){if(!drag)return;const moved=drag.moved;drag=null;wake();if(moved){vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,250);}}
+  vp.addEventListener('pointerup',endDrag);
+  vp.addEventListener('pointercancel',endDrag);
+  vp.addEventListener('click',e=>{if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged;}},true);
+  window.addEventListener('resize',measure);
+  measure();raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ window.addEventListener('load',init,{once:true});
+})();
+</script>
