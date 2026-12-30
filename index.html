@@ -431,6 +431,50 @@ main.wrap{background:transparent}
 #food .food-categories button { flex:0 0 auto !important; width:auto !important; min-height:36px !important; padding:8px 13px !important; flex-direction:row !important; border:1px solid #e8dfc3 !important; border-radius:20px !important; background:#fff !important; }
 </style>
 
+
+<style id="alegn-category-rectangular-icon-cards">
+/* One consistent rectangular card shape for every homepage category. */
+#home .home-recommended-categories #rail{gap:10px!important}
+#home .home-recommended-categories #rail>.cat,
+#home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){
+  box-sizing:border-box!important;display:flex!important;flex:0 0 104px!important;
+  width:104px!important;min-width:104px!important;height:112px!important;min-height:112px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;padding:10px 6px!important;border:1px solid #eadfbf!important;
+  border-radius:14px!important;background:#fff!important;color:#292929!important;
+  box-shadow:0 4px 12px rgba(35,29,8,.07)!important;white-space:normal!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-icon,
+#home .home-recommended-categories #rail>.cat .emoji.cat-icon{
+  display:grid!important;place-items:center!important;position:static!important;
+  width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+  flex:0 0 52px!important;margin:0!important;padding:0!important;border:0!important;
+  border-radius:12px!important;background:#fff1b8!important;color:#292929!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-icon svg{
+  display:block!important;width:29px!important;height:29px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-label{
+  display:block!important;margin:0!important;padding:0!important;color:inherit!important;
+  font-size:11px!important;font-weight:800!important;line-height:1.15!important;text-align:center!important;
+}
+#home .home-recommended-categories #rail>.cat.selected,
+#home .home-recommended-categories #rail>.cat:focus-visible{
+  background:#fff5cf!important;border-color:#ffc400!important;color:#242424!important;
+}
+#home .home-recommended-categories #rail>.cat:hover{transform:translateY(-2px)!important}
+@media(max-width:600px){
+ #home .home-recommended-categories #rail>.cat,
+ #home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){
+  flex-basis:96px!important;width:96px!important;min-width:96px!important;
+  height:104px!important;min-height:104px!important;border-radius:13px!important;
+ }
+ #home .home-recommended-categories #rail>.cat .cat-icon{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex-basis:48px!important}
+ #home .home-recommended-categories #rail>.cat .cat-icon svg{width:27px!important;height:27px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="wrap top"><div class="header-top-row"><button class="header-location" type="button" aria-label="Set location" title="Set location" onclick="getAlegnDeviceLocation()" aria-label="Use my phone location" title="Use my phone location"><svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-copy" id="alegnLocationName">Addis Ababa, Ethiopia</span></button><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></div><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"><button class="primary">Search ↗</button></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
@@ -450,7 +494,7 @@ main.wrap{background:transparent}
 <script id="alegn-home-feature-card-scroll">/* CSS animation handles seamless autoplay; native swipe remains enabled. */</script>
 
 
-<section class="section home-recommended-categories"><div class="heading"><h2>Categories</h2><span>See all</span></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" type="button" data-name="Devices"><span class="cat-label">Devices</span></button><button class="cat" type="button" data-name="Jobs"><span class="cat-label">Jobs</span></button><button class="cat" type="button" data-name="Foods"><span class="cat-label">Foods</span></button><button class="cat" type="button" data-name="Hotels"><span class="cat-label">Hotels</span></button><button class="cat" type="button" data-name="Fashion"><span class="cat-label">Fashion</span></button><button class="cat" type="button" data-name="Rent"><span class="cat-label">Rent</span></button><button class="cat" type="button" data-name="Groceries"><span class="cat-label">Groceries</span></button></div></div></section>
+<section class="section home-recommended-categories"><div class="heading"><h2>Categories</h2><span>See all</span></div><div class="rail-viewport" id="railViewport"><div class="rail" id="rail"><button class="cat" type="button" data-name="Devices"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Devices</span></button><button class="cat" type="button" data-name="Jobs"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Jobs</span></button><button class="cat" type="button" data-name="Foods"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Foods</span></button><button class="cat" type="button" data-name="Hotels"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Hotels</span></button><button class="cat" type="button" data-name="Fashion"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Fashion</span></button><button class="cat" type="button" data-name="Rent"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Rent</span></button><button class="cat" type="button" data-name="Groceries"><span class="emoji cat-icon" aria-hidden="true"></span><span class="cat-label">Groceries</span></button></div></div></section>
 
 <div class="premium-banner-heading"><h2>Premium Banner</h2></div>
 <section class="home-feature-cards" id="premiumWindow" aria-label="ALEGN highlights">
