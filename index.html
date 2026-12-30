@@ -717,7 +717,7 @@ main.wrap{background:transparent}
 
 <section id="saved" class="page"><div class="section"><h1 class="page-title">Saved items</h1><p class="muted">Your bookmarked products, vacancies and listings.</p><div id="savedList" class="panel empty"><div class="emoji">♡</div>No saved items yet.</div></div></section>
 <section id="post" class="page"><div class="section"><h1 class="page-title">Create a post</h1><p class="muted">Choose what you want to publish on ALEGN.</p><div class="grid" id="postChoices">
-<button class="choice" onclick="choosePost('Electronics')"><span class="emoji">📱</span>Electronics</button><button class="choice" onclick="choosePost('Food')"><span class="emoji">🍲</span>Food</button><button class="choice" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button><button class="choice" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" onclick="choosePost('Room')"><span class="emoji">🛏️</span>Room</button><button class="choice" onclick="choosePost('Job')"><span class="emoji">💼</span>Job</button><button class="choice" onclick="choosePost('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" onclick="choosePost('Other')"><span class="emoji">＋</span>Other</button>
+<button class="choice" type="button" onclick="choosePost('Devices')"><span class="emoji">📱</span>Devices</button><button class="choice" type="button" onclick="choosePost('Jobs')"><span class="emoji">💼</span>Jobs</button><button class="choice" type="button" onclick="choosePost('Foods')"><span class="emoji">🍲</span>Foods</button><button class="choice" type="button" onclick="choosePost('Hotels')"><span class="emoji">🏨</span>Hotels</button><button class="choice" type="button" onclick="choosePost('Fashion')"><span class="emoji">👕</span>Fashion</button><button class="choice" type="button" onclick="choosePost('Rent')"><span class="emoji">🔑</span>Rent</button><button class="choice" type="button" onclick="choosePost('Groceries')"><span class="emoji">🛒</span>Groceries</button>
 </div></div></section>
 <section id="messages" class="page"><div class="section"><h1 class="page-title">Messages</h1><p class="muted">Chat with buyers, sellers, restaurants, hotels and service providers across all seven ALEGN categories.</p><div id="alChatLogin" class="panel" hidden><p>Sign in to view your conversations.</p><button class="primary" onclick="window.openAuth('login')">Sign in</button></div><div class="al-chat-grid"><div class="panel"><h3>Inbox</h3><div id="alChatList">Your conversations will appear here.</div></div><div class="panel"><h3 id="alChatTitle">Select a conversation</h3><div id="alChatBody" style="min-height:260px;max-height:420px;overflow:auto"></div><form id="alChatForm" style="display:flex;gap:8px;margin-top:12px"><input id="alChatText" placeholder="Write a message..." required style="flex:1;min-width:0"><button class="primary">Send</button></form></div></div><div id="alAdminChats" class="panel" hidden><h3>Super Admin · Conversation oversight</h3><div id="alAdminChatList"></div></div></div></section>
 
@@ -2313,8 +2313,17 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  const originalChoosePost=window.choosePost;
  window.choosePost=function(n){
   const map={Electronics:'Devices',Device:'Devices',Devices:'Devices',Room:'Hotels',Hotel:'Hotels',Hotels:'Hotels',Fashion:'Fashion',Rent:'Rent',Groceries:'Groceries'};
-  if(map[n]){openCategory(map[n]);return}
-  originalChoosePost(n);
+  const category=map[n]||n;
+  // Open the category landing page first; never jump straight to its form.
+  if(category==='Jobs'||category==='Job'){showPage('jobs');return}
+  if(category==='Foods'||category==='Food'){window.openFoodCategory?.();return}
+  if(['Devices','Hotels','Fashion','Rent','Groceries'].includes(category)){
+   openCategory(category);
+   const actions=$('marketplace')?.querySelector('.market-actions');
+   if(actions){actions.hidden=false;actions.style.display='grid';}
+   return;
+  }
+  if(typeof originalChoosePost==='function')originalChoosePost(category);
  };
  window.activateCategory=function(card){const name=card.dataset.name;if(name==='Foods'){openFoodCategory();return}if(name==='Jobs'){showPage('jobs');return}openCategory(name)};
  document.querySelectorAll('#marketplace .market-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('open');document.body.style.overflow=''}}));
