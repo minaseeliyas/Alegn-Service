@@ -3630,3 +3630,84 @@ html, body, body .page, body .page.active, body .wrap {
 
 </body>
 </html>
+
+<!-- ALEGN category navigation and card consistency hotfix -->
+<style id="alegn-category-cards-final-hotfix">
+#home .home-recommended-categories{overflow:visible!important}
+#home .home-recommended-categories #railViewport{
+ display:block!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important;
+ scrollbar-width:none!important;cursor:grab!important;padding:8px 1px 12px!important;
+}
+#home .home-recommended-categories #railViewport::-webkit-scrollbar{display:none!important}
+#home .home-recommended-categories #rail{
+ display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;width:max-content!important;
+ min-width:max-content!important;gap:10px!important;padding:2px 3px 8px!important;
+ animation:none!important;transform:none!important;will-change:scroll-position!important;
+}
+#home .home-recommended-categories #rail>.cat,
+#home .home-recommended-categories #rail>.cat:not([aria-hidden="true"]){
+ box-sizing:border-box!important;display:flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;height:112px!important;min-height:112px!important;padding:10px 6px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ border:1px solid #eadfbf!important;border-radius:14px!important;background:#fff!important;color:#242424!important;
+ box-shadow:0 4px 12px rgba(35,29,8,.07)!important;white-space:normal!important;overflow:hidden!important;
+ cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-icon,
+#home .home-recommended-categories #rail>.cat>.emoji.cat-icon{
+ display:grid!important;place-items:center!important;position:static!important;flex:0 0 50px!important;
+ width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:13px!important;background:#fff1b8!important;
+}
+#home .home-recommended-categories #rail>.cat>.cat-icon svg{display:block!important;width:28px!important;height:28px!important}
+#home .home-recommended-categories #rail>.cat>.cat-label{
+ display:block!important;position:static!important;margin:0!important;padding:0!important;color:#242424!important;
+ font-size:11px!important;font-weight:800!important;line-height:1.15!important;text-align:center!important;white-space:normal!important;
+}
+#home .home-recommended-categories #rail>.cat:hover,
+#home .home-recommended-categories #rail>.cat:focus-visible{
+ border-color:#ffc400!important;background:#fff8dc!important;outline:2px solid #ffc400!important;outline-offset:1px!important;
+}
+#home .home-recommended-categories #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
+@media(max-width:600px){
+ #home .home-recommended-categories #rail{gap:8px!important}
+ #home .home-recommended-categories #rail>.cat{flex-basis:96px!important;width:96px!important;min-width:96px!important;height:104px!important;min-height:104px!important}
+ #home .home-recommended-categories #rail>.cat>.cat-icon{flex-basis:46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .home-recommended-categories #railViewport{scroll-behavior:auto!important}}
+</style>
+<script id="alegn-category-navigation-final-hotfix">
+(function(){
+ const rail=document.getElementById('rail');
+ if(!rail||rail.dataset.finalNavigationReady==='1')return;
+ rail.dataset.finalNavigationReady='1';
+ const aliases={Food:'Foods',Job:'Jobs',Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
+ function route(card){
+  const raw=(card.dataset.name||card.querySelector('.cat-label')?.textContent||card.textContent||'').trim();
+  const name=aliases[raw]||raw;
+  if(name==='Foods'||name==='Food'){
+   if(typeof window.openFoodCategory==='function'){window.openFoodCategory();return true}
+   if(typeof window.showPage==='function'){window.showPage('food');return true}
+  }
+  if(name==='Jobs'||name==='Job'){
+   if(typeof window.showPage==='function'){window.showPage('jobs');return true}
+  }
+  if(['Devices','Hotels','Fashion','Rent','Groceries'].includes(name)){
+   if(typeof window.openMarketCategory==='function'){window.openMarketCategory(name);return document.getElementById('marketplace')?.classList.contains('active')===true}
+  }
+  if(typeof window.notify==='function')window.notify('This category page is temporarily unavailable. Please try again.');
+  return false;
+ }
+ rail.addEventListener('click',function(event){
+  const card=event.target.closest('.cat');
+  if(!card||!rail.contains(card)||card.getAttribute('aria-hidden')==='true')return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  route(card);
+ },true);
+ rail.querySelectorAll('.cat').forEach(card=>{
+  card.type='button';
+  card.setAttribute('aria-label','Open '+(card.dataset.name||card.textContent.trim())+' category');
+ });
+})();
+</script>
