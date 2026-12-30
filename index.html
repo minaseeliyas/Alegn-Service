@@ -2285,7 +2285,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
  };
  window.closeMarketListing=function(){$('marketListingModal').classList.remove('open');document.body.style.overflow=''};
  window.submitMarketListing=async function(e){
-  e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0],session=marketSession(),result=$('marketFormResult'),btn=f.querySelector('[type="submit']");
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),file=f.querySelector('[name="photos"]').files[0],session=marketSession(),result=$('marketFormResult'),btn=f.querySelector('[type="submit"]');
   if(!session?.access_token){result.textContent='Please sign in to submit a listing.';window.openAuth?.('login');return;}
   if(!file){result.textContent='Please add at least one listing photo.';return;}
   if(file.size>1300000){result.textContent='Please use a photo smaller than 1.3 MB.';return;}
