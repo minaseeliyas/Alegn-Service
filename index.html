@@ -1910,6 +1910,7 @@ html body>header.wrap.top .header-search-row .header-filter svg{width:22px!impor
   document.addEventListener('click',function(e){
     const card=e.target.closest && e.target.closest('#rail .cat:not([aria-hidden="true"])');
     if(!card)return;
+    if(window.__alegnCategoryDragUntil&&performance.now()<window.__alegnCategoryDragUntil)return;
     e.preventDefault();e.stopPropagation();
     routeCategory(card);
   },true);
@@ -3230,7 +3231,7 @@ html, body, body .page, body .page.active, body .wrap {
    if(Math.abs(dx)>4)drag.moved=true;
    if(drag.moved)vp.scrollLeft=drag.scroll-dx;
   });
-  function endDrag(){if(!drag)return;const moved=drag.moved;drag=null;wake();if(moved){vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,250);}}
+  function endDrag(){if(!drag)return;const moved=drag.moved;drag=null;wake();if(moved){window.__alegnCategoryDragUntil=performance.now()+350;vp.dataset.justDragged='1';setTimeout(()=>delete vp.dataset.justDragged,350);}}
   vp.addEventListener('pointerup',endDrag);
   vp.addEventListener('pointercancel',endDrag);
   vp.addEventListener('click',e=>{if(vp.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();delete vp.dataset.justDragged;}},true);
