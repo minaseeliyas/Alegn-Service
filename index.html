@@ -729,7 +729,7 @@ main.wrap{background:transparent}
 <section id="auth" class="page"><div class="section"><button class="back" onclick="showPage('home')">← Back</button><h1 class="page-title" id="authTitle">Sign in</h1><p class="muted">One ALEGN account works across all seven categories.</p><form id="authForm" class="panel"><div class="field" id="alSignupNameWrap" hidden><label>Full name</label><input id="alSignupName" type="text" placeholder="Your full name" autocomplete="name"></div><div class="field" id="alSignupPhoneWrap" hidden><label>Phone number</label><input id="alSignupPhone" type="tel" placeholder="+251 9XX XXX XXX" autocomplete="tel" inputmode="tel"></div><div class="field"><label>Email</label><input id="alLoginEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="alLoginPassword" type="password" required minlength="8"></div><button class="primary full" type="submit">Continue</button><p id="alAuthStatus" class="muted"></p></form></div></section>
 <section id="listing" class="page"><div class="section"><button class="back" onclick="showPage('post')">← Back</button><h1 class="page-title" id="listingTitle">Create listing</h1><form id="listingForm" class="panel"><div class="field"><label>Listing title</label><input required></div><div class="field"><label>Price (ETB)</label><input type="number" required></div><div class="field"><label>Location</label><input required placeholder="City / Subcity"></div><div class="field"><label>Photos</label><input type="file" accept="image/*" multiple></div><div class="field"><label>Description</label><textarea required></textarea></div><button class="primary full" type="submit">Submit listing for review</button></form></div></section>
 </main>
-<nav class="bottom-nav" aria-label="Main navigation"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="food" onclick="openFoodCategory()"><span class="ico">🍽</span>Food</button><button class="nav-btn" data-page="jobs" onclick="showPage('jobs')"><span class="ico">💼</span>Jobs</button><button class="nav-btn" data-page="rooms" onclick="openMarketCategory('Hotels')"><span class="ico">⌂</span>Rooms</button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="showPage('post')">＋<span>Post</span></button></div></nav>
+<nav class="bottom-nav" aria-label="Main navigation"><div class="nav-inner"><button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Home</button><button class="nav-btn" data-page="food" onclick="openFoodCategory()"><span class="ico">🍽</span>Food</button><button class="nav-btn" data-page="jobs" onclick="showPage('jobs')"><span class="ico">💼</span>Jobs</button><button class="nav-btn" data-page="rooms" onclick="openMarketCategory('Hotels')"><span class="ico">⌂</span>Rooms</button><button class="nav-btn" data-page="messages" onclick="showPage('messages')"><span class="ico">✉</span>Messages</button><button class="nav-btn post" data-page="post" aria-label="Create post" title="Create post" onclick="openPostCategories()">＋<span>Post</span></button></div></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const pages=['home','food','marketplace','saved','post','messages','jobs','rent','seeker','employer','jobform','auth','listing'];let saved=[];let pendingJob=false;let foodCart=[];let selectedRestaurantName='All restaurants';let activeFoodFilter='All';let foodOrderNumber=1001;
@@ -3774,4 +3774,23 @@ html, body, body .page, body .page.active, body .wrap {
   if (document.readyState === 'complete') launch();
   else window.addEventListener('load', launch, {once:true});
 })();
+</script>
+
+
+<script id="alegn-post-navigation-category-entry">
+/* The center Post action must always open the seven-category chooser first. */
+window.openPostCategories=function(){
+  if(typeof window.showPage==='function') window.showPage('post');
+  document.querySelectorAll('main .page').forEach(function(page){
+    page.classList.toggle('active',page.id==='post');
+  });
+  var chooser=document.getElementById('postChoices');
+  if(chooser){chooser.hidden=false;chooser.style.display='grid';}
+  var postPage=document.getElementById('post');
+  if(postPage){postPage.classList.add('active');postPage.scrollTop=0;}
+  document.querySelectorAll('.bottom-nav .nav-btn').forEach(function(btn){
+    btn.classList.toggle('active',btn.dataset.page==='post');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+};
 </script>
