@@ -3698,34 +3698,39 @@ html, body, body .page, body .page.active, body .wrap {
 <script id="alegn-category-navigation-final-hotfix">
 (function(){
  const rail=document.getElementById('rail');
- if(!rail||rail.dataset.finalNavigationReady==='1')return;
- rail.dataset.finalNavigationReady='1';
+ if(!rail)return;
  const aliases={Food:'Foods',Job:'Jobs',Device:'Devices',Electronics:'Devices',Hotel:'Hotels',Room:'Hotels',Rooms:'Hotels'};
- function route(card){
+ function navigate(card){
   const raw=(card.dataset.name||card.querySelector('.cat-label')?.textContent||card.textContent||'').trim();
   const name=aliases[raw]||raw;
-  if(name==='Foods'||name==='Food'){
-   if(typeof window.openFoodCategory==='function'){window.openFoodCategory();return true}
-   if(typeof window.showPage==='function'){window.showPage('food');return true}
+  try{
+   if(name==='Devices'||name==='Hotels'||name==='Fashion'||name==='Rent'||name==='Groceries'){
+    if(typeof window.openAlegnCategory!=='function')throw new Error('Marketplace category router is not ready');
+    window.openAlegnCategory(name);
+   }else if(name==='Jobs'){
+    if(typeof window.showPage!=='function')throw new Error('Jobs page router is not ready');
+    window.showPage('jobs');
+   }else if(name==='Foods'){
+    if(typeof window.openFoodCategory==='function')window.openFoodCategory();
+    else if(typeof window.showPage==='function')window.showPage('food');
+    else throw new Error('Foods page router is not ready');
+   }else return;
+   console.info('[ALEGN] Category opened:',name);
+  }catch(error){
+   console.error('[ALEGN] Could not open category '+name,error);
+   if(typeof window.notify==='function')window.notify('Could not open '+name+'. Please refresh and try again.');
   }
-  if(name==='Jobs'||name==='Job'){
-   if(typeof window.showPage==='function'){window.showPage('jobs');return true}
-  }
-  if(['Devices','Hotels','Fashion','Rent','Groceries'].includes(name)){
-   if(typeof window.openAlegnCategory==='function'){window.openAlegnCategory(name);return document.getElementById('marketplace')?.classList.contains('active')===true}
-  }
-  if(typeof window.notify==='function')window.notify('This category page is temporarily unavailable. Please try again.');
-  return false;
  }
- rail.addEventListener('click',function(event){
-  const card=event.target.closest('.cat');
-  if(!card||!rail.contains(card)||card.getAttribute('aria-hidden')==='true')return;
-  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-  route(card);
- },true);
  rail.querySelectorAll('.cat').forEach(card=>{
+  if(card.dataset.alegnRouteBound==='1')return;
+  card.dataset.alegnRouteBound='1';
   card.type='button';
+  card.setAttribute('role','link');
   card.setAttribute('aria-label','Open '+(card.dataset.name||card.textContent.trim())+' category');
+  card.addEventListener('click',function(event){
+   event.preventDefault();
+   navigate(card);
+  },true);
  });
 })();
 </script>
