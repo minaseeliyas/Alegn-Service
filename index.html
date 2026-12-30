@@ -3668,7 +3668,7 @@ html, body, body .page, body .page.active, body .wrap {
     Groceries:['Post Groceries','Explore Groceries','Submit a new grocery listing','Browse available grocery listings']
   };
   function activateMarketplaceCategory(category){
-    const router=window.openCategory||window.openMarketCategory;
+    const router=window.openMarketCategory||window.openCategory;
     if(typeof router!=='function'){console.error('[ALEGN] Marketplace router is unavailable for',category);return;}
     router(category);
     const page=document.getElementById('marketplace');
