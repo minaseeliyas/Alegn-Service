@@ -4156,3 +4156,45 @@ window.openPostCategories=function(){
  };
 })();
 </script>
+
+<script id="alegn-events-places-final-navigation-override">
+(function(){
+ const names=['Events','Places'];
+ function bind(){
+  const rail=document.getElementById('rail');
+  if(rail)rail.querySelectorAll('.cat').forEach(card=>{
+   if(names.includes(card.dataset.name))card.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    if(typeof window.openCommunityCategory==='function')window.openCommunityCategory(card.dataset.name);
+   };
+  });
+  const chooser=document.getElementById('postChoices');
+  if(chooser)chooser.querySelectorAll('button.choice').forEach(button=>{
+   const name=names.find(n=>(button.textContent||'').trim().includes(n));
+   if(name)button.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    if(typeof window.openCommunityCategory==='function'){
+     window.openCommunityCategory(name);
+     window.openCommunityPost();
+    }
+   };
+  });
+  const old=window.alegnOpenPostCategory;
+  if(!window.__alegnCommunityPostOverride){
+   window.alegnOpenPostCategory=function(name){
+    if(names.includes(name)){
+     window.openCommunityCategory(name);
+     window.openCommunityPost();
+     return;
+    }
+    if(typeof old==='function')return old(name);
+   };
+   window.__alegnCommunityPostOverride=true;
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+ else bind();
+ window.addEventListener('load',bind,{once:true});
+ setTimeout(bind,700);
+})();
+</script>
