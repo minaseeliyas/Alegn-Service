@@ -3711,3 +3711,35 @@ html, body, body .page, body .page.active, body .wrap {
  });
 })();
 </script>
+
+
+<script id="alegn-direct-category-links">
+/* Direct category entry points, e.g. /?open=devices */
+(function(){
+  const key = new URLSearchParams(window.location.search).get('open');
+  if (!key) return;
+  const routes = {
+    devices: () => window.openMarketCategory && window.openMarketCategory('Devices'),
+    fashion: () => window.openMarketCategory && window.openMarketCategory('Fashion'),
+    rent: () => window.openMarketCategory && window.openMarketCategory('Rent'),
+    hotels: () => window.openMarketCategory && window.openMarketCategory('Hotels'),
+    groceries: () => window.openMarketCategory && window.openMarketCategory('Groceries'),
+    jobs: () => window.showPage && window.showPage('jobs'),
+    foods: () => window.openFoodCategory && window.openFoodCategory()
+  };
+  const route = routes[key.toLowerCase()];
+  if (!route) return;
+  let tries = 0;
+  const launch = () => {
+    tries++;
+    try {
+      route();
+      if (key.toLowerCase() === 'devices' && document.getElementById('marketplace')?.classList.contains('active')) return;
+      if (key.toLowerCase() !== 'devices') return;
+    } catch (_) {}
+    if (tries < 40) setTimeout(launch, 150);
+  };
+  if (document.readyState === 'complete') launch();
+  else window.addEventListener('load', launch, {once:true});
+})();
+</script>
