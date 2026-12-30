@@ -625,6 +625,61 @@ html body>header.wrap.top .header-location .location-copy{
 }
 </style>
 
+
+<style id="alegn-location-layout-final-fix">
+/* Final override: caption on its own line, then pin + city on one row. */
+html body>header.wrap.top .header-top-row{
+ display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+ gap:10px!important;width:100%!important;min-width:0!important;
+}
+html body>header.wrap.top .header-location{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:24px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;column-gap:7px!important;row-gap:3px!important;
+ align-content:center!important;align-items:center!important;justify-content:start!important;
+ flex:0 1 220px!important;width:220px!important;max-width:calc(100% - 104px)!important;
+ min-width:0!important;height:auto!important;min-height:54px!important;
+ padding:5px 8px!important;margin:0!important;border:1px solid rgba(36,36,36,.14)!important;
+ border-radius:14px!important;background:rgba(255,255,255,.42)!important;
+ box-shadow:0 4px 14px rgba(92,65,0,.09)!important;color:#242424!important;
+ text-align:left!important;white-space:normal!important;
+}
+html body>header.wrap.top .header-location .location-caption{
+ grid-column:1/-1!important;grid-row:1!important;display:block!important;
+ width:100%!important;margin:0!important;padding:0!important;
+ font-size:10px!important;line-height:1.15!important;font-weight:800!important;
+ letter-spacing:.35px!important;color:#242424!important;
+}
+html body>header.wrap.top .header-location .location-pin{
+ grid-column:1!important;grid-row:2!important;display:block!important;
+ width:21px!important;height:21px!important;flex:0 0 21px!important;
+ margin:0!important;color:#242424!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:1.9!important;
+}
+html body>header.wrap.top .header-location .location-copy{
+ grid-column:2!important;grid-row:2!important;display:block!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ font-size:11px!important;line-height:1.2!important;font-weight:700!important;
+ color:#242424!important;white-space:nowrap!important;overflow:hidden!important;
+ text-overflow:ellipsis!important;
+}
+html body>header.wrap.top .header-actions{
+ display:flex!important;align-items:center!important;gap:7px!important;
+ flex:0 0 auto!important;min-width:0!important;
+}
+@media(max-width:600px){
+ html body>header.wrap.top .header-top-row{gap:7px!important}
+ html body>header.wrap.top .header-location{
+  flex-basis:205px!important;width:205px!important;max-width:calc(100% - 91px)!important;
+  min-height:51px!important;padding:5px 7px!important;column-gap:6px!important;
+ }
+ html body>header.wrap.top .header-location .location-caption{font-size:9px!important}
+ html body>header.wrap.top .header-location .location-pin{width:19px!important;height:19px!important}
+ html body>header.wrap.top .header-location .location-copy{font-size:10px!important}
+ html body>header.wrap.top .header-actions{gap:5px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="wrap top"><div class="header-top-row"><button class="header-location" type="button" aria-label="Set location" title="Set location" onclick="getAlegnDeviceLocation()" aria-label="Use my phone location" title="Use my phone location"><span class="location-caption">Location</span><svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="location-copy" id="alegnLocationName">Addis Ababa, Ethiopia</span></button><div class="header-actions"><button class="header-icon" type="button" aria-label="Wishlist" title="Wishlist" onclick="showPage('saved')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="header-icon" type="button" aria-label="Shopping cart" title="Shopping cart" onclick="showPage('food');setTimeout(()=>document.getElementById('foodCart')?.scrollIntoView({behavior:'smooth',block:'start'}),120)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></button></div></div><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
