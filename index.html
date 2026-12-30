@@ -3241,7 +3241,7 @@ html, body, body .page, body .page.active, body .wrap {
    card.type='button';
    card.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-    if(window.__alegnCategoryDragUntil&&performance.now()<window.__alegnCategoryDragUntil)return;
+    /* Do not block an intentional category tap because the marquee recently moved. */
     go(card);
    },true);
   });
