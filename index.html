@@ -2159,7 +2159,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
   current=cat;const cfg=configs[cat];marketHero.style.display=cat==='Devices'?'none':'';document.querySelectorAll('main .page').forEach(p=>p.classList.toggle('active',p.id==='marketplace'));document.getElementById('marketplace').classList.add('active');
   $('marketTitle').textContent=cfg.title;$('marketIntro').textContent=cfg.intro;$('marketArt').textContent=cfg.art;$('marketPostText').textContent=cfg.post;$('marketExploreText').textContent=cfg.explore;
   const postHint=document.querySelector('#marketPostBtn small');const exploreButton=document.querySelector('.market-actions button:not(#marketPostBtn)');const exploreLabel=exploreButton&&exploreButton.querySelector('b');const exploreHint=exploreButton&&exploreButton.querySelector('small');
-  if(postHint)postHint.style.display=cat==='Devices'?'none':'';if(exploreLabel)exploreLabel.style.display=cat==='Devices'?'none':'';if(exploreHint)exploreHint.style.display=cat==='Devices'?'none':'';
+  if(postHint)postHint.style.display=cat==='Devices'?'none':'';if(exploreLabel)exploreLabel.style.display='';if(exploreHint)exploreHint.style.display=cat==='Devices'?'none':'';
   $('marketListingsHeading').textContent=cat==='Hotels'?'Available rooms & stays':cat==='Rent'?'Available rentals':cat==='Groceries'?'Fresh essentials':'Available '+cat.toLowerCase();
   $('marketKicker').textContent='ALEGN '+cat.toUpperCase();
   if(cat==='Fashion'){
