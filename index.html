@@ -3409,5 +3409,65 @@ html, body, body .page, body .page.active, body .wrap {
 }
 #home .home-recommended-categories #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
 </style>
+
+
+<style id="alegn-category-transparent-spark">
+#home .home-recommended-categories #rail>.cat{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:rgba(255,255,255,.22)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(150%)!important;
+ backdrop-filter:blur(12px) saturate(150%)!important;
+ border:1px solid rgba(255,196,0,.48)!important;
+ box-shadow:0 4px 16px rgba(25,25,25,.06),inset 0 1px 0 rgba(255,255,255,.5)!important;
+ transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-icon{display:none!important}
+#home .home-recommended-categories #rail>.cat .cat-label{font-size:12px!important}
+#home .home-recommended-categories #rail>.cat:hover,
+#home .home-recommended-categories #rail>.cat.selected{
+ background:rgba(255,196,0,.14)!important;border-color:rgba(255,196,0,.85)!important;
+ box-shadow:0 5px 18px rgba(255,196,0,.15),inset 0 1px 0 rgba(255,255,255,.6)!important;
+}
+#home .home-recommended-categories #rail .category-spark{
+ position:absolute;z-index:5;left:var(--spark-x);top:var(--spark-y);
+ color:#e5a900;font-size:var(--spark-size);line-height:1;pointer-events:none;
+ text-shadow:0 0 8px rgba(255,196,0,.7);
+ animation:categorySparkPop .65s ease-out forwards;
+}
+@keyframes categorySparkPop{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--spark-dx)),calc(-50% + var(--spark-dy))) scale(1.35) rotate(100deg)}
+}
+@media(prefers-reduced-motion:reduce){#home .home-recommended-categories #rail .category-spark{animation:none;opacity:0}}
+</style>
+<script id="alegn-category-click-spark">
+(function(){
+ const rail=document.getElementById('rail');
+ if(!rail||rail.dataset.sparkReady==='1')return;
+ rail.dataset.sparkReady='1';
+ rail.addEventListener('click',function(event){
+  const button=event.target.closest('.cat');
+  if(!button||button.getAttribute('aria-hidden')==='true')return;
+  const rect=button.getBoundingClientRect();
+  const x=event.clientX?event.clientX-rect.left:rect.width/2;
+  const y=event.clientY?event.clientY-rect.top:rect.height/2;
+  for(let i=0;i<7;i++){
+   const spark=document.createElement('span');
+   const angle=(Math.PI*2*i/7)+(Math.random()*.18);
+   const distance=18+Math.random()*19;
+   spark.className='category-spark';
+   spark.textContent=i%2?'✦':'✧';
+   spark.style.setProperty('--spark-x',x+'px');
+   spark.style.setProperty('--spark-y',y+'px');
+   spark.style.setProperty('--spark-dx',Math.cos(angle)*distance+'px');
+   spark.style.setProperty('--spark-dy',Math.sin(angle)*distance+'px');
+   spark.style.setProperty('--spark-size',(8+Math.random()*7)+'px');
+   button.appendChild(spark);
+   spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+  }
+ });
+})();
+</script>
 </body>
 </html>
