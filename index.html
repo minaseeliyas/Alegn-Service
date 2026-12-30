@@ -3171,14 +3171,14 @@ html, body, body .page, body .page.active, body .wrap {
   });
   let half=0,last=0,raf=0,resumeAt=0,drag=null;
   const speed=0.48;
-  function measure(){half=rail.scrollWidth/2;if(half>0&&vp.scrollLeft>=half)vp.scrollLeft-=half;}
+  function measure(){half=rail.scrollWidth/2;if(half>0&&vp.scrollLeft===0)vp.scrollLeft=half;if(half>0&&vp.scrollLeft<0)vp.scrollLeft+=half;}
   function pauseBriefly(){resumeAt=performance.now()+1800;}
   function frame(now){
    if(!last)last=now;
    const dt=Math.min(40,now-last);last=now;
    if(!document.hidden&&!drag&&now>=resumeAt&&half>0){
-    vp.scrollLeft+=speed*dt/16.67;
-    if(vp.scrollLeft>=half)vp.scrollLeft-=half;
+    vp.scrollLeft-=speed*dt/16.67;
+    if(vp.scrollLeft<=0)vp.scrollLeft+=half;
    }
    raf=requestAnimationFrame(frame);
   }
@@ -3372,5 +3372,42 @@ html, body, body .page, body .page.active, body .wrap {
 })();
 </script>
 
+
+
+<style id="alegn-home-category-horizontal-buttons">
+/* Replace category tiles with compact horizontal pill buttons. */
+#home .home-recommended-categories #railViewport{
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+  touch-action:pan-x!important;-webkit-overflow-scrolling:touch!important;
+  padding:7px 0 11px!important;
+}
+#home .home-recommended-categories #railViewport::-webkit-scrollbar{display:none!important}
+#home .home-recommended-categories #rail{
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  width:max-content!important;min-width:max-content!important;gap:10px!important;
+  padding:2px 3px 7px!important;animation:none!important;transform:none!important;
+}
+#home .home-recommended-categories #rail>.cat{
+  display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  height:44px!important;min-height:44px!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  padding:0 16px!important;border:1px solid #eadfbf!important;border-radius:999px!important;
+  background:#fff!important;box-shadow:0 3px 9px rgba(20,20,20,.07)!important;
+  color:#242424!important;font-size:12px!important;font-weight:800!important;
+  white-space:nowrap!important;overflow:visible!important;cursor:pointer!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-icon{
+  display:grid!important;place-items:center!important;width:23px!important;height:23px!important;
+  min-width:23px!important;flex:0 0 23px!important;margin:0!important;border-radius:50%!important;
+  background:#fff1b8!important;
+}
+#home .home-recommended-categories #rail>.cat .cat-icon svg{width:15px!important;height:15px!important}
+#home .home-recommended-categories #rail>.cat .cat-label{font-size:12px!important;line-height:1!important;white-space:nowrap!important}
+#home .home-recommended-categories #rail>.cat:hover,
+#home .home-recommended-categories #rail>.cat.selected{
+  border-color:#ffc400!important;background:#fff8dc!important;
+}
+#home .home-recommended-categories #rail>.cat[aria-hidden="true"]{pointer-events:none!important}
+</style>
 </body>
 </html>
