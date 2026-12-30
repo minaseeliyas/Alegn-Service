@@ -2216,7 +2216,7 @@ document.querySelectorAll('#home .cat .emoji').forEach(el=>{const name=el.closes
    $('fashionClearSearch').addEventListener('click',()=>{$('fashionSearchInput').value='';legacySearch.value='';renderMarketplace();});
    updateFashionFilterCount();
   }
-  $('marketOwnerPanel').hidden=!userListings.some(x=>x.cat===cat);renderMarketplace();
+  $('marketOwnerPanel').hidden=true;renderMarketplace();loadMarketListings();
  }
  function updateFashionFilterCount(){
   const min=$('fashionMinInput')?.value||'',max=$('fashionMaxInput')?.value||'',sort=$('fashionSortSelect')?.value||'recent';
