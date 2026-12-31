@@ -15,7 +15,7 @@ export const ADMIN_LABELS = {
   marketing_admin:"Marketing Administrator"
 };
 const ACCESS = {
-  super_admin:["overview","users","jobs","applications","products","rentals","hotels","shops","marketing","food","admins","audit"],
+  super_admin:["overview","users","jobs","applications","products","rentals","hotels","shops","marketing","food","admins","audit","ai"],
   product_admin:["overview","products"],
   job_admin:["overview","jobs","applications"],
   rental_admin:["overview","rentals"],
