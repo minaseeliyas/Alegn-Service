@@ -19,6 +19,10 @@
     {
       "source": "/api/marketplace-requests",
       "destination": "/api/food?resource=marketplace-requests"
+    },
+    {
+      "source": "/jobs.html",
+      "destination": "/?open=jobs"
     }
   ]
 }
