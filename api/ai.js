@@ -176,7 +176,16 @@ async function cronHandler(req,res){
  }
  return send(res,200,{success:true,checked:results.length,results});
 }
+async function publicHandler(req,res){
+ if(req.method!=="GET"){res.setHeader("Allow","GET");return send(res,405,{error:"Method not allowed."});}
+ const category=clean(req.query?.category,20);
+ if(!["events","places"].includes(category))return send(res,400,{error:"Choose Events or Places."});
+ const {data,error}=await admin.from("ai_public_posts").select("id,category,title,description,payload,source_url,published_at").eq("category",category).eq("status","published").order("published_at",{ascending:false}).limit(100);
+ if(error)return send(res,503,{error:"Published discovery posts are not initialized yet."});
+ return send(res,200,{posts:data||[]});
+}
 export default async function handler(req,res){
  if(req.query?.cron==="1")return cronHandler(req,res);
+ if(req.query?.action==="public")return publicHandler(req,res);
  return adminHandler(req,res);
 }
