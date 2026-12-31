@@ -27,7 +27,7 @@
   ],
   "crons": [
     {
-      "path": "/api/ai?cron=1",
+      "path": "/api/auth?action=ai_cron",
       "schedule": "0 6 * * *"
     }
   ]
