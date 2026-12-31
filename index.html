@@ -4010,7 +4010,7 @@ html, body, body .page, body .page.active, body .wrap {
 <script id="alegn-events-places-nine-category-flow">
 (function(){
  const definitions={
-  Events:{icon:'📅',title:'Events',singular:'Event',intro:'Discover and share events, summits, conferences, fellowships, workshops and more.',types:['Event','Summit','Conference','Fellowship','Workshop','Seminar','Networking','Other'],explore:'Find upcoming events, summits, conferences, fellowships and workshops.'},
+  Events:{icon:'📅',title:'Events & Opportunities',singular:'Event or Opportunity',intro:'Discover and share events, summits, conferences, scholarships, fellowships, internships, grants, awards and competitions.',types:['Event','Summit','Conference','Workshop','Seminar','Networking','Scholarship','Fellowship','Internship','Grant','Award','Competition','Call for Applications','Other'],explore:'Find events, scholarships, fellowships, internships, grants, awards and competitions.'},
   Places:{icon:'📍',title:'Places',singular:'Place',intro:'Discover and share game zones, cinemas, adventure destinations and other activities.',types:['Game Zone','Cinema','Adventure','Recreational Activity','Other Activity'],explore:'Find game zones, cinemas, adventure destinations and activities to enjoy.'}
  };
  let activeCommunityCategory='Events';
@@ -4053,7 +4053,7 @@ html, body, body .page, body .page.active, body .wrap {
  };
  async function loadAlegnAiCommunityPosts(category){
   const panel=document.getElementById('communityExplorePanel');if(!panel)return;
-  const kind=String(category||'Events').toLowerCase();
+  const kind=String(category||'Events').toLowerCase()==='events'?'events_opportunities':String(category||'Events').toLowerCase();
   let list=panel.querySelector('#aiCommunityPosts');
   if(!list){list=document.createElement('div');list.id='aiCommunityPosts';list.style.marginTop='16px';panel.appendChild(list);}
   list.innerHTML='<p class="muted">Loading published '+kind+'…</p>';
