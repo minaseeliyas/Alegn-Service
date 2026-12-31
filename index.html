@@ -4439,3 +4439,25 @@ html body header.wrap.top .header-top-row .header-location .location-copy{
 #home .product-card{border:1px solid #eee9d9!important}
 @media(max-width:600px){#home{min-height:calc(100vh - 62px)}}
 </style>
+
+
+<style id="alegn-home-solid-yellow-background-fix">
+/* Force the complete HOME canvas to true ALEGN yellow, not the soft-yellow theme token. */
+html:has(body #home.active),
+body:has(#home.active){background-color:#FFC400!important}
+body:has(#home.active) main,
+body:has(#home.active) #home,
+body:has(#home.active) #home.active,
+body:has(#home.active) #home>.wrap,
+body:has(#home.active) #home .section,
+body:has(#home.active) #home .search-area,
+body:has(#home.active) #home .product-section{background-color:#FFC400!important}
+body:has(#home.active) #home .cat,
+body:has(#home.active) #home .product-card,
+body:has(#home.active) #home .search,
+body:has(#home.active) #home .panel,
+body:has(#home.active) #home .choice,
+body:has(#home.active) #home .vacancy,
+body:has(#home.active) #home .food-restaurant,
+body:has(#home.active) #home .food-item{background-color:#fff!important}
+</style>
