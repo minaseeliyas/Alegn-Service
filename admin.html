@@ -180,7 +180,7 @@ async function renderAiAutomation(){
    const file=input.files?.[0];if(!file)return;
    const status=input.parentElement.querySelector(".ai-image-status");input.disabled=true;status.textContent="Preparing image…";
    try{
-    if(!/^image\\/(jpeg|png|webp)$/.test(file.type))throw new Error("Choose a JPG, PNG or WebP image.");
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Choose a JPG, PNG or WebP image.");
     if(file.size>8*1024*1024)throw new Error("Choose an image smaller than 8 MB.");
     const bitmap=await createImageBitmap(file),scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
     canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
