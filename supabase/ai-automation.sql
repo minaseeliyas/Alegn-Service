@@ -1,11 +1,11 @@
--- ALEGN AI Events & Places Automation v1
+-- ALEGN AI Events, Opportunities & Places Automation v2
 -- Run once in Supabase SQL Editor after supabase/admin-system.sql.
 create table if not exists public.ai_sources (
  id uuid primary key default gen_random_uuid(),
  name text not null,
  url text not null,
  source_type text not null check(source_type in ('website','rss','api_feed')),
- content_types text not null default 'both' check(content_types in ('events','places','both')),
+ content_types text not null default 'both' check(content_types in ('events','opportunities','places','events_opportunities','both')),
  is_active boolean not null default true,
  frequency_minutes integer not null default 1440 check(frequency_minutes >= 1440),
  last_checked_at timestamptz,
@@ -33,7 +33,7 @@ create table if not exists public.ai_generated_drafts (
  source_id uuid references public.ai_sources(id) on delete set null,
  source_url text not null,
  source_hash text not null unique,
- category text not null check(category in ('events','places')),
+ category text not null check(category in ('events','opportunities','places')),
  title text not null,
  description text not null default '',
  payload jsonb not null default '{}'::jsonb,
