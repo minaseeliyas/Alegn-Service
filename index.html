@@ -4062,7 +4062,7 @@ html, body, body .page, body .page.active, body .wrap {
    const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not load published posts.');
    const posts=data.posts||[];
    list.innerHTML=posts.length?posts.map(post=>{
-    const p=post.payload||{},meta=kind==='events'?[p.start_date,p.city,p.organizer].filter(Boolean).join(' · '):[p.city,p.area,p.address].filter(Boolean).join(' · ');
+    const p=post.payload||{},meta=post.category==='opportunities'?[p.opportunity_type,p.deadline?'Deadline: '+p.deadline:'',p.eligibility].filter(Boolean).join(' · '):post.category==='events'?[p.start_date,p.city,p.organizer].filter(Boolean).join(' · '):[p.city,p.area,p.address].filter(Boolean).join(' · ');
     const image=p.image_url?'<img src="'+String(p.image_url).replace(/["<>]/g,'')+'" alt="" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:8px 0">':'';
     const link=p.registration_url||p.website_url||post.source_url;
     return '<article class="vacancy"><h3>'+escapeCommunityText(post.title)+'</h3>'+image+'<p>'+escapeCommunityText(post.description)+'</p><p>'+escapeCommunityText(meta)+'</p>'+(link?'<a href="'+String(link).replace(/["<>]/g,'')+'" target="_blank" rel="noopener noreferrer">More information ↗</a>':'')+'</article>';
