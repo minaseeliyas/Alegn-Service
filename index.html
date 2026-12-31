@@ -4058,7 +4058,7 @@ html, body, body .page, body .page.active, body .wrap {
   if(!list){list=document.createElement('div');list.id='aiCommunityPosts';list.style.marginTop='16px';panel.appendChild(list);}
   list.innerHTML='<p class="muted">Loading published '+kind+'…</p>';
   try{
-   const response=await fetch('/api/ai?action=public&category='+encodeURIComponent(kind));
+   const response=await fetch('/api/auth?action=ai_public&category='+encodeURIComponent(kind));
    const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not load published posts.');
    const posts=data.posts||[];
    list.innerHTML=posts.length?posts.map(post=>{
