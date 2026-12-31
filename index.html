@@ -4048,8 +4048,28 @@ html, body, body .page, body .page.active, body .wrap {
  window.showCommunityExplore=function(){
   document.getElementById('communityPostForm').style.display='none';
   document.getElementById('communityExplorePanel').style.display='block';
+  loadAlegnAiCommunityPosts(activeCommunityCategory);
   document.getElementById('communityExplorePanel').scrollIntoView({behavior:'smooth',block:'start'});
  };
+ async function loadAlegnAiCommunityPosts(category){
+  const panel=document.getElementById('communityExplorePanel');if(!panel)return;
+  const kind=String(category||'Events').toLowerCase();
+  let list=panel.querySelector('#aiCommunityPosts');
+  if(!list){list=document.createElement('div');list.id='aiCommunityPosts';list.style.marginTop='16px';panel.appendChild(list);}
+  list.innerHTML='<p class="muted">Loading published '+kind+'…</p>';
+  try{
+   const response=await fetch('/api/ai?action=public&category='+encodeURIComponent(kind));
+   const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not load published posts.');
+   const posts=data.posts||[];
+   list.innerHTML=posts.length?posts.map(post=>{
+    const p=post.payload||{},meta=kind==='events'?[p.start_date,p.city,p.organizer].filter(Boolean).join(' · '):[p.city,p.area,p.address].filter(Boolean).join(' · ');
+    const image=p.image_url?'<img src="'+String(p.image_url).replace(/["<>]/g,'')+'" alt="" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin:8px 0">':'';
+    const link=p.registration_url||p.website_url||post.source_url;
+    return '<article class="vacancy"><h3>'+escapeCommunityText(post.title)+'</h3>'+image+'<p>'+escapeCommunityText(post.description)+'</p><p>'+escapeCommunityText(meta)+'</p>'+(link?'<a href="'+String(link).replace(/["<>]/g,'')+'" target="_blank" rel="noopener noreferrer">More information ↗</a>':'')+'</article>';
+   }).join(''):'<div class="empty">No approved '+kind+' have been published yet. Check back soon.</div>';
+  }catch(error){list.innerHTML='<p class="muted">Published '+kind+' are temporarily unavailable.</p>';console.error('[ALEGN AI posts]',error);}
+ }
+ function escapeCommunityText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  window.submitCommunityPost=function(event){
   event.preventDefault();
   const d=definitions[activeCommunityCategory];
