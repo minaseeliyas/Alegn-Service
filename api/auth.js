@@ -1,8 +1,10 @@
 import {supabase,admin,send} from "./_lib/supabase.js";
 import {createClient} from "@supabase/supabase-js";
+import {handleAi} from "../lib/ai-automation.js";
 export default async function handler(req,res){
- if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
- const b=req.body||{},action=b.action,email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(!["POST","GET","PATCH"].includes(req.method)){res.setHeader("Allow","GET, POST, PATCH");return send(res,405,{error:"Method not allowed."});}
+ const b=req.method==="GET"?(req.query||{}):(req.body||{}),action=String(req.query?.action||b.action||"").trim().toLowerCase(),email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+ if(action.startsWith("ai_"))return handleAi(req,res,action.slice(3));
  if(action==="report_listing"){
   const clean=(v,max=1000)=>String(v||"").replace(/[<>]/g,"").trim().slice(0,max);
   const listingUrl=clean(b.listing_url,1000),title=clean(b.listing_title,180),category=clean(b.listing_category,100),reason=clean(b.reason,180),details=clean(b.details,3000),name=clean(b.reporter_name,100),reporterEmail=clean(b.reporter_email,180);
