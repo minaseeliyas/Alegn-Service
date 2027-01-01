@@ -4,7 +4,7 @@ create table if not exists public.ai_sources (
  id uuid primary key default gen_random_uuid(),
  name text not null,
  url text not null,
- source_type text not null check(source_type in ('website','rss','api_feed')),
+ source_type text not null check(source_type in ('website','rss','api_feed','telegram')),
  content_types text not null default 'both' check(content_types in ('events','opportunities','places','events_opportunities','both')),
  is_active boolean not null default true,
  frequency_minutes integer not null default 1440 check(frequency_minutes >= 1440),
