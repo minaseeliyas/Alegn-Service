@@ -277,6 +277,11 @@ footer a,footer p{color:#eee}
 @keyframes trustSingleLine{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(max-width:650px){.trustMarquee{padding:22px 0!important}.trustTrack{gap:13px!important;animation-duration:36s!important}.trustItem{flex-basis:280px!important;width:280px!important;min-width:280px!important;min-height:98px!important;padding:17px 19px!important}.trustItem.is-active{transform:scale(1.12) translateY(-4px)!important}}
 @media(prefers-reduced-motion:reduce){.trustTrack{animation:none!important}.trustItem,.trustItem:before,.trustItem>i,.trustItem b,.trustItem small{transition:none!important}}
+
+/* ALEGN Global homepage feature */
+.global-home-card{margin:28px auto 12px;padding:0;overflow:hidden;border-radius:22px;background:#171714;color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;box-shadow:0 12px 32px #17171418}
+.global-home-copy{padding:25px 28px}.global-home-kicker{display:block;color:#ffc400;font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}.global-home-card h2{font-size:clamp(22px,3vw,32px);line-height:1.08;margin:0 0 9px;letter-spacing:-.8px}.global-home-card p{color:#d0cec4;font-size:13px;line-height:1.6;margin:0;max-width:650px}.global-home-action{margin:20px 25px 20px 0;background:#ffc400;color:#171714;border-radius:12px;padding:14px 18px;font-weight:900;font-size:12px;white-space:nowrap}.global-home-action:hover{transform:translateY(-2px)}
+@media(max-width:600px){.global-home-card{grid-template-columns:1fr;gap:0}.global-home-copy{padding:21px}.global-home-action{margin:0 21px 21px;width:max-content}}
 </style>
 <div class="cityCarouselControls" aria-label="Addis Ababa photo carousel controls"><div class="cityCarouselPlace"><i data-lucide="map-pin"></i><span id="cityCurrent">Ethiopian Friendship Park</span></div><span class="cityCarouselCount" id="cityCount">01 / 04</span><div class="cityCarouselArrows"><button type="button" id="cityPrev" aria-label="Previous city photo"><i data-lucide="chevron-left"></i></button><button type="button" id="cityNext" aria-label="Next city photo"><i data-lucide="chevron-right"></i></button></div><div class="cityCarouselDots" role="group" aria-label="Choose city photo"><button class="cityDot" type="button" data-slide="0" aria-label="Show Ethiopian Friendship Park" aria-current="true"></button><button class="cityDot" type="button" data-slide="1" aria-label="Show Arada Park" aria-current="false"></button><button class="cityDot" type="button" data-slide="2" aria-label="Show Addis Ababa at night" aria-current="false"></button><button class="cityDot" type="button" data-slide="3" aria-label="Show Addis Ababa city view" aria-current="false"></button></div></div>
 </section>
@@ -301,6 +306,13 @@ footer a,footer p{color:#eee}
 <article class="premiumSlide" style="--slide-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85')"><div class="premiumCopy"><span class="premiumLabel"><i data-lucide="star"></i> Featured on ALEGN</span><h3>Get noticed. Grow your reach.</h3><p>Bring your brand forward with a premium banner designed to catch attention on every screen.</p><a class="btn" href="mailto:alegnservice@gmail.com">Talk to our team <i data-lucide="arrow-up-right"></i></a></div></article>
 </div></div>
 </div></section>
+
+<section class="wrap" aria-label="ALEGN Global international artisan marketplace">
+<a class="global-home-card" href="/global.html">
+  <div class="global-home-copy"><span class="global-home-kicker">Introducing · ALEGN Global</span><h2>Ethiopian craft, with its story, to the world's doorsteps.</h2><p>Discover Ethiopian artisans and handmade products, and explore the journey connecting makers in Ethiopia with buyers around the world — from payment and export to shipping and delivery.</p></div>
+  <span class="global-home-action">Explore ALEGN Global ↗</span>
+</a>
+</section>
 <section class="section" id="categories"><div class="wrap"><div class="heading reveal"><div><div class="kicker">Explore ALEGN</div><h2>Find it by category</h2></div><a class="more" href="/browse.html">All categories →</a></div><div class="cats">
 <a class="cat reveal delay1" href="/browse.html"><div class="ico"><i data-lucide="wheat"></i></div><b>Agriculture & Supplies</b><small>Farm tools, seeds, feed</small></a>
 <a class="cat reveal delay2" href="/browse.html"><div class="ico"><i data-lucide="carrot"></i></div><b>Groceries & Food</b><small>Food and daily essentials</small></a>
