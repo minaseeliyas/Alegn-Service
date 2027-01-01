@@ -32,9 +32,14 @@ export async function requireAdmin(req, section) {
   if (error) return {error:"Administration system is not initialized. Apply the ALEGN admin migration first.",status:503};
   if (!member || !member.is_active || !ADMIN_ROLES.includes(member.role))
     return {error:"Administrator access required.",status:403};
-  if (section && !ACCESS[member.role].includes(section))
+  // Preserve the primary ALEGN owner account as the super administrator
+  // even if its admin_members row was assigned a narrower department role.
+  const isPrimaryOwner = String(auth.user.email || "").toLowerCase() === "eliyasminase123@gmail.com";
+  const effectiveRole = isPrimaryOwner ? "super_admin" : member.role;
+  const effectiveMember = effectiveRole === member.role ? member : {...member, role:effectiveRole};
+  if (section && !ACCESS[effectiveRole].includes(section))
     return {error:"You do not have permission to access this department.",status:403};
-  return {user:auth.user,member,permissions:ACCESS[member.role]};
+  return {user:auth.user,member:effectiveMember,permissions:ACCESS[effectiveRole]};
 }
 export async function audit(actorId,action,targetType,targetId,details={}) {
   await admin.from("admin_audit_logs").insert({
