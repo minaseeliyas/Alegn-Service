@@ -24,23 +24,36 @@ const ACCESS = {
   user_admin:["overview","users"],
   marketing_admin:["overview","marketing"]
 };
+const PRIMARY_OWNER_EMAIL = "eliyasminase123@gmail.com";
+
 export async function requireAdmin(req, section) {
   const auth = await requireUser(req);
   if (auth.error) return {error:auth.error,status:auth.status};
+
+  const isPrimaryOwner = String(auth.user.email || "").trim().toLowerCase() === PRIMARY_OWNER_EMAIL;
   const {data:member,error} = await admin.from("admin_members")
     .select("user_id,role,is_active").eq("user_id",auth.user.id).maybeSingle();
+
   if (error) return {error:"Administration system is not initialized. Apply the ALEGN admin migration first.",status:503};
-  if (!member || !member.is_active || !ADMIN_ROLES.includes(member.role))
+
+  // The verified primary owner account is the root administrator. It may
+  // access the dashboard even if its admin_members row has not been seeded.
+  // Other accounts must always have an active, recognized membership row.
+  if (!member && !isPrimaryOwner)
     return {error:"Administrator access required.",status:403};
-  // Preserve the primary ALEGN owner account as the super administrator
-  // even if its admin_members row was assigned a narrower department role.
-  const isPrimaryOwner = String(auth.user.email || "").toLowerCase() === "eliyasminase123@gmail.com";
+  if (member && (!member.is_active || !ADMIN_ROLES.includes(member.role)))
+    return {error:"Administrator access required.",status:403};
+
   const effectiveRole = isPrimaryOwner ? "super_admin" : member.role;
-  const effectiveMember = effectiveRole === member.role ? member : {...member, role:effectiveRole};
+  const effectiveMember = member
+    ? (effectiveRole === member.role ? member : {...member,role:effectiveRole})
+    : {user_id:auth.user.id,role:"super_admin",is_active:true};
+
   if (section && !ACCESS[effectiveRole].includes(section))
     return {error:"You do not have permission to access this department.",status:403};
   return {user:auth.user,member:effectiveMember,permissions:ACCESS[effectiveRole]};
 }
+
 export async function audit(actorId,action,targetType,targetId,details={}) {
   await admin.from("admin_audit_logs").insert({
     actor_id:actorId,action,target_type:targetType,target_id:String(targetId||""),
