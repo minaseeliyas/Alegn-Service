@@ -4537,3 +4537,32 @@ body:has(#home.active) #home .food-item{background-color:#fff!important}
 /* Blend the JPG's white canvas into the yellow header so only the logo artwork is visible. */
 .alegn-home-topbar .brand img{background:transparent!important;padding:0!important;border-radius:0!important;mix-blend-mode:multiply!important;object-fit:contain!important}
 </style>
+
+
+<style id="alegn-remove-search-yellow-cream-container-final">
+/* Remove the pale cream/yellow rectangular panel around the home search.
+   Keep the search field itself rounded and white. */
+body > .home-search-shell,
+body > .home-search-shell::before,
+body > .home-search-shell::after,
+body > .home-search-shell > .search-area,
+body > .home-search-shell > .search-area::before,
+body > .home-search-shell > .search-area::after,
+.home-search-shell .header-search-row {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.home-search-shell .search {
+  background: #fff !important;
+  background-color: #fff !important;
+  border: 1px solid #e9e3d2 !important;
+  border-radius: 19px !important;
+  box-shadow: 0 6px 18px rgba(23,23,20,.07) !important;
+}
+@media(max-width:600px) {
+  .home-search-shell .search { border-radius: 17px !important; }
+}
+</style>
