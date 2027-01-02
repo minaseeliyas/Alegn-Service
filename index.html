@@ -4525,3 +4525,10 @@ body:has(#home.active) #home .food-item{background-color:#fff!important}
 .alegn-home-filter-panel button:active{background:#ffc400}
 @media(max-width:600px){.home-search-shell #query::placeholder{font-size:12px!important}.alegn-home-filter-panel{width:calc(100% - 28px)}}
 </style>
+
+<style id="alegn-search-remove-cream-wrapper">
+/* Remove only the cream wrapper behind the search; preserve the rounded search input itself. */
+.home-search-shell,.home-search-shell .search-area,.home-search-shell.header-search-row{background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+.home-search-shell .search{background:#fff!important;border:1px solid #e9e3d2!important;border-radius:19px!important;box-shadow:0 6px 18px rgba(23,23,20,.07)!important}
+@media(max-width:600px){.home-search-shell .search{border-radius:17px!important}}
+</style>
