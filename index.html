@@ -752,7 +752,7 @@ body:has(#home) > header.alegn-home-topbar{width:100%!important;max-width:none!i
 </style>
 </head>
 <body>
-<header class="wrap top alegn-home-topbar"><a class="brand" href="#" onclick="showPage('home');return false" aria-label="ALEGN home"><span class="mark" aria-hidden="true">A</span><span>ALEGN</span></a><button class="saved-top-link" type="button" onclick="showPage('saved')" aria-label="Open Saved items"><span aria-hidden="true">♡</span> Saved</button></header><div class="wrap home-search-shell"><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search products, jobs, shops and rentals…" aria-label="Search ALEGN"></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
+<header class="wrap top alegn-home-topbar"><a class="brand" href="#" onclick="showPage('home');return false" aria-label="ALEGN home"><span class="mark" aria-hidden="true">A</span><span>ALEGN</span></a><button class="saved-top-link" type="button" onclick="showPage('saved')" aria-label="Open Saved items"><span aria-hidden="true">♡</span> Saved</button></header><div class="wrap home-search-shell"><div class="search-area header-search-row"><form class="search" id="searchForm"><span class="glass">⌕</span><input id="query" type="search" placeholder="Search ALEGN…" aria-label="Search ALEGN"></form><button class="header-filter" type="button" aria-label="Filters" title="Filters" onclick="notify(&quot;Advanced search filters are coming soon.&quot;)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
 <main class="wrap">
 <section id="home" class="page active">
 
@@ -1210,6 +1210,39 @@ document.getElementById('query').addEventListener('input',()=>{
   renderProducts();
  }
 });
+
+// Working home-page category filter menu.
+(function(){
+ const filterBtn=document.querySelector('.home-search-shell .header-filter');
+ const searchRow=document.querySelector('.home-search-shell .header-search-row');
+ if(!filterBtn||!searchRow)return;
+ const panel=document.createElement('div');
+ panel.id='alegnHomeFilterPanel';
+ panel.className='alegn-home-filter-panel';
+ panel.hidden=true;
+ panel.innerHTML='<span class="alegn-filter-label">Browse by category</span>'+
+  ['Devices','Jobs','Foods','Hotels','Fashion','Rent','Groceries'].map(x=>'<button type="button" data-home-filter="'+x+'">'+x+'</button>').join('');
+ searchRow.insertAdjacentElement('afterend',panel);
+ filterBtn.setAttribute('aria-expanded','false');
+ filterBtn.setAttribute('aria-label','Filter by category');
+ filterBtn.title='Filter by category';
+ filterBtn.onclick=function(){
+  panel.hidden=!panel.hidden;
+  filterBtn.setAttribute('aria-expanded',String(!panel.hidden));
+ };
+ panel.addEventListener('click',function(e){
+  const b=e.target.closest('[data-home-filter]');
+  if(!b)return;
+  const routes={Devices:()=>openCategory('Devices'),Jobs:()=>showPage('jobs'),Foods:()=>openFoodCategory(),Hotels:()=>openCategory('Hotels'),Fashion:()=>openCategory('Fashion'),Rent:()=>openCategory('Rent'),Groceries:()=>openCategory('Groceries')};
+  panel.hidden=true;filterBtn.setAttribute('aria-expanded','false');
+  routes[b.dataset.homeFilter]();
+ });
+ document.addEventListener('click',function(e){
+  if(!panel.hidden&&!panel.contains(e.target)&&!filterBtn.contains(e.target)){
+   panel.hidden=true;filterBtn.setAttribute('aria-expanded','false');
+  }
+ });
+})();
 document.getElementById('seekerForm').addEventListener('submit',e=>{e.preventDefault();notify('Profile details captured in this preview. Supabase sign-up and CV storage are the next integration step.');showPage('jobs')});
 document.getElementById('employerForm').addEventListener('submit',e=>{e.preventDefault();showPage('jobform')});
 document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();notify('Vacancy submitted in preview. Admin approval workflow will be connected to the database.');showPage('jobs')});
@@ -4478,4 +4511,16 @@ body:has(#home.active) #home .choice,
 body:has(#home.active) #home .vacancy,
 body:has(#home.active) #home .food-restaurant,
 body:has(#home.active) #home .food-item{background-color:#fff!important}
+</style>
+
+<style id="alegn-home-search-filter-working">
+.home-search-shell .header-search-row{flex-wrap:nowrap!important}
+.home-search-shell #query{font-size:14px!important}
+.home-search-shell #query::placeholder{font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.alegn-home-filter-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:min(1080px,calc(100% - 32px));margin:-5px auto 14px;padding:12px;background:#fff;border:1px solid #eadcae;border-radius:14px;box-shadow:0 8px 22px #17171412}
+.alegn-home-filter-panel[hidden]{display:none!important}
+.alegn-home-filter-panel .alegn-filter-label{width:100%;font-size:11px;font-weight:800;color:#777}
+.alegn-home-filter-panel button{border:1px solid #eadcae;border-radius:999px;background:#fff8df;color:#242424;padding:8px 12px;font-size:12px;font-weight:700}
+.alegn-home-filter-panel button:active{background:#ffc400}
+@media(max-width:600px){.home-search-shell #query::placeholder{font-size:12px!important}.alegn-home-filter-panel{width:calc(100% - 28px)}}
 </style>
