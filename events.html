@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffc400">
+<meta name="description" content="Discover and share events & opportunities on ALEGN.">
+<title>Events & Opportunities | ALEGN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#ffc400;--ink:#171717;--muted:#737373;--line:#e9e5d9;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+header{background:var(--ink);color:#fff;border-bottom:3px solid var(--yellow)}.bar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font:900 24px Manrope,sans-serif;letter-spacing:-1.2px;color:var(--yellow)}.logo span{color:#fff}.home-link{font-size:12px;font-weight:800;color:#fff;background:#ffffff18;border:1px solid #ffffff35;padding:10px 13px;border-radius:10px}
+main{padding:30px 0 70px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#8b6900;text-transform:uppercase}.hero{background:var(--yellow);border:1px solid #e6b300;border-radius:22px;padding:clamp(22px,5vw,42px);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font:900 clamp(30px,5vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:9px 0}.hero p{max-width:680px;color:#493900;font-size:14px;line-height:1.7;margin:0}.hero-icon{font-size:clamp(54px,9vw,86px);flex:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}.action{display:flex;align-items:center;gap:13px;text-align:left;padding:17px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;cursor:pointer;box-shadow:0 5px 0 #1717170b}.action.primary{background:var(--ink);color:#fff}.action-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--yellow);font-size:22px;flex:none}.action b{display:block;font:800 15px Manrope}.action small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:4px}.action.primary small{color:#d0d0d0}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,25px);background:#fff;box-shadow:0 7px 25px #17171708}.panel h2{font:850 22px Manrope;margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.65}.notice{margin-top:15px;background:#fff7d8;border:1px solid #f0d77c;border-radius:12px;padding:12px;color:#654e00;font-size:11px;line-height:1.6}.empty{margin-top:16px;padding:24px 16px;border:1px dashed #d8d2c2;border-radius:14px;text-align:center;color:#777;font-size:12px;line-height:1.7}.empty-icon{font-size:30px;margin-bottom:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px;margin-top:14px}.field{display:block;margin:9px 0;font-size:11px;font-weight:800}.field.full{grid-column:1/-1}.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d9d9d9;border-radius:10px;background:#fff;color:#171717;font-size:12px;outline-color:var(--yellow)}.field textarea{min-height:105px;resize:vertical}.submit{width:100%;border:0;border-radius:12px;padding:14px;background:var(--ink);color:var(--yellow);font-weight:900;margin-top:12px;cursor:pointer}.result{display:none;margin-top:13px;border-radius:12px;background:#eff9f0;border:1px solid #b7dfbc;padding:13px;color:#205b2a;font-size:12px;line-height:1.6}.result.show{display:block}.back{border:0;background:none;padding:0;margin:0 0 15px;font-size:12px;font-weight:800;cursor:pointer}
+footer{background:var(--ink);color:#ddd;padding:20px 0;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--yellow)}
+[hidden]{display:none!important}
+@media(max-width:620px){.actions{grid-template-columns:1fr}.hero{align-items:flex-start}.hero-icon{font-size:48px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.bar{height:62px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="/"><span>A</span>LEGN</a><a class="home-link" href="/">← Back to ALEGN</a></div></header>
+<main class="wrap">
+<button class="back" type="button" onclick="window.location.href='/'">← Back to ALEGN</button>
+<section class="hero"><div><div class="eyebrow">ALEGN DISCOVER</div><h1>Discover events & opportunities.</h1><p>Find and share events, summits, conferences, workshops, scholarships, fellowships, internships, grants, awards and competitions.</p></div><div class="hero-icon" aria-hidden="true">📅</div></section>
+<div class="actions" aria-label="Events & Opportunities actions">
+<button class="action primary" id="postAction" type="button"><span class="action-icon">＋</span><span><b>Post an Event or Opportunity</b><small>Share events and opportunities with the ALEGN community.</small></span></button>
+<button class="action" id="exploreAction" type="button"><span class="action-icon">⌕</span><span><b>Explore Events & Opportunities</b><small>Browse listings approved by ALEGN.</small></span></button>
+</div>
+<section class="panel" id="explorePanel"><h2>Discover Events & Opportunities</h2><p class="muted">events and opportunities Browse approved listings and find useful information.</p><div class="notice">New submissions are reviewed by the ALEGN admin before they appear publicly.</div><div class="empty"><div class="empty-icon">📅</div><b>Approved events & opportunities will appear here.</b><br>There are no published listings to display yet.</div></section>
+<section class="panel" id="postPanel" hidden>
+<h2>Post an Event or Opportunity</h2><p class="muted">Complete the details below. Your listing must be reviewed by ALEGN before it can appear publicly.</p>
+<form id="communityForm">
+<div class="form-grid">
+<label class="field full">an Event or Opportunity title *<input name="title" required maxlength="120" placeholder="Enter a clear title"></label>
+<label class="field">Type *<select name="type" required><option value="">Choose a type</option><option>Event</option><option>Summit</option><option>Conference</option><option>Workshop</option><option>Seminar</option><option>Networking</option><option>Scholarship</option><option>Fellowship</option><option>Internship</option><option>Grant</option><option>Award</option><option>Competition</option><option>Call for Applications</option><option>Other</option></select></label>
+<label class="field">Event date *<input name="date" type="date" required></label>
+<label class="field full">City / Subcity / Venue *<input name="location" required placeholder="City, subcity, area or venue"></label>
+<label class="field full">Contact phone or website *<input name="contact" required placeholder="+251… or https://example.com"></label>
+<label class="field full">Photos<input name="photos" type="file" accept="image/*" multiple></label>
+<label class="field full">Description *<textarea name="description" required placeholder="Provide useful details for visitors"></textarea></label>
+</div>
+<div class="notice">Preview workflow: this form prepares a submission preview only. It does not upload photos or save a listing yet. Admin approval is required before publication.</div>
+<button class="submit" type="submit">Prepare an Event or Opportunity submission</button>
+<div class="result" id="formResult" role="status" aria-live="polite"></div>
+</form>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2027 ALEGN · Events & Opportunities</span><a href="/">Back to Home ↑</a></div></footer>
+<script>
+(function(){
+ const explore=document.getElementById('explorePanel'),post=document.getElementById('postPanel');
+ document.getElementById('postAction').addEventListener('click',()=>{explore.hidden=true;post.hidden=false;post.scrollIntoView({behavior:'smooth',block:'start'});});
+ document.getElementById('exploreAction').addEventListener('click',()=>{post.hidden=true;explore.hidden=false;explore.scrollIntoView({behavior:'smooth',block:'start'});});
+ document.getElementById('communityForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget),result=document.getElementById('formResult');
+  const title=String(data.get('title')||'').trim();
+  const files=e.currentTarget.elements.photos.files;
+  result.textContent='Preview prepared for "'+title+'". '+files.length+' photo(s) selected. This listing has not been uploaded or submitted; admin approval is required before publication.';
+  result.classList.add('show');
+ });
+})();
+</script>
+</body>
+</html>
